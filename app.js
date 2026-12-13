@@ -11,17 +11,6 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---- Motyw Jasny / Ciemny ---- */
-  const applyTheme = (t) => {
-    root.dataset.theme = t;
-    $$(".theme-toggle").forEach((b) =>
-      b.setAttribute("aria-label", t === "dark" ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny"));
-    try { localStorage.setItem("wroaktyw-theme", t); } catch (e) {}
-  };
-  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
-  $$(".theme-toggle").forEach((b) =>
-    b.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark")));
-
   /* ---- Komunikaty, okna ---- */
   const toast = $("#toast");
   let toastTimer;

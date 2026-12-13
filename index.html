@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="light">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,9 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>
-  try { if (localStorage.getItem('wroaktyw-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
-</script>
 </head>
 <body>
 <a class="skip" href="#stage">Przejdź do treści</a>
@@ -26,9 +23,6 @@
         <img class="logo-full" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW" width="240" height="60">
         <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="48" height="48">
       </a>
-      <button class="theme-toggle" type="button" aria-label="Przełącz na tryb ciemny">
-        <span aria-hidden="true">☀</span><span aria-hidden="true">☾</span>
-      </button>
     </div>
 
     <nav class="menu" aria-label="Sekcje strony">
@@ -45,13 +39,23 @@
     <div class="klimat">
 
       <div class="art" data-art="aktualnosci">
-        <svg viewBox="0 0 300 260" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" aria-hidden="true">
-          <path d="M40 110 L200 50 V210 L40 150 Z" fill="currentColor" fill-opacity=".15"/>
-          <path d="M40 110 V150"/>
-          <path d="M236 92 Q262 130 236 168"/>
-          <path d="M120 160 L140 232"/>
-          <circle cx="262" cy="130" r="9" fill="var(--magenta)" stroke="none"/>
+        <svg class="deco" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <circle cx="260" cy="40" r="60" fill="var(--mood-b)" fill-opacity=".35" stroke="none"/>
+          <path d="M0 260 Q150 190 300 260"/>
+          <path d="M0 290 Q150 220 300 290"/>
+          <circle cx="40" cy="60" r="6" fill="var(--mood-b)" stroke="none"/>
+          <circle cx="70" cy="60" r="6" fill="var(--mood-b)" stroke="none"/>
         </svg>
+        <div class="phone-mock" aria-hidden="true">
+          <div class="pm-screen">
+            <span class="pm-island"></span>
+            <div class="pm-head"><img src="assets/01_WROAKTYW_Logo_znak.svg" alt="">Tablica</div>
+            <div class="pm-card">Saldo<strong>40 WRON</strong></div>
+            <div class="pm-live"><span class="pm-dot"></span><span class="live">LIVE</span>Klub A 1:0</div>
+            <div class="pm-card">Trening · bieg<strong>45 min</strong>+3 WRON</div>
+          </div>
+        </div>
+        <p class="pm-caption">Podgląd poglądowy, przykładowe dane</p>
       </div>
 
       <div class="art" data-art="o-aplikacji">
@@ -94,6 +98,7 @@
     </div>
 
     <div class="side-foot">
+      <div class="tagline"><p class="tag-big">WŁĄCZ AKTYWNOŚĆ WE WRONKACH</p><p class="tag-small">Pilotaż w Gminie Wronki</p></div>
       <div class="side-links">
         <span class="icon-link soon">Facebook (wkrótce)</span>
         <span class="icon-link soon">Instagram (wkrótce)</span>
@@ -126,6 +131,24 @@
         <h3 id="step-title">1. Trenujesz</h3>
         <p id="step-text">Bieg, marsz, rower lub trening siłowy, od 15 minut czystego ruchu z GPS lub czujnika zegarka.</p>
         <p class="muted">Kliknij węzeł na lewym ekranie, żeby zobaczyć kolejny krok.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 5"/></svg>
+          <b>15 MIN</b><span>za 1 WRON w biegu, a także 30 min marszu, roweru lub treningu siłowego</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M18 24h12M24 18v12"/></svg>
+          <b>6 WRON</b><span>dzienny limit ruchu. Kroki i wpisy ręczne są odrzucane</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5.4 11.2L42 19l-9 8.7 2.2 12.3L24 34l-11.2 6 2.2-12.3L6 19l12.6-1.8z"/></svg>
+          <b>+2 WRONY</b><span>Złote Punkty w terenie raz na 7 dni. Bonus za 3 dni aktywne (+4 za 5)</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V26h12v16M18 42V14h12v28M30 42V22h12v20"/></svg>
+          <b>3 LIGI</b><span>Brązowa, Srebrna, Złota. Awanse podliczane w niedzielę o 23:59</span>
+        </div>
       </div>
       <div class="grid">
         <article class="card wide">
