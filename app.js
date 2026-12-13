@@ -1,17 +1,27 @@
 /* WROAKTYW · app.js
-   Menu sekcji, klimaty po lewej, treść po prawej, Pętla WROAKTYW,
-   Aktualności (SZKIC), Kluby (PRZYKŁAD), okna, motyw. */
+   Menu mobilne, komunikat pilotażu, okna, Aktualności (SZKIC),
+   Pętla WROAKTYW (węzły + automatyczne przełączanie), Kluby (PRZYKŁAD). */
 (() => {
-  const root = document.documentElement;
   const LOGO_MARK = "assets/01_WROAKTYW_Logo_znak.svg";
-  const ORDER = ["aktualnosci", "o-aplikacji", "kluby", "partnerzy", "wspieram"];
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---- Komunikaty, okna ---- */
+  /* ---- Menu mobilne ---- */
+  const menuBtn = $("#menu-btn");
+  const mobileMenu = $("#mobile-menu");
+  menuBtn.addEventListener("click", () => {
+    const hidden = mobileMenu.classList.toggle("hidden");
+    menuBtn.setAttribute("aria-expanded", String(!hidden));
+  });
+  $$("#mobile-menu a").forEach((a) => a.addEventListener("click", () => {
+    mobileMenu.classList.add("hidden");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ---- Komunikat i okna ---- */
   const toast = $("#toast");
   let toastTimer;
   const showToast = (msg) => {
@@ -25,66 +35,46 @@
   $$("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
   $("#open-support").addEventListener("click", () => $("#support-dialog").showModal());
 
-  /* ---- Przełączanie sekcji: menu i przyciski „Dalej” ---- */
-  const side = $("#side");
-  let current = "aktualnosci";
-
-  const stopLoop = () => clearInterval(loopTimer);
-  const setActive = (key, { push = true } = {}) => {
-    if (!ORDER.includes(key)) key = ORDER[0];
-    current = key;
-    side.dataset.mood = key;
-    $$(".menu-item").forEach((b) => {
-      if (b.dataset.key === key) b.setAttribute("aria-current", "page");
-      else b.removeAttribute("aria-current");
-    });
-    $$(".art").forEach((a) => a.classList.toggle("is-active", a.dataset.art === key));
-    $$(".pane").forEach((p) => p.classList.toggle("is-active", p.dataset.pane === key));
-    if (push) history.replaceState(null, "", "#" + key);
-    if (key === "o-aplikacji") restartLoop(); else stopLoop();
-    if (!reduceMotion) window.scrollTo({ top: 0, behavior: "smooth" });
-    else window.scrollTo(0, 0);
-  };
-
-  $$(".menu-item").forEach((b) => b.addEventListener("click", () => setActive(b.dataset.key)));
-  $$("[data-go]").forEach((b) => b.addEventListener("click", () => setActive(b.dataset.go)));
-  window.addEventListener("hashchange", () => {
-    const h = location.hash.slice(1);
-    if (ORDER.includes(h) && h !== current) setActive(h, { push: false });
-  });
-
   /* ---- Aktualności (SZKIC) ---- */
   const NOTE = "Treść poglądowa, nie opublikowany komunikat.";
   const news = (window.NEWS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
   const articleDialog = $("#article-dialog");
   const openArticle = (n) => {
     $("#article-body").innerHTML = `
-      <div class="meta"><span>${esc(n.date)}</span><span>${esc(n.category)}</span></div>
+      <div class="mb-3 flex flex-wrap gap-3 text-sm text-navy/60"><span>${esc(n.date)}</span><span>${esc(n.category)}</span></div>
       <span class="badge">SZKIC</span>
       <p class="notice">${NOTE}</p>
-      <h2 id="article-title">${esc(n.title)}</h2>
-      ${n.body.map((p) => `<p>${esc(p)}</p>`).join("")}`;
+      <h2 class="text-3xl font-bold tracking-tight">${esc(n.title)}</h2>
+      <div class="mt-4 grid gap-3 text-navy/80">${n.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`;
     articleDialog.showModal();
   };
+
   $("#news-grid").innerHTML = news.map((n, i) => `
-    <article class="card news-card ${i === 0 ? "wide" : ""}" role="button" tabindex="0" data-id="${esc(n.id)}">
-      <div class="meta"><span>${esc(n.date)}</span><span>${esc(n.category)}</span></div>
+    <article class="card cursor-pointer ${i === 0 ? "md:col-span-3" : ""}" role="button" tabindex="0" data-id="${esc(n.id)}">
+      <div class="mb-3 flex flex-wrap gap-3 text-sm text-navy/60"><span>${esc(n.date)}</span><span>${esc(n.category)}</span></div>
       <span class="badge">SZKIC</span>
-      <h3>${esc(n.title)}</h3>
-      <p>${esc(n.excerpt)}</p>
+      <h3 class="text-xl font-bold">${esc(n.title)}</h3>
+      <p class="mt-2 text-navy/70">${esc(n.excerpt)}</p>
     </article>`).join("");
-  $$(".news-card").forEach((card) => {
+  $$("#news-grid .card").forEach((card) => {
     const item = () => news.find((n) => n.id === card.dataset.id);
     card.addEventListener("click", () => openArticle(item()));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openArticle(item()); }
     });
   });
+
   if (news[0]) {
     const latest = $("#latest-news");
-    latest.innerHTML = `<div class="card"><p class="label">Najnowszy wpis</p><span class="badge">SZKIC</span>
-      <h2 style="font-size:1.8rem;color:#FFFFFF">${esc(news[0].title)}</h2>
-      <p style="color:#FFFFFF">${esc(news[0].excerpt)}</p></div>`;
+    latest.innerHTML = `
+      <div class="card grid gap-3 border-0 bg-magenta text-white md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-widest text-white/80">Najnowszy wpis</p>
+          <h3 class="mt-1 text-2xl font-bold">${esc(news[0].title)}</h3>
+          <p class="mt-1 text-white/90">${esc(news[0].excerpt)}</p>
+        </div>
+        <span class="badge self-start md:self-center">SZKIC</span>
+      </div>`;
     latest.addEventListener("click", (e) => { e.preventDefault(); openArticle(news[0]); });
   }
   $("#copy-link").addEventListener("click", async () => {
@@ -93,7 +83,7 @@
     catch (e) { showToast("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."); }
   });
 
-  /* ---- Pętla WROAKTYW: węzły w klimacie + opis po prawej ---- */
+  /* ---- Pętla WROAKTYW ---- */
   const STEPS = [
     { t: "1. Trenujesz", d: "Bieg, marsz, rower lub trening siłowy, od 15 minut czystego ruchu z GPS lub czujnika zegarka." },
     { t: "2. Zbierasz WRONY", d: "1 WRON za każde pełne 15 minut biegu lub 30 minut innego ruchu. Dzienny limit: 6 WRON." },
@@ -104,7 +94,8 @@
   ];
   const nodes = $$(".node");
   let step = 0;
-  let loopTimer = null;
+  let timer = null;
+  let visible = false;
 
   const setStep = (i) => {
     step = i;
@@ -112,18 +103,27 @@
     $("#step-title").textContent = STEPS[i].t;
     $("#step-text").textContent = STEPS[i].d;
   };
-  function restartLoop() {
-    clearInterval(loopTimer);
-    if (reduceMotion) return;
-    loopTimer = setInterval(() => setStep((step + 1) % STEPS.length), 3500);
-  }
+  const stopLoop = () => { clearInterval(timer); timer = null; };
+  const startLoop = () => {
+    if (reduceMotion || timer || !visible) return;
+    timer = setInterval(() => setStep((step + 1) % STEPS.length), 3500);
+  };
   nodes.forEach((n, k) => {
-    n.addEventListener("click", () => { setStep(k); restartLoop(); });
+    const pick = () => { stopLoop(); setStep(k); startLoop(); };
+    n.addEventListener("click", pick);
     n.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStep(k); restartLoop(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
     });
   });
   setStep(0);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        visible = en.isIntersecting;
+        if (visible) startLoop(); else stopLoop();
+      });
+    }, { threshold: 0.4 }).observe($("#loop"));
+  }
 
   /* ---- Kluby (PRZYKŁAD) ---- */
   const clubs = window.CLUBS || [];
@@ -150,14 +150,14 @@
       b.setAttribute("aria-pressed", String(b.dataset.pos === pos)));
     const list = c.players.filter((p) => pos === "Wszyscy" || p.position === pos);
     $("#player-grid").innerHTML = list.length ? list.map((p) => `
-      <div class="player">
-        <img src="${esc(p.photo || LOGO_MARK)}" alt="" width="64" height="64"
+      <div class="rounded-2xl bg-paper p-4 text-center">
+        <img class="mx-auto mb-2 h-16 w-16 object-contain" src="${esc(p.photo || LOGO_MARK)}" alt=""
              onerror="this.onerror=null;this.src='${LOGO_MARK}'">
-        <strong>${esc(p.name)}</strong>
-        <div class="pos">${esc(p.position)}</div>
-        <div class="pos">Rocznik ${esc(p.year)} · nr ${esc(p.number)}</div>
+        <p class="font-bold">${esc(p.name)}</p>
+        <p class="text-sm text-navy/60">${esc(p.position)}</p>
+        <p class="text-sm text-navy/60">Rocznik ${esc(p.year)} · nr ${esc(p.number)}</p>
       </div>`).join("")
-      : `<p class="muted">Brak zawodników na tej pozycji w przykładowych danych.</p>`;
+      : `<p class="col-span-full text-navy/60">Brak zawodników na tej pozycji w przykładowych danych.</p>`;
   };
   tabs.addEventListener("click", (e) => {
     const b = e.target.closest(".club-tab");
@@ -172,8 +172,4 @@
     renderClub();
   });
   renderClub();
-
-  /* ---- Start: sekcja z adresu #hash albo pierwsza ---- */
-  const initial = location.hash.slice(1);
-  setActive(ORDER.includes(initial) ? initial : ORDER[0], { push: false });
 })();
