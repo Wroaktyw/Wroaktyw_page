@@ -1,16 +1,17 @@
 /* WROAKTYW · app.js
-   Motyw, menu, komunikat pilotażu, Aktualności (SZKIC), Pętla (węzły + autoplay),
-   przełączanie sceny wg sekcji, kluby, okna, animacje wejścia. */
+   Menu sekcji, klimaty po lewej, treść po prawej, Pętla WROAKTYW,
+   Aktualności (SZKIC), Kluby (PRZYKŁAD), okna, motyw. */
 (() => {
   const root = document.documentElement;
   const LOGO_MARK = "assets/01_WROAKTYW_Logo_znak.svg";
+  const ORDER = ["aktualnosci", "o-aplikacji", "kluby", "partnerzy", "wspieram"];
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---- Motyw Jasny / Ciemny (wszystkie przełączniki) ---- */
+  /* ---- Motyw Jasny / Ciemny ---- */
   const applyTheme = (t) => {
     root.dataset.theme = t;
     $$(".theme-toggle").forEach((b) =>
@@ -21,19 +22,7 @@
   $$(".theme-toggle").forEach((b) =>
     b.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark")));
 
-  /* ---- Menu mobilne ---- */
-  const nav = $(".nav-mobile");
-  const menuBtn = $(".menu-btn");
-  menuBtn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
-  $$(".nav-links a").forEach((a) => a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }));
-
-  /* ---- Komunikaty ---- */
+  /* ---- Komunikaty, okna ---- */
   const toast = $("#toast");
   let toastTimer;
   const showToast = (msg) => {
@@ -44,15 +33,41 @@
   };
   $$("[data-store]").forEach((b) =>
     b.addEventListener("click", () => showToast("Aplikacja jest w pilotażu we Wronkach. Premiera wkrótce.")));
-
   $$("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
   $("#open-support").addEventListener("click", () => $("#support-dialog").showModal());
+
+  /* ---- Przełączanie sekcji: menu i przyciski „Dalej” ---- */
+  const side = $("#side");
+  let current = "aktualnosci";
+
+  const stopLoop = () => clearInterval(loopTimer);
+  const setActive = (key, { push = true } = {}) => {
+    if (!ORDER.includes(key)) key = ORDER[0];
+    current = key;
+    side.dataset.mood = key;
+    $$(".menu-item").forEach((b) => {
+      if (b.dataset.key === key) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    $$(".art").forEach((a) => a.classList.toggle("is-active", a.dataset.art === key));
+    $$(".pane").forEach((p) => p.classList.toggle("is-active", p.dataset.pane === key));
+    if (push) history.replaceState(null, "", "#" + key);
+    if (key === "o-aplikacji") restartLoop(); else stopLoop();
+    if (!reduceMotion) window.scrollTo({ top: 0, behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  };
+
+  $$(".menu-item").forEach((b) => b.addEventListener("click", () => setActive(b.dataset.key)));
+  $$("[data-go]").forEach((b) => b.addEventListener("click", () => setActive(b.dataset.go)));
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.slice(1);
+    if (ORDER.includes(h) && h !== current) setActive(h, { push: false });
+  });
 
   /* ---- Aktualności (SZKIC) ---- */
   const NOTE = "Treść poglądowa, nie opublikowany komunikat.";
   const news = (window.NEWS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
   const articleDialog = $("#article-dialog");
-
   const openArticle = (n) => {
     $("#article-body").innerHTML = `
       <div class="meta"><span>${esc(n.date)}</span><span>${esc(n.category)}</span></div>
@@ -62,43 +77,34 @@
       ${n.body.map((p) => `<p>${esc(p)}</p>`).join("")}`;
     articleDialog.showModal();
   };
-
-  const newsCard = (n, i) => `
-    <article class="tile news-card lift ${i === 0 ? "w-6" : "w-3"}" role="button" tabindex="0" data-id="${esc(n.id)}">
+  $("#news-grid").innerHTML = news.map((n, i) => `
+    <article class="card news-card ${i === 0 ? "wide" : ""}" role="button" tabindex="0" data-id="${esc(n.id)}">
       <div class="meta"><span>${esc(n.date)}</span><span>${esc(n.category)}</span></div>
       <span class="badge">SZKIC</span>
       <h3>${esc(n.title)}</h3>
       <p>${esc(n.excerpt)}</p>
-    </article>`;
-
-  const grid = $("#news-grid");
-  grid.innerHTML = news.map(newsCard).join("");
-  grid.querySelectorAll(".news-card").forEach((card) => {
+    </article>`).join("");
+  $$(".news-card").forEach((card) => {
     const item = () => news.find((n) => n.id === card.dataset.id);
     card.addEventListener("click", () => openArticle(item()));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openArticle(item()); }
     });
   });
-
   if (news[0]) {
     const latest = $("#latest-news");
-    latest.innerHTML = `<p class="label">Najnowszy wpis</p><span class="badge">SZKIC</span>
-      <h2>${esc(news[0].title)}</h2><p class="muted">${esc(news[0].excerpt)}</p>`;
+    latest.innerHTML = `<div class="card"><p class="label">Najnowszy wpis</p><span class="badge">SZKIC</span>
+      <h2 style="font-size:1.8rem;color:#FFFFFF">${esc(news[0].title)}</h2>
+      <p style="color:#FFFFFF">${esc(news[0].excerpt)}</p></div>`;
     latest.addEventListener("click", (e) => { e.preventDefault(); openArticle(news[0]); });
   }
-
   $("#copy-link").addEventListener("click", async () => {
     const url = location.href.split("#")[0] + "#aktualnosci";
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast("Link skopiowany.");
-    } catch (e) {
-      showToast("Nie udało się skopiować. Skopiuj adres z paska przeglądarki.");
-    }
+    try { await navigator.clipboard.writeText(url); showToast("Link skopiowany."); }
+    catch (e) { showToast("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."); }
   });
 
-  /* ---- Pętla WROAKTYW: węzły i autoplay ---- */
+  /* ---- Pętla WROAKTYW: węzły w klimacie + opis po prawej ---- */
   const STEPS = [
     { t: "1. Trenujesz", d: "Bieg, marsz, rower lub trening siłowy, od 15 minut czystego ruchu z GPS lub czujnika zegarka." },
     { t: "2. Zbierasz WRONY", d: "1 WRON za każde pełne 15 minut biegu lub 30 minut innego ruchu. Dzienny limit: 6 WRON." },
@@ -109,68 +115,28 @@
   ];
   const nodes = $$(".node");
   let step = 0;
-  let timer = null;
+  let loopTimer = null;
 
   const setStep = (i) => {
     step = i;
-    nodes.forEach((n, k) => n.classList.toggle("active", k === i));
+    nodes.forEach((n, k) => n.classList.toggle("is-active", k === i));
     $("#step-title").textContent = STEPS[i].t;
     $("#step-text").textContent = STEPS[i].d;
   };
-  const restartTimer = () => {
+  function restartLoop() {
+    clearInterval(loopTimer);
     if (reduceMotion) return;
-    clearInterval(timer);
-    timer = setInterval(() => setStep((step + 1) % STEPS.length), 3500);
-  };
+    loopTimer = setInterval(() => setStep((step + 1) % STEPS.length), 3500);
+  }
   nodes.forEach((n, k) => {
-    n.addEventListener("click", () => { setStep(k); restartTimer(); });
+    n.addEventListener("click", () => { setStep(k); restartLoop(); });
     n.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStep(k); restartTimer(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStep(k); restartLoop(); }
     });
   });
   setStep(0);
-  restartTimer();
 
-  /* ---- Scena (lewy ekran) reaguje na przewijanie prawej strony ---- */
-  const sceneMap = {
-    "aktualnosci": "phone",
-    "o-aplikacji": "loop",
-    "kluby": "club",
-    "partnerzy": "coupon",
-    "wspieram": "coupon"
-  };
-  const panels = $$(".panel");
-  const showPanel = (key) => panels.forEach((p) => p.classList.toggle("active", p.dataset.panel === key));
-
-  if ("IntersectionObserver" in window) {
-    const sceneObs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting && sceneMap[en.target.id]) showPanel(sceneMap[en.target.id]);
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    Object.keys(sceneMap).forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) sceneObs.observe(el);
-    });
-  }
-
-  /* ---- Animacje wejścia kafelków ---- */
-  const revealEls = $$(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("in"));
-  } else {
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("in");
-          revealObs.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach((el) => revealObs.observe(el));
-  }
-
-  /* ---- Kluby: zakładki, filtr pozycji, kadra ---- */
+  /* ---- Kluby (PRZYKŁAD) ---- */
   const clubs = window.CLUBS || [];
   const POSITIONS = [
     ["Wszyscy", "Wszyscy"], ["Bramkarz", "Bramkarze"], ["Obrońca", "Obrońcy"],
@@ -179,7 +145,6 @@
   let clubIdx = 0;
   let pos = "Wszyscy";
   const tabs = $("#club-tabs");
-
   tabs.innerHTML = clubs.map((c, i) =>
     `<button class="club-tab" role="tab" type="button" aria-selected="${i === 0}" data-i="${i}">${esc(c.name)}</button>`).join("");
   $("#pos-filters").innerHTML = POSITIONS.map(([v, label]) =>
@@ -205,7 +170,6 @@
       </div>`).join("")
       : `<p class="muted">Brak zawodników na tej pozycji w przykładowych danych.</p>`;
   };
-
   tabs.addEventListener("click", (e) => {
     const b = e.target.closest(".club-tab");
     if (!b) return;
@@ -219,4 +183,8 @@
     renderClub();
   });
   renderClub();
+
+  /* ---- Start: sekcja z adresu #hash albo pierwsza ---- */
+  const initial = location.hash.slice(1);
+  setActive(ORDER.includes(initial) ? initial : ORDER[0], { push: false });
 })();
