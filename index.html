@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WROAKTYW · Włącz aktywność we Wronkach</title>
+<meta name="description" content="WROAKTYW: lokalna gra sportowa dla mieszkańców Gminy Wronki. Pilotaż.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { if (localStorage.getItem('wroaktyw-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="WROAKTYW, strona główna">
+      <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="48" height="48">
+      <img class="logo-full" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW" width="240" height="60">
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Główna nawigacja">
+      <a href="#aktualnosci">Aktualności</a>
+      <a href="#o-aplikacji">O aplikacji</a>
+      <a href="#kluby">Kluby</a>
+      <a href="#partnerzy">Partnerzy</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Przełącz na tryb ciemny">
+        <span aria-hidden="true">☀</span><span aria-hidden="true">☾</span>
+      </button>
+      <span class="icon-link soon" aria-label="Facebook WROAKTYW, wkrótce">Facebook (wkrótce)</span>
+      <span class="icon-link soon" aria-label="Instagram WROAKTYW, wkrótce">Instagram (wkrótce)</span>
+      <button class="btn btn-ghost store-btn" type="button" data-store>App Store</button>
+      <button class="btn btn-ghost store-btn" type="button" data-store>Google Play</button>
+      <a class="btn btn-primary" href="#wspieram">Wspieram</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- B. HERO -->
+  <section class="section hero" aria-label="Wprowadzenie">
+    <div class="bento">
+      <article class="tile tile-hero w-4">
+        <p class="label">GMINA WRONKI · PILOTAŻ</p>
+        <h1>Włącz aktywność we Wronkach</h1>
+        <p>WROAKTYW zamienia prawdziwy ruch w nagrody u lokalnych firm. Łączy mieszkańców i kibiców lokalnego sportu w uczciwej rywalizacji.</p>
+        <div class="cta-row">
+          <button class="btn btn-ghost store-btn" type="button" data-store>App Store</button>
+          <button class="btn btn-ghost store-btn" type="button" data-store>Google Play</button>
+          <span class="btn btn-ghost soon" aria-disabled="true">Facebook (wkrótce)</span>
+          <span class="btn btn-ghost soon" aria-disabled="true">Instagram (wkrótce)</span>
+        </div>
+      </article>
+      <div class="stack w-2">
+        <a class="tile" id="latest-news" href="#aktualnosci"></a>
+        <article class="tile">
+          <h2>Sponsor tytularny</h2>
+          <p>Miejsce na Sponsora Tytularnego aplikacji. Szukamy partnera. Kontakt: <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a></p>
+          <a class="text-link" href="#kluby">Przejdź do klubów</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. AKTUALNOŚCI -->
+  <section class="section" id="aktualnosci">
+    <h2 class="section-title">Aktualności</h2>
+    <div class="bento" id="news-grid"></div>
+  </section>
+
+  <!-- D. O APLIKACJI -->
+  <section class="section" id="o-aplikacji">
+    <h2 class="section-title">O aplikacji</h2>
+    <div class="bento">
+      <article class="tile w-4">
+        <h3>Pętla WROAKTYW</h3>
+        <ol class="steps">
+          <li>Trenujesz</li><li>Zbierasz WRONY</li><li>Saldo i ranking</li>
+          <li>Katalog lub wyzwanie</li><li>Kod u partnera</li><li>Kolejny trening</li>
+        </ol>
+      </article>
+      <article class="tile w-2">
+        <h3>Prawdziwy ruch i Złote Punkty</h3>
+        <p>1 WRON za każde pełne 15 min biegu lub 30 min marszu, roweru czy treningu siłowego. Dzienny limit: 6 WRON. Kroki i wpisy ręczne są odrzucane.</p>
+        <p>Złote Punkty (strefa 20 m) na lokalnych trasach we Wronkach dają +2 WRONY raz na 7 dni.</p>
+      </article>
+      <article class="tile w-2">
+        <h3>Zegarki i aplikacje Zdrowia</h3>
+        <p>Na start synchronizacja przez Apple Zdrowie i Google Health Connect.</p>
+        <p class="muted">Garmin, Polar, Huawei, Xiaomi, Suunto: w planach, po sprawdzeniu warunków API.</p>
+      </article>
+      <article class="tile w-2">
+        <h3>Ligi: Brązowa, Srebrna i Złota</h3>
+        <p>Tygodniowe awanse i spadki, podliczane w niedzielę o 23:59. Nagrody miesięczne i bonusy za regularność: +2 WRONY za 3 dni, +4 WRONY za 5 dni. Wymiana WRON na voucher nie obniża pozycji w lidze.</p>
+      </article>
+      <article class="tile w-3">
+        <h3><span class="live">LIVE</span> Mecze</h3>
+        <p>Relacje tekstowe na żywo z meczów lokalnych drużyn: gole, minuty, kartki i przebieg spotkania, prowadzone przez scouta WROAKTYW.</p>
+      </article>
+      <article class="tile w-3">
+        <h3>Vouchery u lokalnych firm</h3>
+        <p>Wymieniasz WRONY w katalogu na jednorazowy kod QR i 6-znakowy kod, ważny 30 dni. Realizujesz go przy kasie u partnera we Wronkach.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- E. KLUBY -->
+  <section class="section" id="kluby">
+    <h2 class="section-title">Kluby</h2>
+    <p class="notice">Dane poglądowe. Składy i zdjęcia będą publikowane po przekazaniu zgody klubu i zgód opiekunów zawodników niepełnoletnich.</p>
+    <div class="club-tabs" id="club-tabs" role="tablist"></div>
+    <article class="tile club-card">
+      <span class="badge">PRZYKŁAD</span>
+      <h3 id="club-name"></h3>
+      <p id="club-meta" class="muted"></p>
+      <p id="club-desc"></p>
+      <div class="filters" id="pos-filters" role="group" aria-label="Filtr po pozycji"></div>
+      <div class="bento players" id="player-grid"></div>
+    </article>
+  </section>
+
+  <!-- F. PARTNERZY -->
+  <section class="section" id="partnerzy">
+    <h2 class="section-title">Partnerzy i Sponsorzy</h2>
+    <div class="bento">
+      <article class="tile w-3">
+        <h3>Sponsor tytularny</h3>
+        <p>Miejsce na Sponsora Tytularnego aplikacji. Szukamy partnera. Kontakt: <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a></p>
+      </article>
+      <article class="tile w-3">
+        <h3>Sponsorzy i partnerzy wspierający</h3>
+        <div class="logo-slots">
+          <span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span>
+        </div>
+      </article>
+      <article class="tile w-3">
+        <h3>Dołącz jako partner</h3>
+        <p>Dla lokalnych firm i usługodawców: brak opłat za dołączenie, własny limit kuponów. Realizacja kodu z przeglądarki na telefonie lub komputerze, zabezpieczona PIN-em punktu.</p>
+      </article>
+      <article class="tile w-3">
+        <h3>Zamknięte Ligi Firmowe</h3>
+        <p>Dla lokalnych pracodawców i zespołów: prywatna liga z kodem dostępu oraz raport zbiorczy przy co najmniej 5 uczestnikach.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- G. WSPIERAM -->
+  <section class="section" id="wspieram">
+    <article class="tile tile-accent">
+      <h2>Wspieram WROAKTYW</h2>
+      <p>WROAKTYW prowadzi Stowarzyszenie Wroaktyw jako inicjatywa non-profit z Gminy Wronki.</p>
+      <button class="btn btn-primary" type="button" id="open-support">Wesprzyj Stowarzyszenie</button>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="bento">
+    <div class="w-2">
+      <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="" width="48" height="48">
+      <img class="logo-full" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW" width="240" height="60">
+      <p class="muted">Stowarzyszenie Wroaktyw działa w Gminie Wronki, budując lokalną aktywność fizyczną.</p>
+    </div>
+    <nav class="w-2" aria-label="Dokumenty">
+      <h3>Dokumenty</h3>
+      <a href="regulamin.html">Regulamin</a><br>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a><br>
+      <a href="sklep.html">Sklep WROAKTYW, wkrótce po pilotażu</a>
+    </nav>
+    <div class="w-2">
+      <h3>Kontakt</h3>
+      <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a><br>
+      <span class="soon">Facebook i Instagram: wkrótce</span>
+      <p class="muted">KRS, NIP, REGON: w trakcie rejestracji.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Okno artykułu -->
+<dialog id="article-dialog" class="dialog" aria-labelledby="article-title">
+  <div class="dialog-body" id="article-body"></div>
+  <div class="dialog-actions">
+    <button class="btn btn-ghost" type="button" id="copy-link">Kopiuj link</button>
+    <button class="btn btn-primary" type="button" data-close>Zamknij</button>
+  </div>
+</dialog>
+
+<!-- Okno Wspieram -->
+<dialog id="support-dialog" class="dialog" aria-labelledby="support-title">
+  <h2 id="support-title">Wspieram WROAKTYW</h2>
+  <p>Wpłaty na rozwój inicjatywy będą prowadzone na stronie wroaktyw.pl oraz w serwisie zrzutka.pl po wpisie Stowarzyszenia do KRS. Wpłaty nie dają punktów WRON. Już teraz możesz napisać do nas: <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a></p>
+  <div class="dialog-actions">
+    <button class="btn btn-primary" type="button" data-close>Zamknij</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data-news.js"></script>
+<script src="data-clubs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
