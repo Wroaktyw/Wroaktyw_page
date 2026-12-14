@@ -1,13 +1,26 @@
-/* WROAKTYW · script.js · wersja 3 (Editorial Split Layout)
+/* WROAKTYW · script.js · wersja 4 (Editorial Light Split Layout)
    Lewy panel nawigacji (desktop) / wysuwana szuflada (mobile),
-   automatyczne podświetlanie aktywnej podstrony, Pętla WROAKTYW,
-   kalkulator WRON, Aktualności (SZKIC), Kluby WZPN (PRZYKŁAD). */
+   automatyczne podświetlanie aktywnej podstrony, naprawa ścieżek grafik,
+   Pętla WROAKTYW, kalkulator WRON, Aktualności (SZKIC), Kluby WZPN (PRZYKŁAD). */
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---- Zabezpieczenie wyświetlania zdjęć (np. we Wspieram / podstronach) ---- */
+  $$("img").forEach((img) => {
+    const src = img.getAttribute("src") || "";
+    if (!src) return;
+    img.addEventListener("error", () => {
+      if (src.includes("wspieram") && !img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "assets/09_wspieram_inicjatywe.jpg";
+        if (img.parentElement) img.parentElement.classList.remove("is-empty");
+      }
+    });
+  });
 
   /* ---- Podświetlenie aktywnej zakładki w lewym menu ---- */
   const currentFile = (location.pathname.split("/").pop() || "index.html").toLowerCase();
