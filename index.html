@@ -5,104 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WROAKTYW · Włącz aktywność we Wronkach</title>
 <meta name="description" content="WROAKTYW: lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic. Tablica, mecze LIVE, ligi i nagrody u lokalnych firm.">
-<meta name="theme-color" content="#170668">
+<meta name="theme-color" content="#F3ECE1">
 <link rel="icon" href="assets/01_WROAKTYW_Logo_znak.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: { sans: ['Carlito', 'Calibri', 'system-ui', 'sans-serif'] },
-        colors: {
-          navy: '#170668',      // granat marki: ciemne bloki
-          violet: '#5A09BD',    // fiolet marki: przyciski na jasnym tle
-          violet2: '#8A45EA',
-          gold: '#E19C0B',      // złoto marki: główny akcent, przyciski na ciemnym tle
-          goldDark: '#C98400',
-          blue: '#1C8DE6',
-          indigo: '#5B50E6',
-          pink: '#E0148F',
-          live: '#C50490',      // WYŁĄCZNIE znacznik LIVE
-          paper: '#F7F6FA',     // jasne tło
-          ink: '#1E1A33'        // tekst na jasnym tle
-        }
-      }
-    }
-  };
-</script>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
-<body class="bg-paper font-sans text-ink antialiased">
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-navy">Przejdź do treści</a>
-
-<!-- NAWIGACJA -->
-<header class="site-header sticky top-0 z-50 h-16 border-b border-black/5 bg-paper/90 backdrop-blur-md md:h-20">
-  <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-6 px-5">
-    <a href="index.html" class="flex items-center" aria-label="WROAKTYW, strona główna">
-      <img class="logo-wide" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW" width="236" height="44">
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WROAKTYW, strona główna">
+      <img class="logo-wide" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW · Włącz aktywność" width="240" height="44">
       <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="48" height="48">
     </a>
-    <nav class="hidden items-center gap-7 text-[13px] font-bold uppercase tracking-wider lg:flex" aria-label="Główna nawigacja">
-      <a class="hover:text-violet" href="jak-to-dziala.html">Jak to działa</a>
-      <a class="hover:text-violet" href="ligi-i-nagrody.html">Ligi i Nagrody</a>
-      <a class="hover:text-violet" href="mecze-live.html">Mecze LIVE</a>
-      <a class="hover:text-violet" href="aktualnosci.html">Aktualności</a>
-      <a class="hover:text-violet" href="kluby.html">Kluby</a>
-      <a class="hover:text-violet" href="partnerzy.html">Partnerzy</a>
-      <a class="hover:text-violet" href="o-nas.html">O nas</a>
+    <nav class="nav-desktop" aria-label="Główna nawigacja">
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="aktualnosci.html">Aktualności</a>
+      <a href="kluby.html">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+      <a href="o-nas.html">O nas</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a href="wspieram.html" class="hidden h-11 items-center rounded-full bg-gold px-5 text-sm font-bold text-navy transition hover:bg-goldDark sm:inline-flex">Wspieram WROAKTYW</a>
-      <button id="menu-btn" class="menu-toggle !w-auto !h-11 !p-0 !px-5 !gap-0 inline-flex items-center rounded-full bg-navy text-sm font-bold text-white lg:hidden" type="button" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm" href="wspieram.html">Wspieram WROAKTYW</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
-  <nav id="menu-mobile" class="menu-mobile hidden border-t border-black/5 bg-paper px-5 py-4 lg:hidden" aria-label="Menu mobilne">
-    <div class="grid gap-1 text-lg font-bold uppercase">
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="jak-to-dziala.html">Jak to działa</a>
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="ligi-i-nagrody.html">Ligi i Nagrody</a>
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="mecze-live.html">Mecze LIVE</a>
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="aktualnosci.html">Aktualności</a>
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="kluby.html">Kluby</a>
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="partnerzy.html">Partnerzy</a>
-      <a class="rounded-xl px-3 py-3 hover:bg-navy/5" href="o-nas.html">O nas</a>
-      <a class="mt-2 rounded-xl bg-gold px-3 py-3 text-navy" href="wspieram.html">Wspieram WROAKTYW</a>
-    </div>
+  <nav id="menu-mobile" class="menu-mobile" aria-label="Menu mobilne">
+    <a href="jak-to-dziala.html">Jak to działa</a>
+    <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+    <a href="mecze-live.html">Mecze LIVE</a>
+    <a href="aktualnosci.html">Aktualności</a>
+    <a href="kluby.html">Kluby</a>
+    <a href="partnerzy.html">Dla Partnerów</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="wspieram.html">Wspieram WROAKTYW</a>
   </nav>
 </header>
-
 <main id="main">
 
-  <!-- HERO: pełny granatowy blok -->
-  <section class="relative overflow-hidden bg-navy py-20 text-white md:py-32" aria-labelledby="hero-title">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMid slice">
-        <path d="M900 -60 A 520 520 0 0 1 1320 520" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
-        <path d="M760 860 A 430 430 0 0 0 1240 330" fill="none" stroke="rgba(225,156,11,0.25)" stroke-width="2"/>
-        <path d="M1010 -20 A 300 300 0 0 1 1300 260" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
-      </svg>
-    </div>
-    <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2">
+  <section class="hero hero-dark" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
       <div>
-        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold">
-          <span class="h-2 w-2 rounded-full bg-gold"></span>Pilotaż · Gmina Wronki
-        </span>
-        <h1 id="hero-title" class="mt-6 text-5xl font-bold uppercase leading-[0.95] tracking-tight md:text-7xl">
-          Włącz aktywność we Wronkach.<br><span class="text-gold">Zamień treningi w lokalne nagrody.</span>
-        </h1>
-        <p class="mt-7 max-w-xl text-lg text-white/80">WROAKTYW to lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic, prowadzona przez Stowarzyszenie Wroaktyw. Łączy ruch z lokalnym życiem sportowym i ofertami lokalnych firm.</p>
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href="jak-to-dziala.html" class="inline-flex h-14 items-center justify-center rounded-full bg-gold px-8 font-bold text-navy transition hover:-translate-y-0.5 hover:bg-goldDark">Poznaj zasady gry</a>
-          <a href="mecze-live.html" class="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-8 font-bold text-white transition hover:bg-white/10">Mecze lokalne LIVE</a>
+        <span class="pill">Pilotaż · Gmina Wronki</span>
+        <h1 id="hero-title" class="display-u">Włącz aktywność we Wronkach. Zamień treningi w lokalne nagrody.</h1>
+        <p class="lead">WROAKTYW to lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic, prowadzona przez Stowarzyszenie Wroaktyw. Łączy ruch z lokalnym życiem sportowym i ofertami lokalnych firm.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="jak-to-dziala.html">Poznaj zasady gry</a>
+          <a class="btn btn-outline" href="mecze-live.html">Mecze lokalne LIVE</a>
         </div>
-        <p class="mt-6 text-sm text-white/60">Projekt non-profit prowadzony przez Stowarzyszenie Wroaktyw · Konto od 16. roku życia</p>
+        <p class="trust">Projekt non-profit prowadzony przez Stowarzyszenie Wroaktyw · Konto od 16. roku życia</p>
       </div>
 
-      <div class="loop-card rounded-[28px] bg-white p-8 text-center text-ink shadow-2xl" aria-label="Pętla WROAKTYW: sześć kroków">
-        <p class="eyebrow text-goldDark">Pętla WROAKTYW</p>
+      <div class="loop-card" aria-label="Pętla WROAKTYW: sześć kroków">
+        <p class="eyebrow">Pętla WROAKTYW</p>
         <div class="loop-ring">
           <img class="loop-hub" src="assets/01_WROAKTYW_Logo_znak.svg" alt="" width="96" height="96">
           <button class="loop-step is-active" type="button" style="--a:-90deg" data-step="0" aria-pressed="true" aria-label="Krok 1: Trenujesz">1</button>
@@ -113,158 +75,149 @@
           <button class="loop-step" type="button" style="--a:210deg" data-step="5" aria-pressed="false" aria-label="Krok 6: Kolejny trening">6</button>
         </div>
         <div class="loop-detail" aria-live="polite">
-          <h2 id="loop-title" class="text-xl font-bold">1. Trenujesz</h2>
-          <p id="loop-text" class="mx-auto max-w-[30ch] text-ink/70">Zegarek lub aplikacja Zdrowia zapisuje minimum 15 minut ruchu. Kroki i wpisy ręczne się nie liczą.</p>
+          <h2 id="loop-title">1. Trenujesz</h2>
+          <p id="loop-text">Zegarek lub aplikacja Zdrowia zapisuje minimum 15 minut ruchu. Kroki i wpisy ręczne się nie liczą.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CO TO JEST -->
-  <section class="bg-paper py-24 md:py-40" aria-labelledby="co-title">
-    <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
-      <div class="photo-block aspect-[16/10] rounded-[28px] shadow-xl">
-        <img src="assets/01_aktywnosc_trening.jpg" alt="Mieszkańcy trenujący na świeżym powietrzu" class="h-full w-full object-cover" onerror="this.parentElement.classList.add('is-empty')">
+  <section class="block" aria-labelledby="co-title">
+    <div class="wrap split-u">
+      <div class="photo">
+        <img src="assets/01_aktywnosc_trening.jpg" alt="Mieszkańcy trenujący na świeżym powietrzu" onerror="this.parentElement.classList.add('is-empty')">
       </div>
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.14em] text-violet">Co to jest Wroaktyw</p>
-        <h2 id="co-title" class="mt-4 text-4xl font-bold uppercase leading-none tracking-tight md:text-5xl">Ruch mieszkańców, który wraca do miasta</h2>
-        <p class="mt-6 text-lg text-ink/75">WROAKTYW to lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic, prowadzona przez Stowarzyszenie Wroaktyw. Łączy ruch z lokalnym życiem sportowym oraz ofertami lokalnych firm.</p>
+        <p class="eyebrow">Co to jest Wroaktyw</p>
+        <h2 id="co-title" class="h-u">Ruch mieszkańców, który wraca do miasta</h2>
+        <p class="lead-sm">WROAKTYW to lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic, prowadzona przez Stowarzyszenie Wroaktyw. Łączy ruch z lokalnym życiem sportowym oraz ofertami lokalnych firm.</p>
       </div>
     </div>
   </section>
 
-  <!-- JAK TO DZIAŁA -->
-  <section class="relative overflow-hidden bg-navy py-24 text-white md:py-40" aria-labelledby="jak-title">
-    <div class="mx-auto grid max-w-7xl items-start gap-14 px-5 lg:grid-cols-2">
+  <section class="block dark-block" aria-labelledby="jak-title">
+    <div class="wrap split-u">
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.14em] text-gold">Jak to działa</p>
-        <h2 id="jak-title" class="mt-4 text-4xl font-bold uppercase leading-none tracking-tight md:text-6xl">Od treningu do nagrody</h2>
-        <p class="mt-6 text-lg text-white/75">Bez liczenia kroków i bez ręcznych wpisów. Wystarczy zegarek albo aplikacja Zdrowia.</p>
+        <p class="eyebrow">Jak to działa</p>
+        <h2 id="jak-title" class="h-u">Od treningu do nagrody</h2>
+        <p class="lead-sm">Bez liczenia kroków i bez ręcznych wpisów. Wystarczy zegarek albo aplikacja Zdrowia.</p>
       </div>
-      <ol class="divide-y divide-white/15 border-y border-white/15">
-        <li class="grid grid-cols-[72px_1fr] gap-5 py-7"><span class="text-4xl font-bold leading-none text-gold">01</span><div><h3 class="text-2xl font-bold uppercase">Trenujesz</h3><p class="mt-2 text-white/75">Minimum 15 minut czystego ruchu z zegarka lub aplikacji Zdrowia.</p></div></li>
-        <li class="grid grid-cols-[72px_1fr] gap-5 py-7"><span class="text-4xl font-bold leading-none text-gold">02</span><div><h3 class="text-2xl font-bold uppercase">Zbierasz WRON</h3><p class="mt-2 text-white/75">WRONY za pełne 15 min biegu albo 30 min marszu, roweru i treningu siłowego. Dzienny limit: 6 WRON. Siłownia, basen i inne bez GPS: maks. 4 WRON dziennie.</p></div></li>
-        <li class="grid grid-cols-[72px_1fr] gap-5 py-7"><span class="text-4xl font-bold leading-none text-gold">03</span><div><h3 class="text-2xl font-bold uppercase">Tablica</h3><p class="mt-2 text-white/75">Wpis pojawia się na Tablicy wśród treningów sąsiadów, relacji LIVE i wydarzeń.</p></div></li>
-        <li class="grid grid-cols-[72px_1fr] gap-5 py-7"><span class="text-4xl font-bold leading-none text-gold">04</span><div><h3 class="text-2xl font-bold uppercase">Odbierasz nagrodę</h3><p class="mt-2 text-white/75">Wymieniasz WRON na vouchery u lokalnych firm. Kod realizujesz przy kasie u partnera.</p></div></li>
+      <ol class="steps-u">
+        <li><span class="n">01</span><div><h3>Trenujesz</h3><p>Minimum 15 minut czystego ruchu z zegarka lub aplikacji Zdrowia.</p></div></li>
+        <li><span class="n">02</span><div><h3>Zbierasz WRON</h3><p>WRONY za pełne 15 min biegu albo 30 min marszu, roweru i treningu siłowego. Dzienny limit: 6 WRON. Siłownia, basen i inne bez GPS: maks. 4 WRON dziennie.</p></div></li>
+        <li><span class="n">03</span><div><h3>Tablica</h3><p>Wpis pojawia się na Tablicy wśród treningów sąsiadów, relacji LIVE i wydarzeń.</p></div></li>
+        <li><span class="n">04</span><div><h3>Odbierasz nagrodę</h3><p>Wymieniasz WRON na vouchery u lokalnych firm. Kod realizujesz przy kasie u partnera.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <!-- TABLICA -->
-  <section class="bg-paper py-24 md:py-40" aria-labelledby="tablica-title">
-    <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
-      <div class="order-2 lg:order-1">
-        <p class="text-sm font-bold uppercase tracking-[0.14em] text-violet">Serce aplikacji</p>
-        <h2 id="tablica-title" class="mt-4 text-4xl font-bold uppercase leading-none tracking-tight md:text-5xl">Tablica: wpisy, LIVE i kluby</h2>
-        <p class="mt-6 text-lg text-ink/75">Wpisy treningowe mieszkańców, relacje tekstowe na żywo z meczów lokalnych drużyn, zakładki klubów ze składami zgłaszanymi do WZPN oraz zapowiedzi wydarzeń, np. Wronieckich biegów.</p>
-        <a href="jak-to-dziala.html" class="mt-7 inline-block font-bold text-violet underline-offset-4 hover:underline">Zobacz, jak działa Tablica</a>
+  <section class="block" aria-labelledby="tablica-title">
+    <div class="wrap split-u rev">
+      <div>
+        <p class="eyebrow">Serce aplikacji</p>
+        <h2 id="tablica-title" class="h-u">Tablica: wpisy, LIVE i kluby</h2>
+        <p class="lead-sm">Wpisy treningowe mieszkańców, relacje tekstowe na żywo z meczów lokalnych drużyn, zakładki klubów ze składami zgłaszanymi do WZPN oraz zapowiedzi wydarzeń, np. Wronieckich biegów.</p>
+        <a class="text-link" href="jak-to-dziala.html">Zobacz, jak działa Tablica</a>
       </div>
-      <div class="photo-block order-1 aspect-[16/10] rounded-[28px] shadow-xl lg:order-2">
-        <img src="assets/05_tablica_spolecznosc.jpg" alt="Zespół planujący lokalne wydarzenia" class="h-full w-full object-cover" onerror="this.parentElement.classList.add('is-empty')">
+      <div class="photo">
+        <img src="assets/05_tablica_spolecznosc.jpg" alt="Zespół planujący lokalne wydarzenia" onerror="this.parentElement.classList.add('is-empty')">
       </div>
     </div>
   </section>
 
-  <!-- LIGI I NAGRODY -->
-  <section class="bg-navy py-24 text-white md:py-40" aria-labelledby="ligi-title">
-    <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
-      <div class="photo-block aspect-[16/10] rounded-[28px] shadow-xl">
-        <img src="assets/02_rywalizacja_ligi.jpg" alt="Rywalizacja w lidze" class="h-full w-full object-cover" onerror="this.parentElement.classList.add('is-empty')">
+  <section class="block dark-block" aria-labelledby="ligi-title">
+    <div class="wrap split-u">
+      <div class="photo">
+        <img src="assets/02_rywalizacja_ligi.jpg" alt="Rywalizacja w lidze" onerror="this.parentElement.classList.add('is-empty')">
       </div>
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.14em] text-gold">Ligi i nagrody</p>
-        <h2 id="ligi-title" class="mt-4 text-4xl font-bold uppercase leading-none tracking-tight md:text-5xl">Brązowa, Srebrna, Złota</h2>
-        <p class="mt-6 text-lg text-white/75">Tygodniowe awanse, miesięczne nagrody i katalog od lokalnych firm. Wymiana WRON na voucher obniża Saldo, nie wynik w Lidze.</p>
-        <a href="ligi-i-nagrody.html" class="mt-8 inline-flex h-14 items-center rounded-full bg-gold px-8 font-bold text-navy transition hover:bg-goldDark">Ligi i Nagrody</a>
+        <p class="eyebrow">Ligi i nagrody</p>
+        <h2 id="ligi-title" class="h-u">Brązowa, Srebrna, Złota</h2>
+        <p class="lead-sm">Tygodniowe awanse, miesięczne nagrody i katalog od lokalnych firm. Wymiana WRON na voucher obniża Saldo, nie wynik w Lidze.</p>
+        <a class="btn btn-primary" href="ligi-i-nagrody.html">Ligi i Nagrody</a>
       </div>
     </div>
   </section>
 
-  <!-- MECZE LIVE -->
-  <section class="bg-paper py-24 md:py-40" aria-labelledby="live-title">
-    <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
+  <section class="block" aria-labelledby="live-title">
+    <div class="wrap split-u rev">
       <div>
-        <span class="inline-block rounded-full bg-live px-4 py-1.5 text-sm font-bold tracking-wider text-white">LIVE</span>
-        <h2 id="live-title" class="mt-5 text-4xl font-bold uppercase leading-none tracking-tight md:text-5xl">Mecze lokalnych drużyn</h2>
-        <p class="mt-6 text-lg text-ink/75">Relacje tekstowe ze stadionu: gole, minuty, kartki i przebieg spotkania, prowadzone przez scouta WROAKTYW.</p>
-        <a href="mecze-live.html" class="mt-7 inline-block font-bold text-violet underline-offset-4 hover:underline">Mecze LIVE</a>
+        <span class="live-u">LIVE</span>
+        <h2 id="live-title" class="h-u">Mecze lokalnych drużyn</h2>
+        <p class="lead-sm">Relacje tekstowe ze stadionu: gole, minuty, kartki i przebieg spotkania, prowadzone przez scouta WROAKTYW.</p>
+        <a class="text-link" href="mecze-live.html">Mecze LIVE</a>
       </div>
-      <div class="photo-block aspect-[16/10] rounded-[28px] shadow-xl">
-        <img src="assets/04_mecze_live_stadion.jpg" alt="Lokalny stadion" class="h-full w-full object-cover" onerror="this.parentElement.classList.add('is-empty')">
+      <div class="photo">
+        <img src="assets/04_mecze_live_stadion.jpg" alt="Lokalny stadion" onerror="this.parentElement.classList.add('is-empty')">
       </div>
     </div>
   </section>
 
-  <!-- MENU DZIAŁÓW -->
-  <section class="bg-white py-24 md:py-32" aria-labelledby="menu-title">
-    <div class="mx-auto max-w-7xl px-5">
-      <p class="text-sm font-bold uppercase tracking-[0.14em] text-violet">Wszystko w osobnych działach</p>
-      <h2 id="menu-title" class="mt-4 text-4xl font-bold uppercase leading-none tracking-tight md:text-5xl">Przejdź do tematu</h2>
-      <ul class="mt-12 divide-y divide-ink/10 border-y border-ink/10">
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="jak-to-dziala.html">Jak to działa <small class="text-base font-normal normal-case text-ink/60">Zasady i kalkulator WRON</small></a></li>
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="ligi-i-nagrody.html">Ligi i Nagrody <small class="text-base font-normal normal-case text-ink/60">Ligi, Złote Punkty, katalog</small></a></li>
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="mecze-live.html">Mecze LIVE <small class="text-base font-normal normal-case text-ink/60">Relacje z meczów lokalnych drużyn</small></a></li>
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="aktualnosci.html">Aktualności <small class="text-base font-normal normal-case text-ink/60">Wpisy redakcji, osobny dział</small></a></li>
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="kluby.html">Kluby WZPN <small class="text-base font-normal normal-case text-ink/60">Profile klubów i zasady zgód</small></a></li>
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="partnerzy.html">Dla Partnerów <small class="text-base font-normal normal-case text-ink/60">Oferty dla lokalnych firm</small></a></li>
-        <li><a class="group flex items-baseline justify-between gap-6 py-6 text-2xl font-bold uppercase transition-all hover:pl-4 hover:text-violet md:text-4xl" href="o-nas.html">O nas <small class="text-base font-normal normal-case text-ink/60">Stowarzyszenie Wroaktyw w Wronkach</small></a></li>
+  <section class="block" aria-labelledby="menu-title">
+    <div class="wrap">
+      <p class="eyebrow">Wszystko w osobnych działach</p>
+      <h2 id="menu-title" class="h-u">Przejdź do tematu</h2>
+      <ul class="menu-u" style="margin-top:24px">
+        <li><a href="jak-to-dziala.html">Jak to działa <small>Zasady i kalkulator WRON</small></a></li>
+        <li><a href="ligi-i-nagrody.html">Ligi i Nagrody <small>Ligi, Złote Punkty, katalog</small></a></li>
+        <li><a href="mecze-live.html">Mecze LIVE <small>Relacje z meczów lokalnych drużyn</small></a></li>
+        <li><a href="aktualnosci.html">Aktualności <small>Wpisy redakcji, osobny dział</small></a></li>
+        <li><a href="kluby.html">Kluby WZPN <small>Profile klubów i zasady zgód</small></a></li>
+        <li><a href="partnerzy.html">Dla Partnerów <small>Oferty dla lokalnych firm</small></a></li>
+        <li><a href="o-nas.html">O nas <small>Stowarzyszenie Wroaktyw w Wronkach</small></a></li>
       </ul>
     </div>
   </section>
 
-  <!-- WSPIERAM: osobny slot na grafikę -->
-  <section class="bg-navy py-24 text-white md:py-40" aria-labelledby="wspieram-title">
-    <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
-      <div class="photo-block aspect-[16/10] rounded-[28px] shadow-xl">
-        <img src="assets/09_wspieram_inicjatywe.jpg" alt="Dłoń wrzucająca monetę do domku" class="h-full w-full object-cover" onerror="this.parentElement.classList.add('is-empty')">
+  <section class="block dark-block" aria-labelledby="wspieram-title">
+    <div class="wrap split-u">
+      <div class="photo">
+        <img src="assets/09_wspieram_inicjatywe.jpg" alt="Dłoń wrzucająca monetę do domku" onerror="this.parentElement.classList.add('is-empty')">
       </div>
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.14em] text-gold">Non-profit</p>
-        <h2 id="wspieram-title" class="mt-4 text-4xl font-bold uppercase leading-none tracking-tight md:text-5xl">Wspieram WROAKTYW</h2>
-        <p class="mt-6 text-lg text-white/75">Dobrowolne wsparcie inicjatywy. Wpłaty ruszą po wpisie Stowarzyszenia do KRS i nie dają WRON.</p>
-        <a href="wspieram.html" class="mt-8 inline-flex h-14 items-center rounded-full bg-gold px-8 font-bold text-navy transition hover:bg-goldDark">Dowiedz się więcej</a>
+        <p class="eyebrow">Non-profit</p>
+        <h2 id="wspieram-title" class="h-u">Wspieram WROAKTYW</h2>
+        <p class="lead-sm">Dobrowolne wsparcie inicjatywy. Wpłaty ruszą po wpisie Stowarzyszenia do KRS i nie dają WRON.</p>
+        <a class="btn btn-primary" href="wspieram.html">Dowiedz się więcej</a>
       </div>
     </div>
   </section>
 </main>
-
-<!-- STOPKA -->
-<footer class="border-t border-ink/10 bg-white">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-4">
-    <div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col">
       <img src="assets/01_WROAKTYW_Logo_znak.svg" alt="" width="64" height="64">
-      <p class="mt-4 text-sm text-ink/65">Włącz aktywność: lokalna platforma sportowa Gminy Wronki. Projekt prowadzi Stowarzyszenie Wroaktyw (siedziba: Wronki).</p>
+      <p class="footer-about">Włącz aktywność — lokalna platforma sportowa Gminy Wronki.</p>
+      <p class="footer-muted">Projekt prowadzi Stowarzyszenie Wroaktyw (siedziba: Wronki).</p>
     </div>
-    <nav aria-label="Nawigacja w stopce" class="grid content-start gap-2 text-sm">
-      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-violet">Nawigacja</p>
-      <a class="hover:text-violet" href="jak-to-dziala.html">Jak to działa</a>
-      <a class="hover:text-violet" href="ligi-i-nagrody.html">Ligi i Nagrody</a>
-      <a class="hover:text-violet" href="mecze-live.html">Mecze LIVE</a>
-      <a class="hover:text-violet" href="aktualnosci.html">Aktualności</a>
-      <a class="hover:text-violet" href="kluby.html">Kluby WZPN</a>
-      <a class="hover:text-violet" href="partnerzy.html">Dla Partnerów</a>
-      <a class="hover:text-violet" href="o-nas.html">O nas</a>
-      <a class="hover:text-violet" href="wspieram.html">Wspieram WROAKTYW</a>
+    <nav class="footer-col" aria-label="Nawigacja w stopce">
+      <h2 class="footer-title">Nawigacja</h2>
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="aktualnosci.html">Aktualności</a>
+      <a href="kluby.html">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="wspieram.html">Wspieram WROAKTYW</a>
     </nav>
-    <div class="grid content-start gap-2 text-sm">
-      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-violet">Moduły systemu</p>
-      <p>Relacje meczowe LIVE: <span class="italic text-ink/55">wkrótce</span></p>
-      <p>Panel Scouta LIVE: <span class="italic text-ink/55">dla scoutów, wkrótce</span></p>
-      <p>Strefa Kasjera: <span class="italic text-ink/55">dla partnerów, wkrótce</span></p>
+    <div class="footer-col">
+      <h2 class="footer-title">Moduły systemu</h2>
+      <p>Relacje meczowe LIVE: <span class="soon">wkrótce</span></p>
+      <p>Panel Scouta LIVE: <span class="soon">dla scoutów, wkrótce</span></p>
+      <p>Strefa Kasjera: <span class="soon">dla partnerów, wkrótce</span></p>
     </div>
-    <div class="grid content-start gap-2 text-sm">
-      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-violet">Kontakt i dokumenty</p>
-      <a class="font-bold text-violet" href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a>
-      <a class="hover:text-violet" href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a>
-      <a class="hover:text-violet" href="regulamin.html">Regulamin aplikacji i serwisu</a>
+    <div class="footer-col">
+      <h2 class="footer-title">Kontakt i dokumenty</h2>
+      <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a>
+      <a href="regulamin.html">Regulamin aplikacji i serwisu</a>
     </div>
   </div>
-  <div class="border-t border-ink/10">
-    <p class="mx-auto max-w-7xl px-5 py-6 text-sm text-ink/55">© 2026 Stowarzyszenie Wroaktyw · Wronki</p>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Stowarzyszenie Wroaktyw · Wronki</p>
   </div>
 </footer>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
