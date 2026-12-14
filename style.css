@@ -1,0 +1,226 @@
+/* ==========================================================
+   WROAKTYW · style.css · Etap 1 (Design System, nawigacja,
+   Hero z Pętlą, stopka). Czysty CSS, bez bibliotek.
+   ========================================================== */
+
+/* ---------- 1. Zmienne: paleta i typografia ---------- */
+:root {
+  --navy: #170668;          /* granat główny: nagłówki, tekst, stopka */
+  --purple: #5A09BD;        /* WYŁĄCZNIE główne przyciski CTA */
+  --purple-hover: #470796;
+  --gold: #E19C0B;          /* złoto marki: akcenty, obramowania */
+  --gold-text: #C98400;     /* ciemniejsze złoto do drobnych napisów na jasnym tle */
+  --blue: #1C8DE6;          /* uzupełnienie, odznaki */
+  --magenta: #C50490;       /* WYŁĄCZNIE pigułka LIVE (Etap 3) */
+  --bg: #F8F7F4;            /* tło strony */
+  --surface: #FFFFFF;       /* karty i sekcje kontrastowe */
+  --cream: #F8F7F4;
+  --line: rgba(23, 6, 104, 0.12);
+  --radius-card: 20px;
+  --radius-btn: 12px;
+  --shadow-card: 0 1px 2px rgba(23, 6, 104, 0.06), 0 8px 24px rgba(23, 6, 104, 0.06);
+  --font: 'Carlito', Calibri, -apple-system, sans-serif;
+  --header-h: 72px;
+}
+
+/* ---------- 2. Reset i baza ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--navy);
+  font-family: var(--font); font-weight: 400; font-size: 1rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0 0 .5rem; color: var(--navy); line-height: 1.12; font-weight: 700; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+p { margin: 0 0 1rem; }
+.anchor-stub { scroll-margin-top: calc(var(--header-h) + 8px); height: 0; }
+[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 100;
+  background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 8px;
+}
+.skip-link:focus { left: 8px; }
+
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- 3. Przyciski (min. 56 px, zaokrąglenie 12 px) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; padding: 0 24px; border-radius: var(--radius-btn);
+  font-family: var(--font); font-size: 1.0625rem; font-weight: 700; line-height: 1;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: var(--purple); color: #FFFFFF; }
+.btn-primary:hover { background: var(--purple-hover); }
+.btn-outline { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn-outline:hover { background: var(--navy); color: var(--cream); }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: #F0AD2A; }
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: .95rem; }
+
+/* ---------- 4. Nagłówek i nawigacja ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  background: rgba(248, 247, 244, 0.94);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .3s ease;
+}
+.site-header.is-scrolled { box-shadow: 0 6px 20px rgba(23, 6, 104, 0.08); }
+.header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+.brand { display: flex; align-items: center; text-decoration: none; padding: 4px; }
+.logo-wide { display: none; width: 240px; height: auto; }
+.logo-mark { width: 48px; height: 48px; }
+@media (min-width: 768px) {
+  .logo-wide { display: block; }
+  .logo-mark { display: none; }
+}
+
+.nav-desktop { display: none; gap: 22px; }
+.nav-desktop a {
+  font-weight: 700; font-size: .98rem; text-decoration: none; color: var(--navy);
+  padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s ease;
+}
+.nav-desktop a:hover { border-bottom-color: var(--gold); }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.menu-toggle {
+  width: 48px; height: 48px; border: 1px solid var(--line); border-radius: var(--radius-btn);
+  background: var(--surface); cursor: pointer; display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px; padding: 0;
+}
+.menu-toggle span {
+  display: block; width: 20px; height: 2px; background: var(--navy); border-radius: 2px;
+  transition: transform .3s ease, opacity .2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.menu-mobile {
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  box-shadow: 0 16px 32px rgba(23, 6, 104, 0.12);
+  padding: 8px 20px 20px; flex-direction: column;
+}
+.menu-mobile.is-open { display: flex; animation: slideDown .25s ease; }
+.menu-mobile a {
+  display: flex; align-items: center; min-height: 56px; padding: 0 4px;
+  font-weight: 700; font-size: 1.05rem; text-decoration: none; border-bottom: 1px solid var(--line);
+}
+.menu-mobile a:last-child { border-bottom: 0; margin-top: 8px; color: var(--navy); }
+
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 960px) {
+  .nav-desktop { display: flex; }
+  .menu-toggle { display: none; }
+  .menu-mobile { display: none !important; }
+}
+
+/* ---------- 5. Hero ---------- */
+.hero { padding: 56px 0 72px; }
+.hero-grid { display: grid; gap: 48px; align-items: center; }
+.pill {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--gold);
+  color: var(--gold-text); font-weight: 700; font-size: .9rem; margin-bottom: 20px;
+}
+.lead { font-size: 1.15rem; color: rgba(23, 6, 104, 0.82); max-width: 36rem; margin-bottom: 28px; }
+.cta-row { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.trust { font-size: .95rem; color: rgba(23, 6, 104, 0.7); margin: 0; }
+@media (min-width: 560px) {
+  .cta-row { flex-direction: row; flex-wrap: wrap; }
+}
+@media (min-width: 960px) {
+  .hero { padding: 88px 0 104px; }
+  .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; }
+}
+
+/* ---------- 6. Pętla WROAKTYW (czysty HTML/CSS) ---------- */
+.loop-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
+  padding: 28px 22px 26px; box-shadow: var(--shadow-card); text-align: center;
+}
+.eyebrow {
+  font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold-text); margin: 0 0 8px;
+}
+.loop-ring {
+  --r: 112px;
+  position: relative; width: min(300px, 100%); aspect-ratio: 1; margin: 12px auto 24px;
+}
+.loop-ring::before {
+  content: ""; position: absolute; inset: 12%;
+  border-radius: 50%; border: 2px dashed rgba(23, 6, 104, 0.16);
+}
+.loop-hub {
+  position: absolute; left: 50%; top: 50%; width: 30%; height: auto;
+  transform: translate(-50%, -50%);
+}
+.loop-step {
+  position: absolute; left: 50%; top: 50%;
+  width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  border: 2px solid var(--navy); background: var(--surface); color: var(--navy);
+  font-family: var(--font); font-weight: 700; font-size: 1.15rem; cursor: pointer;
+  transform: rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
+  transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.loop-step:hover { box-shadow: 0 0 0 4px rgba(225, 156, 11, 0.35); }
+.loop-step.is-active { background: var(--gold); border-color: var(--gold); color: var(--navy); box-shadow: 0 0 0 4px rgba(225, 156, 11, 0.25); }
+.loop-detail { min-height: 120px; }
+.loop-detail h2 { font-size: 1.3rem; margin-bottom: 6px; }
+.loop-detail p { color: rgba(23, 6, 104, 0.8); margin: 0 auto; max-width: 28ch; }
+
+@media (min-width: 560px) {
+  .loop-ring { --r: 130px; width: min(340px, 100%); }
+  .loop-step { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+}
+
+/* ---------- 7. Stopka ---------- */
+.site-footer { background: var(--navy); color: var(--cream); padding: 56px 0 0; }
+.footer-grid { display: grid; gap: 36px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col img { margin-bottom: 6px; }
+.footer-col a { color: var(--cream); text-decoration: none; opacity: .9; }
+.footer-col a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.footer-col p { margin: 0; }
+.footer-about { font-weight: 700; font-size: 1.05rem; }
+.footer-muted { opacity: .75; font-size: .95rem; }
+.footer-title { color: var(--gold); font-size: 1rem; letter-spacing: .02em; margin-bottom: 4px; }
+.soon { opacity: .7; font-style: italic; }
+.footer-bottom {
+  margin-top: 40px; padding-top: 20px; padding-bottom: 28px;
+  border-top: 1px solid rgba(248, 247, 244, 0.16); font-size: .9rem; opacity: .85;
+}
+.footer-bottom p { margin: 0; }
+@media (min-width: 720px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1040px) {
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1.1fr 1.1fr; }
+}
+
+/* ---------- 8. Ograniczenie ruchu ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Bez poziomego przewijania na 360–430 px */
+@media (max-width: 430px) {
+  .wrap { padding: 0 16px; }
+  .btn-sm { padding: 0 12px; font-size: .9rem; }
+  .header-actions .btn-sm { display: none; }
+}
