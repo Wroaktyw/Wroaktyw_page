@@ -1,16 +1,15 @@
-/* WROAKTYW · script.js
-   Wspólne: menu mobilne, cień nagłówka, okna i komunikaty.
-   Strona startowa: Pętla WROAKTYW.
-   Jak to działa: kalkulator WRON.
-   Aktualności: lista wpisów (SZKIC) z data-news.js.
-   Kluby: zakładki i filtr pozycji z data-clubs.js (PRZYKŁAD). */
+/* WROAKTYW · script.js · wersja 2
+   Menu mobilne, nagłówek, pojawianie się kart przy przewijaniu,
+   Pętla WROAKTYW (Tablica i ruch z zegarka), kalkulator WRON,
+   Aktualności (SZKIC), Kluby WZPN (PRZYKŁAD), okna i komunikaty. */
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---- Menu mobilne i nagłówek ---- */
+  /* ---- Nagłówek i menu mobilne ---- */
   const header = $(".site-header");
   const toggle = $(".menu-toggle");
   const menu = $("#menu-mobile");
@@ -31,6 +30,22 @@
     onScroll();
   }
 
+  /* ---- Pojawianie się kart przy przewijaniu ---- */
+  document.documentElement.classList.add("js");
+  const revealTargets = $$(".info, .shortcut, .card-warm, .news-card, .league, .prize, .cta-band, .loop-card");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealTargets.forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.transitionDelay = `${Math.min(i % 3, 2) * 80}ms`;
+      io.observe(el);
+    });
+  }
+
   /* ---- Komunikat ---- */
   const toast = $("#toast");
   let toastTimer;
@@ -42,22 +57,24 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 4000);
   };
   $$("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+  $$("[data-store]").forEach((b) =>
+    b.addEventListener("click", () => showToast("Aplikacja jest w pilotażu we Wronkach. Premiera wkrótce.")));
 
   /* ---- Pętla WROAKTYW (strona startowa) ---- */
-  const buttons = $$(".loop-step");
-  if (buttons.length) {
+  const loopButtons = $$(".loop-step");
+  if (loopButtons.length) {
     const STEPS = [
-      { t: "1. Trenujesz", d: "Minimum 15 minut ruchu z zegarka lub aplikacji Zdrowia." },
-      { t: "2. Zbierasz WRONY", d: "1 WRONA za 15 minut biegu albo 30 minut marszu, roweru lub treningu siłowego." },
-      { t: "3. Saldo i ranking", d: "Awansujesz w Ligach: Brązowej, Srebrnej i Złotej." },
+      { t: "1. Trenujesz", d: "Zegarek lub aplikacja Zdrowia zapisuje minimum 15 minut ruchu. Kroki i wpisy ręczne się nie liczą." },
+      { t: "2. Zbierasz WRON", d: "1 WRON za pełne 15 min biegu albo 30 min marszu, roweru lub treningu siłowego." },
+      { t: "3. Tablica i ranking", d: "Wpis treningowy pojawia się na Tablicy, a Ty awansujesz w Ligach." },
       { t: "4. Katalog lub wyzwanie", d: "Wybierasz voucher albo podejmujesz wyzwanie." },
-      { t: "5. Kod u partnera", d: "Pokazujesz kod QR lub 6-znakowy kod przy kasie." },
-      { t: "6. Kolejny trening", d: "Wracasz na trasę i utrzymujesz serię." }
+      { t: "5. Kod u partnera", d: "Pokazujesz kod QR lub 6-znakowy kod przy kasie u partnera." },
+      { t: "6. Kolejny trening", d: "Wracasz na trasę. Relacje LIVE i profile klubów z Tablicy motywują do kolejnego treningu." }
     ];
     const title = $("#loop-title");
     const text = $("#loop-text");
     const activate = (i) => {
-      buttons.forEach((b, k) => {
+      loopButtons.forEach((b, k) => {
         const on = k === i;
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-pressed", String(on));
@@ -65,48 +82,38 @@
       title.textContent = STEPS[i].t;
       text.textContent = STEPS[i].d;
     };
-    buttons.forEach((b, i) => {
+    loopButtons.forEach((b, i) => {
       b.addEventListener("click", () => activate(i));
-      b.addEventListener("mouseenter", () => activate(i));
+      b.addEventListener("mouseenter", () => { if (window.matchMedia("(hover: hover)").matches) activate(i); });
       b.addEventListener("focus", () => activate(i));
     });
     activate(0);
   }
 
   /* ---- Kalkulator WRON (Jak to działa) ----
-     Dokumentacja v1.7, rozdz. 5: bieg 1 WRONA / 15 min, marsz, rower
-     i siłownia (inne bez GPS) 1 WRONA / 30 min, zaokrąglenie w dół.
-     Limit dzienny ruchu 6 WRON; siłownia, basen i inne bez GPS: maks. 4 WRONY dziennie.
-     Bonus regularności: 3 dni aktywne +2, 5+ dni +4. */
+     Dokumentacja v1.7, rozdz. 5: bieg WRON za pełne 15 min;
+     marsz, rower: za pełne 30 min (limit 6 WRON/dzień);
+     siłownia, basen, inne bez GPS: za pełne 30 min (limit 4 WRON/dzień).
+     Bonus regularności: 3 dni aktywne +2 WRON, 5 dni +4 WRON. */
   const calc = $("#kalkulator");
   if (calc) {
-    // Poprawna polska odmiana: 1 WRONA, 2–4 WRONY, 0 oraz 5+ WRON
-    const wrony = (n) => {
-      if (n === 1) return "1 WRONA";
-      const m10 = n % 10, m100 = n % 100;
-      if (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return `${n} WRONY`;
-      return `${n} WRON`;
-    };
+    const wrony = (n) => `${n} WRON`;
     const calcMin = $("#calc-min");
     const calcDays = $("#calc-days");
     const out = { min: $("#calc-min-out"), session: $("#res-session"), week: $("#res-week"), month: $("#res-month") };
-
     const compute = () => {
       const disc = $('input[name="disc"]:checked').value;
       const minutes = Number(calcMin.value);
-      const unit = disc === "run" ? 15 : 30;      // minut na 1 WRONĘ
+      const unit = disc === "run" ? 15 : 30;      // minut na WRON
       const dayCap = disc === "gym" ? 4 : 6;      // limit dzienny
       const days = Number(calcDays.value);        // 2, 3 albo 5 (reprezentuje zakres)
       const bonus = days >= 5 ? 4 : days >= 3 ? 2 : 0;
-
       const session = Math.min(Math.floor(minutes / unit), dayCap);
       const week = session * days + bonus;
-      const month = week * 4;
-
       out.min.textContent = `${minutes} min`;
       out.session.textContent = wrony(session);
       out.week.textContent = wrony(week);
-      out.month.textContent = wrony(month);
+      out.month.textContent = wrony(week * 4);
     };
     $$('input[name="disc"]').forEach((r) => r.addEventListener("change", compute));
     calcMin.addEventListener("input", compute);
@@ -114,7 +121,7 @@
     compute();
   }
 
-  /* ---- Aktualności (SZKIC) ---- */
+  /* ---- Aktualności (SZKIC): osobny dział, nie Tablica ---- */
   const newsGrid = $("#news-grid");
   if (newsGrid) {
     const NOTE = "Treść poglądowa, nie opublikowany komunikat.";
@@ -145,8 +152,7 @@
     });
     const copyBtn = $("#copy-link");
     if (copyBtn) copyBtn.addEventListener("click", async () => {
-      const url = location.href.split("#")[0];
-      try { await navigator.clipboard.writeText(url); showToast("Link skopiowany."); }
+      try { await navigator.clipboard.writeText(location.href.split("#")[0]); showToast("Link skopiowany."); }
       catch (e) { showToast("Nie udało się skopiować. Skopiuj adres z paska przeglądarki."); }
     });
   }
@@ -200,8 +206,4 @@
     });
     renderClub();
   }
-
-  /* ---- Komunikat pilotażu (App Store / Google Play, jeśli są na stronie) ---- */
-  $$("[data-store]").forEach((b) =>
-    b.addEventListener("click", () => showToast("Aplikacja jest w pilotażu we Wronkach. Premiera wkrótce.")));
 })();
