@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kluby WZPN · WROAKTYW</title>
+<meta name="description" content="Lokalne kluby WZPN w Gminie Wronki: profile drużyn, terminarze i zasady publikacji składów oraz wizerunku.">
+<meta name="theme-color" content="#F3ECE1">
+<link rel="icon" href="assets/01_WROAKTYW_Logo_znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WROAKTYW, strona główna">
+      <img class="logo-wide" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW · Włącz aktywność" width="240" height="44">
+      <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="48" height="48">
+    </a>
+    <nav class="nav-desktop" aria-label="Główna nawigacja">
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="aktualnosci.html">Aktualności</a>
+      <a href="kluby.html" aria-current="page">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+      <a href="o-nas.html">O nas</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm" href="wspieram.html">Wspieram WROAKTYW</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="menu-mobile" class="menu-mobile" aria-label="Menu mobilne">
+    <a href="jak-to-dziala.html">Jak to działa</a>
+    <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+    <a href="mecze-live.html">Mecze LIVE</a>
+    <a href="aktualnosci.html">Aktualności</a>
+    <a href="kluby.html" aria-current="page">Kluby</a>
+    <a href="partnerzy.html">Dla Partnerów</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="wspieram.html">Wspieram WROAKTYW</a>
+  </nav>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <a class="back-link" href="index.html">Wróć na stronę główną</a>
+      <p class="eyebrow">Kluby WZPN</p>
+      <h1>Profile klubów, terminarze i składy</h1>
+      <p class="lead">Kluby w gminie znajdą tu swoje profile, terminarze i składy zgłaszane do WZPN. Wszystko publikujemy po zgodzie klubu.</p>
+    </div>
+    <div class="photo">
+      <img src="assets/08_kluby_sprzet_boisko.jpg" alt="Sprzęt sportowy na boisku" onerror="this.parentElement.classList.add('is-empty')">
+    </div>
+  </div>
+</section>
+  <section class="content">
+    <div class="wrap">
+      <p class="notice">Dane poglądowe. Składy i zdjęcia będą publikowane po przekazaniu zgody klubu i zgód opiekunów zawodników niepełnoletnich.</p>
+      <div class="tabs" id="club-tabs" role="tablist"></div>
+      <article class="card-warm" style="padding:26px">
+        <span class="badge-sand">PRZYKŁAD</span>
+        <h2 id="club-name" style="font-size:1.6rem"></h2>
+        <p id="club-meta" class="muted small"></p>
+        <p id="club-desc" class="prose"></p>
+        <div class="filters" id="pos-filters" role="group" aria-label="Filtr po pozycji"></div>
+        <div class="players" id="player-grid"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="content alt">
+    <div class="wrap">
+      <h2>Zasady zgód i wizerunku</h2>
+      <div class="grid-3">
+        <article class="info">
+          <h3>Zgoda klubu na sezon</h3>
+          <p>Klub przekazuje zgodę na cały sezon wraz z listą zawodników zgłoszonych do WZPN. Składy i wyniki publikujemy wyłącznie w zakresie tej zgody.</p>
+        </article>
+        <article class="info">
+          <h3>Zawodnicy poniżej 18 lat</h3>
+          <p>Do publikacji nazwisk i zdjęć wymagana jest pisemna zgoda rodzica lub opiekuna.</p>
+        </article>
+        <article class="info">
+          <h3>Bez zgody</h3>
+          <p>Relacja ogranicza się do wyniku, minut i ogólnych ujęć boiska. Nie pokazujemy nazwisk ani portretów.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <img src="assets/01_WROAKTYW_Logo_znak.svg" alt="" width="64" height="64">
+      <p class="footer-about">Włącz aktywność — lokalna platforma sportowa Gminy Wronki.</p>
+      <p class="footer-muted">Projekt prowadzi Stowarzyszenie Wroaktyw (siedziba: Wronki).</p>
+    </div>
+    <nav class="footer-col" aria-label="Nawigacja w stopce">
+      <h2 class="footer-title">Nawigacja</h2>
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="aktualnosci.html">Aktualności</a>
+      <a href="kluby.html">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="wspieram.html">Wspieram WROAKTYW</a>
+    </nav>
+    <div class="footer-col">
+      <h2 class="footer-title">Moduły systemu</h2>
+      <p>Relacje meczowe LIVE: <span class="soon">wkrótce</span></p>
+      <p>Panel Scouta LIVE: <span class="soon">dla scoutów, wkrótce</span></p>
+      <p>Strefa Kasjera: <span class="soon">dla partnerów, wkrótce</span></p>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Kontakt i dokumenty</h2>
+      <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a>
+      <a href="regulamin.html">Regulamin aplikacji i serwisu</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Stowarzyszenie Wroaktyw · Wronki</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data-news.js"></script>
+<script src="data-clubs.js"></script>
+</body>
+</html>

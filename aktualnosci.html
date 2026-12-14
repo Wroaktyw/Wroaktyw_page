@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktualności i Tablica · WROAKTYW</title>
+<meta name="description" content="Wpisy redakcji, wydarzenia lokalne i nowości z pilotażu WROAKTYW w Gminie Wronki.">
+<meta name="theme-color" content="#F3ECE1">
+<link rel="icon" href="assets/01_WROAKTYW_Logo_znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WROAKTYW, strona główna">
+      <img class="logo-wide" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW · Włącz aktywność" width="240" height="44">
+      <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="48" height="48">
+    </a>
+    <nav class="nav-desktop" aria-label="Główna nawigacja">
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="aktualnosci.html" aria-current="page">Aktualności</a>
+      <a href="kluby.html">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+      <a href="o-nas.html">O nas</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm" href="wspieram.html">Wspieram WROAKTYW</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="menu-mobile" class="menu-mobile" aria-label="Menu mobilne">
+    <a href="jak-to-dziala.html">Jak to działa</a>
+    <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+    <a href="mecze-live.html">Mecze LIVE</a>
+    <a href="aktualnosci.html" aria-current="page">Aktualności</a>
+    <a href="kluby.html">Kluby</a>
+    <a href="partnerzy.html">Dla Partnerów</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="wspieram.html">Wspieram WROAKTYW</a>
+  </nav>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <a class="back-link" href="index.html">Wróć na stronę główną</a>
+      <p class="eyebrow">Aktualności i Tablica</p>
+      <h1>Wpisy, wydarzenia i nowości z pilotażu</h1>
+      <p class="lead">Tablica to miejsce, gdzie mieszkańcy dzielą się treningami, a redakcja pokazuje, co dzieje się w gminie.</p>
+    </div>
+    <div class="photo">
+      <img src="assets/05_tablica_spolecznosc.jpg" alt="Mieszkańcy na lokalnym treningu" onerror="this.parentElement.classList.add('is-empty')">
+    </div>
+  </div>
+</section>
+  <section class="content">
+    <div class="wrap">
+      <h2>Co znajdziesz na Tablicy</h2>
+      <div class="grid-3">
+        <article class="info">
+          <h3>Wpisy treningowe</h3>
+          <p>Imię i nazwisko, czas, dystans i trasa ucięta o 200 m. Zdjęcia trafiają na Tablicę dopiero po moderacji.</p>
+        </article>
+        <article class="info">
+          <h3>Wydarzenia lokalne</h3>
+          <p>Biegi i wyzwania w Gminie Wronki. Zapisy prowadzi organizator, a w aplikacji znajdziesz przekierowanie do jego strony.</p>
+        </article>
+        <article class="info">
+          <h3>Nowości z pilotażu</h3>
+          <p>Podsumowania, zmiany zasad i nowe partnerzy. Treści redakcyjne publikujemy tu, a bieżące relacje dzieją się w mediach społecznościowych.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content alt">
+    <div class="wrap">
+      <h2>Aktualności redakcji</h2>
+      <p class="notice">Wpisy oznaczone SZKIC to treść poglądowa, nie opublikowany komunikat.</p>
+      <div class="news-grid" id="news-grid"></div>
+    </div>
+  </section>
+
+  <dialog id="article-dialog" class="dialog" aria-labelledby="article-title">
+    <div id="article-body"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-outline" type="button" id="copy-link">Kopiuj link</button>
+      <button class="btn btn-primary" type="button" data-close>Zamknij</button>
+    </div>
+  </dialog>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <img src="assets/01_WROAKTYW_Logo_znak.svg" alt="" width="64" height="64">
+      <p class="footer-about">Włącz aktywność — lokalna platforma sportowa Gminy Wronki.</p>
+      <p class="footer-muted">Projekt prowadzi Stowarzyszenie Wroaktyw (siedziba: Wronki).</p>
+    </div>
+    <nav class="footer-col" aria-label="Nawigacja w stopce">
+      <h2 class="footer-title">Nawigacja</h2>
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="aktualnosci.html">Aktualności</a>
+      <a href="kluby.html">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="wspieram.html">Wspieram WROAKTYW</a>
+    </nav>
+    <div class="footer-col">
+      <h2 class="footer-title">Moduły systemu</h2>
+      <p>Relacje meczowe LIVE: <span class="soon">wkrótce</span></p>
+      <p>Panel Scouta LIVE: <span class="soon">dla scoutów, wkrótce</span></p>
+      <p>Strefa Kasjera: <span class="soon">dla partnerów, wkrótce</span></p>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Kontakt i dokumenty</h2>
+      <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a>
+      <a href="regulamin.html">Regulamin aplikacji i serwisu</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Stowarzyszenie Wroaktyw · Wronki</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data-news.js"></script>
+<script src="data-clubs.js"></script>
+</body>
+</html>
