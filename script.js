@@ -1,7 +1,7 @@
-/* WROAKTYW · script.js · wersja 2
-   Menu mobilne, nagłówek, pojawianie się kart przy przewijaniu,
-   Pętla WROAKTYW (Tablica i ruch z zegarka), kalkulator WRON,
-   Aktualności (SZKIC), Kluby WZPN (PRZYKŁAD), okna i komunikaty. */
+/* WROAKTYW · script.js · wersja 3 (Editorial Split Layout)
+   Lewy panel nawigacji (desktop) / wysuwana szuflada (mobile),
+   automatyczne podświetlanie aktywnej podstrony, Pętla WROAKTYW,
+   kalkulator WRON, Aktualności (SZKIC), Kluby WZPN (PRZYKŁAD). */
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -9,28 +9,40 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---- Nagłówek i menu mobilne ---- */
-  const header = $(".site-header");
+  /* ---- Podświetlenie aktywnej zakładki w lewym menu ---- */
+  const currentFile = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  $$(".nav-desktop a, .menu-mobile a").forEach((link) => {
+    const href = (link.getAttribute("href") || "").split("#")[0].toLowerCase();
+    if (href && href === currentFile) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+
+  /* ---- Menu mobilne (wysuwana szuflada po lewej stronie) ---- */
   const toggle = $(".menu-toggle");
   const menu = $("#menu-mobile");
   if (toggle && menu) {
+    let backdrop = $(".menu-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.className = "menu-backdrop";
+      document.body.appendChild(backdrop);
+    }
     const setMenu = (open) => {
       menu.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+      document.body.style.overflow = open ? "hidden" : "";
     };
     toggle.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+    backdrop.addEventListener("click", () => setMenu(false));
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
     window.matchMedia("(min-width: 960px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
   }
-  if (header) {
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
 
-  /* ---- Pojawianie się kart przy przewijaniu ---- */
+  /* ---- Pojawianie się elementów przy przewijaniu ---- */
   document.documentElement.classList.add("js");
   const revealTargets = $$(".info, .shortcut, .card-warm, .news-card, .league, .prize, .cta-band, .loop-card");
   if (!reduceMotion && "IntersectionObserver" in window) {
@@ -38,10 +50,10 @@
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
     revealTargets.forEach((el, i) => {
       el.classList.add("reveal");
-      el.style.transitionDelay = `${Math.min(i % 3, 2) * 80}ms`;
+      el.style.transitionDelay = `${Math.min(i % 3, 2) * 60}ms`;
       io.observe(el);
     });
   }
@@ -90,11 +102,7 @@
     activate(0);
   }
 
-  /* ---- Kalkulator WRON (Jak to działa) ----
-     Dokumentacja v1.7, rozdz. 5: bieg WRON za pełne 15 min;
-     marsz, rower: za pełne 30 min (limit 6 WRON/dzień);
-     siłownia, basen, inne bez GPS: za pełne 30 min (limit 4 WRON/dzień).
-     Bonus regularności: 3 dni aktywne +2 WRON, 5 dni +4 WRON. */
+  /* ---- Kalkulator WRON (Jak to działa) ---- */
   const calc = $("#kalkulator");
   if (calc) {
     const wrony = (n) => `${n} WRON`;
@@ -104,9 +112,9 @@
     const compute = () => {
       const disc = $('input[name="disc"]:checked').value;
       const minutes = Number(calcMin.value);
-      const unit = disc === "run" ? 15 : 30;      // minut na WRON
-      const dayCap = disc === "gym" ? 4 : 6;      // limit dzienny
-      const days = Number(calcDays.value);        // 2, 3 albo 5 (reprezentuje zakres)
+      const unit = disc === "run" ? 15 : 30;
+      const dayCap = disc === "gym" ? 4 : 6;
+      const days = Number(calcDays.value);
       const bonus = days >= 5 ? 4 : days >= 3 ? 2 : 0;
       const session = Math.min(Math.floor(minutes / unit), dayCap);
       const week = session * days + bonus;
@@ -121,7 +129,7 @@
     compute();
   }
 
-  /* ---- Aktualności (SZKIC): osobny dział, nie Tablica ---- */
+  /* ---- Aktualności (SZKIC) ---- */
   const newsGrid = $("#news-grid");
   if (newsGrid) {
     const NOTE = "Treść poglądowa, nie opublikowany komunikat.";
