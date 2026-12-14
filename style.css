@@ -1,33 +1,32 @@
 /* ==========================================================
-   WROAKTYW · style.css · Etap 1
-   Jasny, ciepły, beżowy motyw. Granat #170668 tylko jako kolor
-   tekstu i tła stopki. Bez ciemnych teł w hero i nawigacji.
+   WROAKTYW · style.css · Etap 1 · ciepły piaskowo-beżowy motyw
+   Bez ciemnych bloków. Złoto marki jako główny akcent.
    ========================================================== */
 
 /* ---------- 1. Zmienne: paleta i typografia ---------- */
 :root {
   /* Tła */
-  --bg: #F8F7F4;            /* tło strony, nagłówka, hero */
-  --bg-soft: #F2EFE9;       /* delikatne wyróżnienia */
-  --surface: #FFFFFF;       /* karty (np. Pętla WROAKTYW) */
-  --border: #E6E2D8;        /* obramowanie kart: beżowo-szare */
+  --bg: #F3ECE1;            /* tło strony, nagłówka, hero */
+  --surface: #FAF6F0;       /* karty i wyróżnione boksy */
+  --sand: #E7DCCB;          /* pigułki, stopka */
+  --sand-line: #D5C5AD;     /* linia nad stopką, separatory */
+  --border: #DFD3C0;        /* obramowanie kart */
 
   /* Tekst */
-  --navy: #170668;          /* nagłówki, tekst główny, linki w menu */
-  --text-muted: #3D3566;    /* tekst pomocniczy */
+  --ink: #231E1A;           /* nagłówki i tekst główny */
+  --ink-2: #5C5349;         /* podtytuły, opisy */
 
   /* Akcenty marki */
-  --purple: #5A09BD;        /* WYŁĄCZNIE główne przyciski CTA */
-  --purple-hover: #470796;
-  --gold: #E19C0B;          /* złoto marki: akcenty, obramowania wyróżnione */
-  --gold-text: #C98400;     /* ciemniejsze złoto do drobnych napisów na jasnym tle */
-  --gold-hover: #F0AD2A;
-  --blue: #1C8DE6;          /* uzupełnienie, odznaki */
-  --magenta: #C50490;       /* WYŁĄCZNIE pigułka LIVE (Etap 3) */
+  --gold: #E19C0B;          /* główny akcent, przycisk CTA */
+  --gold-hover: #C98400;    /* hover i obramowania */
+  --gold-text: #8C5800;     /* napisy złotem na jasnym tle */
+  --blue: #1C8DE6;          /* subtelne akcenty */
+  --lilac: #8A45EA;         /* subtelne akcenty */
+  --magenta: #C50490;       /* WYŁĄCZNIE znacznik LIVE */
 
-  --radius-card: 20px;
-  --radius-btn: 12px;
-  --shadow-card: 0 1px 2px rgba(23, 6, 104, 0.05), 0 8px 24px rgba(23, 6, 104, 0.05);
+  --radius-card: 24px;
+  --radius-btn: 14px;
+  --shadow-warm: 0 12px 32px rgba(92, 68, 38, 0.07);
   --font: 'Carlito', Calibri, -apple-system, sans-serif;
   --header-h: 72px;
 }
@@ -36,13 +35,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--navy);
+  margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font); font-weight: 400; font-size: 1rem; line-height: 1.55;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2, h3 { margin: 0 0 .5rem; color: var(--navy); line-height: 1.12; font-weight: 700; }
+h1, h2, h3 { margin: 0 0 .5rem; color: var(--ink); line-height: 1.12; font-weight: 700; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
 p { margin: 0 0 1rem; }
@@ -53,39 +52,39 @@ p { margin: 0 0 1rem; }
 
 .skip-link {
   position: absolute; left: -9999px; top: 8px; z-index: 100;
-  background: var(--gold); color: var(--navy); padding: 10px 16px; border-radius: 8px;
+  background: var(--gold); color: var(--ink); padding: 10px 16px; border-radius: 8px; font-weight: 700;
 }
 .skip-link:focus { left: 8px; }
 
 .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-/* ---------- 3. Przyciski (min. 56 px, zaokrąglenie 12 px) ---------- */
+/* ---------- 3. Przyciski (min. 56 px, zaokrąglenie 14 px) ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 56px; padding: 0 24px; border-radius: var(--radius-btn);
+  min-height: 56px; padding: 0 26px; border-radius: var(--radius-btn);
   font-family: var(--font); font-size: 1.0625rem; font-weight: 700; line-height: 1;
-  text-decoration: none; border: 2px solid transparent; cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
-.btn-primary { background: var(--purple); color: #FFFFFF; }
-.btn-primary:hover { background: var(--purple-hover); }
-.btn-outline { background: var(--surface); color: var(--navy); border-color: var(--navy); }
-.btn-outline:hover { background: var(--bg-soft); }
-.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-primary { background: var(--gold); color: var(--ink); }
+.btn-primary:hover { background: var(--gold-hover); }
+.btn-outline { background: var(--surface); color: var(--ink); border-color: var(--gold-hover); }
+.btn-outline:hover { background: var(--sand); }
+.btn-gold { background: var(--gold); color: var(--ink); }
 .btn-gold:hover { background: var(--gold-hover); }
 .btn-sm { min-height: 44px; padding: 0 16px; font-size: .95rem; }
 
-/* ---------- 4. Nagłówek i nawigacja (jasne tło) ---------- */
+/* ---------- 4. Nagłówek i nawigacja ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header-h);
-  background: rgba(248, 247, 244, 0.95);
+  background: rgba(243, 236, 225, 0.95);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--sand-line);
   transition: box-shadow .3s ease;
 }
-.site-header.is-scrolled { box-shadow: 0 6px 20px rgba(23, 6, 104, 0.06); }
+.site-header.is-scrolled { box-shadow: 0 6px 20px rgba(92, 68, 38, 0.08); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 
 .brand { display: flex; align-items: center; text-decoration: none; padding: 4px; }
@@ -98,7 +97,7 @@ p { margin: 0 0 1rem; }
 
 .nav-desktop { display: none; gap: 22px; }
 .nav-desktop a {
-  font-weight: 700; font-size: .98rem; text-decoration: none; color: var(--navy);
+  font-weight: 700; font-size: .98rem; text-decoration: none; color: var(--ink);
   padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s ease;
 }
 .nav-desktop a:hover { border-bottom-color: var(--gold); }
@@ -111,7 +110,7 @@ p { margin: 0 0 1rem; }
   align-items: center; justify-content: center; gap: 5px; padding: 0;
 }
 .menu-toggle span {
-  display: block; width: 20px; height: 2px; background: var(--navy); border-radius: 2px;
+  display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px;
   transition: transform .3s ease, opacity .2s ease;
 }
 .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -120,15 +119,15 @@ p { margin: 0 0 1rem; }
 
 .menu-mobile {
   display: none; position: absolute; top: 100%; left: 0; right: 0;
-  background: var(--surface); border-bottom: 1px solid var(--border);
-  box-shadow: 0 16px 32px rgba(23, 6, 104, 0.1);
+  background: var(--surface); border-bottom: 1px solid var(--sand-line);
+  box-shadow: var(--shadow-warm);
   padding: 8px 20px 20px; flex-direction: column;
 }
 .menu-mobile.is-open { display: flex; animation: slideDown .25s ease; }
 .menu-mobile a {
   display: flex; align-items: center; min-height: 56px; padding: 0 4px;
-  font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--navy);
-  border-bottom: 1px solid var(--border);
+  font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink);
+  border-bottom: 1px solid var(--sand);
 }
 .menu-mobile a:last-child { border-bottom: 0; margin-top: 8px; }
 
@@ -140,29 +139,29 @@ p { margin: 0 0 1rem; }
   .menu-mobile { display: none !important; }
 }
 
-/* ---------- 5. Hero (jasne tło, bez granatu) ---------- */
-.hero { padding: 56px 0 72px; background: var(--bg); }
+/* ---------- 5. Hero ---------- */
+.hero { padding: 48px 0 64px; background: var(--bg); }
 .hero-grid { display: grid; gap: 48px; align-items: center; }
 .pill {
   display: inline-block; padding: 6px 14px; border-radius: 999px;
-  background: var(--bg-soft); border: 1px solid var(--gold);
+  background: var(--sand); border: 1px solid var(--gold-hover);
   color: var(--gold-text); font-weight: 700; font-size: .9rem; margin-bottom: 20px;
 }
-.lead { font-size: 1.15rem; color: var(--text-muted); max-width: 36rem; margin-bottom: 28px; }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 36rem; margin-bottom: 28px; }
 .cta-row { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-.trust { font-size: .95rem; color: var(--text-muted); margin: 0; }
+.trust { font-size: .95rem; color: var(--ink-2); margin: 0; }
 @media (min-width: 560px) {
   .cta-row { flex-direction: row; flex-wrap: wrap; }
 }
 @media (min-width: 960px) {
-  .hero { padding: 88px 0 104px; }
+  .hero { padding: 80px 0 96px; }
   .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; }
 }
 
-/* ---------- 6. Pętla WROAKTYW (biała karta na beżowym tle) ---------- */
+/* ---------- 6. Pętla WROAKTYW (ciepła karta) ---------- */
 .loop-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
-  padding: 28px 22px 26px; box-shadow: var(--shadow-card); text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 32px 22px 28px; box-shadow: var(--shadow-warm); text-align: center;
 }
 .eyebrow {
   font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -170,7 +169,7 @@ p { margin: 0 0 1rem; }
 }
 .loop-ring {
   --r: 112px;
-  position: relative; width: min(300px, 100%); aspect-ratio: 1; margin: 12px auto 24px;
+  position: relative; width: min(300px, 100%); aspect-ratio: 1; margin: 16px auto 24px;
 }
 .loop-ring::before {
   content: ""; position: absolute; inset: 12%;
@@ -183,40 +182,40 @@ p { margin: 0 0 1rem; }
 .loop-step {
   position: absolute; left: 50%; top: 50%;
   width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
-  border: 2px solid var(--navy); background: var(--surface); color: var(--navy);
+  border: 1.5px solid var(--gold-hover); background: var(--surface); color: var(--ink);
   font-family: var(--font); font-weight: 700; font-size: 1.15rem; cursor: pointer;
   transform: rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
-  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  transition: background-color .2s ease, box-shadow .2s ease;
 }
-.loop-step:hover { background: var(--bg-soft); box-shadow: 0 0 0 4px rgba(225, 156, 11, 0.25); }
+.loop-step:hover { background: var(--sand); box-shadow: 0 0 0 4px rgba(225, 156, 11, 0.2); }
 .loop-step.is-active {
-  background: var(--gold); border-color: var(--gold); color: var(--navy);
+  background: var(--gold); border-color: var(--gold); color: var(--ink);
   box-shadow: 0 0 0 4px rgba(225, 156, 11, 0.25);
 }
 .loop-detail { min-height: 120px; }
 .loop-detail h2 { font-size: 1.3rem; margin-bottom: 6px; }
-.loop-detail p { color: var(--text-muted); margin: 0 auto; max-width: 28ch; }
+.loop-detail p { color: var(--ink-2); margin: 0 auto; max-width: 28ch; }
 
 @media (min-width: 560px) {
   .loop-ring { --r: 130px; width: min(340px, 100%); }
   .loop-step { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
 }
 
-/* ---------- 7. Stopka (jedyne ciemne tło: #170668) ---------- */
-.site-footer { background: #170668; color: #F8F7F4; padding: 56px 0 0; }
+/* ---------- 7. Stopka (ciepły piasek, bez granatu) ---------- */
+.site-footer { background: var(--sand); color: var(--ink); padding: 56px 0 0; border-top: 1px solid var(--sand-line); }
 .footer-grid { display: grid; gap: 36px; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; }
 .footer-col img { margin-bottom: 6px; }
-.footer-col a { color: #F8F7F4; text-decoration: none; opacity: .9; }
-.footer-col a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.footer-col a { color: var(--ink); text-decoration: none; }
+.footer-col a:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--gold-text); }
 .footer-col p { margin: 0; }
 .footer-about { font-weight: 700; font-size: 1.05rem; }
-.footer-muted { opacity: .75; font-size: .95rem; }
-.footer-title { color: var(--gold); font-size: 1rem; letter-spacing: .02em; margin-bottom: 4px; }
-.soon { opacity: .7; font-style: italic; }
+.footer-muted { color: var(--ink-2); font-size: .95rem; }
+.footer-title { color: var(--gold-text); font-size: 1rem; letter-spacing: .02em; margin-bottom: 4px; }
+.soon { color: var(--ink-2); font-style: italic; }
 .footer-bottom {
   margin-top: 40px; padding-top: 20px; padding-bottom: 28px;
-  border-top: 1px solid rgba(248, 247, 244, 0.16); font-size: .9rem; opacity: .85;
+  border-top: 1px solid var(--sand-line); font-size: .9rem; color: var(--ink-2);
 }
 .footer-bottom p { margin: 0; }
 @media (min-width: 720px) {
