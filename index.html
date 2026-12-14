@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WROAKTYW · Włącz aktywność we Wronkach</title>
-<meta name="description" content="WROAKTYW: lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic. Zbieraj WRON za ruch i odbieraj vouchery u wronieckich partnerów.">
+<meta name="description" content="WROAKTYW: lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic. Tablica, mecze LIVE, ligi i nagrody u lokalnych firm.">
 <meta name="theme-color" content="#F3ECE1">
 <link rel="icon" href="assets/01_WROAKTYW_Logo_znak.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,10 +51,10 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-split">
       <div>
         <span class="pill">Pilotaż · Gmina Wronki</span>
-        <h1 id="hero-title">Włącz aktywność we Wronkach. Zamień treningi w lokalne nagrody.</h1>
+        <h1 id="hero-title" class="display">Włącz aktywność we Wronkach. Zamień treningi w <span class="accent-word">lokalne nagrody.</span></h1>
         <p class="lead">WROAKTYW to lokalna platforma i sportowa gra mobilna dla mieszkańców Wronek i okolic, prowadzona przez Stowarzyszenie Wroaktyw. Łączy ruch z lokalnym życiem sportowym i ofertami lokalnych firm.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="jak-to-dziala.html">Poznaj zasady gry</a>
@@ -83,51 +83,77 @@
   </section>
 
   <section class="content alt" aria-labelledby="tablica-title">
-    <div class="wrap grid-2" style="align-items:center">
-      <div class="photo">
-        <img src="assets/01_aktywnosc_trening.jpg" alt="Mieszkańcy trenujący na świeżym powietrzu" onerror="this.parentElement.classList.add('is-empty')">
+    <div class="wrap hero-split">
+      <div>
+        <p class="eyebrow">Serce aplikacji</p>
+        <h2 id="tablica-title">Tablica: wpisy, LIVE i kluby w jednym miejscu</h2>
+        <p class="lead-sm">Na Tablicy zobaczysz wpisy treningowe mieszkańców, relacje tekstowe na żywo z meczów lokalnych drużyn, zakładki klubów ze składami zgłaszanymi do WZPN oraz zapowiedzi wydarzeń, np. Wronieckich biegów. Twój trening trafia tam z zegarka albo aplikacji Zdrowia: minimum 15 minut, bez liczenia kroków i wpisów ręcznych.</p>
+        <a class="text-link" href="jak-to-dziala.html">Jak działa Tablica i pętla</a>
       </div>
       <div>
-        <p class="eyebrow">Tablica i ruch</p>
-        <h2 id="tablica-title">Twój trening w gronie sąsiadów</h2>
-        <p class="lead-sm">Wpisy treningowe, relacje LIVE z meczów lokalnych drużyn, profile klubów WZPN i wydarzenia, takie jak Wronieckie biegi. Wszystko zasilane ruchem z zegarka albo aplikacji Zdrowia: minimum 15 minut, bez liczenia kroków i wpisów ręcznych.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="content" aria-labelledby="skroty-title">
-    <div class="wrap">
-      <p class="eyebrow">Wybierz temat</p>
-      <h2 id="skroty-title">Wszystko o WROAKTYW na osobnych stronach</h2>
-      <p class="lead-sm">Każdy dział ma własną stronę z wyjaśnieniem i grafiką.</p>
-      <div class="shortcuts">
-        <a class="shortcut" href="jak-to-dziala.html"><h3>Jak to działa</h3><p>Zasady punktacji i kalkulator WRON.</p></a>
-        <a class="shortcut" href="ligi-i-nagrody.html"><h3>Ligi i Nagrody</h3><p>Ligi miesięczne, Złote Punkty i katalog nagród.</p></a>
-        <a class="shortcut" href="mecze-live.html"><h3>Mecze LIVE</h3><p>Relacje tekstowe z meczów lokalnych drużyn.</p></a>
-        <a class="shortcut" href="aktualnosci.html"><h3>Aktualności</h3><p>Wpisy redakcji i nowości z pilotażu.</p></a>
-        <a class="shortcut" href="kluby.html"><h3>Kluby WZPN</h3><p>Lokalne drużyny, składy i zasady zgód.</p></a>
-        <a class="shortcut" href="partnerzy.html"><h3>Dla Partnerów</h3><p>Oferty dla lokalnych firm i zamknięte ligi pracownicze.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content alt" aria-labelledby="wspieram-title">
-    <div class="wrap">
-      <div class="cta-band">
-        <div class="grid-2" style="gap:28px;align-items:center;width:100%">
-          <div class="band-visual" style="margin:0">
-            <img src="assets/09_wspieram.jpg" alt="Wsparcie lokalnej aktywności" onerror="this.parentElement.classList.add('is-empty')">
-          </div>
-          <div>
-            <h2 id="wspieram-title">Wspieram WROAKTYW</h2>
-            <p>Dobrowolne wsparcie inicjatywy non-profit. Wpłaty ruszą po wpisie Stowarzyszenia do KRS. Nie dają WRON.</p>
-            <div class="row-btns" style="margin-top:18px">
-              <a class="btn btn-primary" href="wspieram.html">Dowiedz się więcej</a>
-              <a class="btn btn-outline" href="o-nas.html">O nas</a>
-            </div>
-          </div>
+        <div class="mock" role="img" aria-label="Podgląd poglądowy Tablicy z przykładowymi danymi">
+          <div class="mock-head"><img src="assets/01_WROAKTYW_Logo_znak.svg" alt="">Tablica</div>
+          <div class="mock-card"><span class="live-pill">LIVE</span><strong>Klub A 1:0</strong><p>Relacja tekstowa, przykład</p></div>
+          <div class="mock-card"><p>Wpis treningowy · bieg 45 min</p><strong>3 WRON</strong></div>
+          <div class="mock-card"><p>Klub A · skład WZPN <span class="badge-sand" style="margin:0 0 0 6px">PRZYKŁAD</span></p></div>
+          <p class="mock-note">Podgląd poglądowy, przykładowe dane.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="bento-title">
+    <div class="wrap">
+      <p class="eyebrow">Jak to działa</p>
+      <h2 id="bento-title">Ruch, który liczy się w gminie</h2>
+      <div class="bento-grid" style="margin-top:28px">
+        <article class="info tile-big b-4">
+          <p class="stat-num">15 min</p>
+          <h3>Minimum czystego ruchu</h3>
+          <p>WRONY za pełne 15 minut biegu albo 30 minut marszu, roweru i treningu siłowego. Dzienny limit ruchu to 6 WRON.</p>
+          <a class="more" href="jak-to-dziala.html">Kalkulator i zasady</a>
+        </article>
+        <article class="info tile-big b-2">
+          <h3>Ligi</h3>
+          <div class="league-chips"><span class="lc-brown">Brązowa</span><span class="lc-silver">Srebrna</span><span class="lc-gold">Złota</span></div>
+          <p>Tygodniowe awanse i miesięczne nagrody.</p>
+          <a class="more" href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+        </article>
+        <article class="info tile-big b-2">
+          <span class="badge-sand" style="align-self:flex-start">PRZYKŁAD</span>
+          <h3>Vouchery u lokalnych firm</h3>
+          <p>Kawa i ciasto za 45 WRON. Realizacja kodem przy kasie u partnera.</p>
+          <a class="more" href="ligi-i-nagrody.html">Katalog nagród</a>
+        </article>
+        <article class="info tile-big b-4">
+          <div class="tile-photo is-empty"><img src="assets/09_wspieram.jpg" alt="Wsparcie lokalnej aktywności" onerror="this.parentElement.classList.add('is-empty')"></div>
+          <h3>Wspieram WROAKTYW</h3>
+          <p>Dobrowolne wsparcie non-profit. Wpłaty ruszą po wpisie Stowarzyszenia do KRS. Nie dają WRON.</p>
+          <a class="more" href="wspieram.html">Dowiedz się więcej</a>
+        </article>
+        <article class="info tile-big b-2">
+          <span class="live-pill">LIVE</span>
+          <h3>Mecze lokalnych drużyn</h3>
+          <p>Relacje tekstowe ze stadionu, prowadzone przez scouta WROAKTYW.</p>
+          <a class="more" href="mecze-live.html">Mecze LIVE</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content alt" aria-labelledby="menu-title">
+    <div class="wrap">
+      <p class="eyebrow">Wszystko w osobnych działach</p>
+      <h2 id="menu-title">Przejdź do tematu</h2>
+      <ul class="index-list" style="margin-top:24px">
+        <li><a href="jak-to-dziala.html"><strong>Jak to działa</strong><span>Zasady punktacji i kalkulator WRON.</span></a></li>
+        <li><a href="ligi-i-nagrody.html"><strong>Ligi i Nagrody</strong><span>Ligi miesięczne, Złote Punkty i katalog nagród.</span></a></li>
+        <li><a href="mecze-live.html"><strong>Mecze LIVE</strong><span>Relacje tekstowe z meczów lokalnych drużyn.</span></a></li>
+        <li><a href="aktualnosci.html"><strong>Aktualności</strong><span>Wpisy redakcji i nowości z pilotażu. Osobny dział, nie Tablica.</span></a></li>
+        <li><a href="kluby.html"><strong>Kluby WZPN</strong><span>Profile klubów, składy po zgodzie i zasady wizerunku.</span></a></li>
+        <li><a href="partnerzy.html"><strong>Dla Partnerów</strong><span>Oferty dla lokalnych firm i zamknięte ligi pracownicze.</span></a></li>
+        <li><a href="o-nas.html"><strong>O nas</strong><span>Stowarzyszenie Wroaktyw w Wronkach.</span></a></li>
+      </ul>
     </div>
   </section>
 </main>
