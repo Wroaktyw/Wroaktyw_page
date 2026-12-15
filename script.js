@@ -1,5 +1,5 @@
 /* ==========================================================
-   WROAKTYW · script.js (Apple-grade Edition)
+   WROAKTYW · script.js (Apple-grade Edition v3.1)
    Obsługa nawigacji mobilnej, interaktywnej Pętli WROAKTYW,
    animacji Apple Reveal oraz podstron (kalkulator, kluby, aktualności).
    ========================================================== */
@@ -25,15 +25,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuBtn = document.querySelector('.menu-toggle');
   const menuMobile = document.getElementById('menu-mobile');
   if (menuBtn && menuMobile) {
+    const closeMenu = (returnFocus = false) => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuMobile.classList.remove('is-open');
+      if (returnFocus) menuBtn.focus();
+    };
+
     menuBtn.addEventListener('click', () => {
       const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-expanded', String(!expanded));
       menuMobile.classList.toggle('is-open', !expanded);
     });
+
     document.addEventListener('click', (e) => {
       if (!menuMobile.contains(e.target) && !menuBtn.contains(e.target)) {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuMobile.classList.remove('is-open');
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuMobile.classList.contains('is-open')) {
+        closeMenu(true);
       }
     });
   }
@@ -139,20 +151,20 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sim-view">
         <div class="sim-header">
           <span class="sim-badge">KROK 4 · KATALOG NAGRÓD</span>
-          <strong>Kawa i ciasto</strong>
+          <strong>Kawa lub izotonik</strong>
         </div>
         <div class="sim-hero-box">
           <span class="sim-big-emoji" aria-hidden="true">☕</span>
           <h4>Lokalny Partner · Wronki</h4>
-          <p>Jednorazowy kupon rabatowy dostępny w Katalogu Nagród.</p>
+          <p>Jednorazowy kupon dostępny w Katalogu Nagród.</p>
         </div>
         <div class="sim-row-card">
           <span>Koszt wymiany</span>
-          <strong>45 WRON</strong>
+          <strong>20 WRON</strong>
         </div>
         <div class="sim-row-card">
           <span>Pozostałe Saldo po wymianie</span>
-          <strong>3 WRON</strong>
+          <strong>28 WRON</strong>
         </div>
       </div>
     `,
@@ -197,16 +209,28 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   if (stepButtons.length && screenDisplay) {
-    stepButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-loop-step')) || 0;
-        stepButtons.forEach((b) => {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-selected', 'true');
-        screenDisplay.innerHTML = loopScreens[idx] || loopScreens[0];
+    const activateStep = (btn, moveFocus = false) => {
+      const idx = Number(btn.getAttribute('data-loop-step')) || 0;
+      stepButtons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      if (moveFocus) btn.focus();
+      screenDisplay.innerHTML = loopScreens[idx] || loopScreens[0];
+    };
+
+    stepButtons.forEach((btn, i) => {
+      btn.addEventListener('click', () => activateStep(btn));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          activateStep(stepButtons[(i + 1) % stepButtons.length], true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activateStep(stepButtons[(i - 1 + stepButtons.length) % stepButtons.length], true);
+        }
       });
     });
   }
@@ -337,10 +361,13 @@ document.addEventListener('DOMContentLoaded', () => {
     posFiltersEl.innerHTML = POSITIONS.map(([v, label]) =>
       `<button class="filter-btn" type="button" aria-pressed="${v === pos}" data-pos="${v}">${label}</button>`).join('');
 
-    const renderClub = () => {
+    const renderClub = (moveFocus = false) => {
       const c = clubs[clubIdx];
       if (!c) return;
-      clubTabsEl.querySelectorAll('.club-tab').forEach((b, i) => b.setAttribute('aria-selected', String(i === clubIdx)));
+      const tabBtns = clubTabsEl.querySelectorAll('.club-tab');
+      tabBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === clubIdx)));
+      if (moveFocus && tabBtns[clubIdx]) tabBtns[clubIdx].focus();
+
       const nameEl = document.getElementById('club-name');
       const metaEl = document.getElementById('club-meta');
       const descEl = document.getElementById('club-desc');
@@ -368,6 +395,20 @@ document.addEventListener('DOMContentLoaded', () => {
       clubIdx = Number(b.dataset.i);
       renderClub();
     });
+
+    clubTabsEl.addEventListener('keydown', (e) => {
+      if (!clubs.length) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        clubIdx = (clubIdx + 1) % clubs.length;
+        renderClub(true);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        clubIdx = (clubIdx - 1 + clubs.length) % clubs.length;
+        renderClub(true);
+      }
+    });
+
     posFiltersEl.addEventListener('click', (e) => {
       const b = e.target.closest('.filter-btn');
       if (!b) return;

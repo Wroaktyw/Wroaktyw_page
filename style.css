@@ -1,5 +1,5 @@
 /* ==========================================================
-   WROAKTYW · style.css (Edycja Modern Minimalism / Apple-grade v3)
+   WROAKTYW · style.css (Edycja Modern Minimalism / Apple-grade v3.1)
    Typografia: Carlito (400 / 700, bez wag cienkich).
    Paleta: #170668, #E19C0B, #C98400, #5A09BD, #1C8DE6, #8A45EA,
            #E0148F oraz #C50490 (WYŁĄCZNIE znacznik LIVE).
@@ -88,12 +88,13 @@ p { margin: 0 0 .9rem; }
 
 .nav-desktop { display: none; gap: 4px; }
 .nav-desktop a {
-  padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none;
-  color: var(--ink); opacity: .82; transition: opacity .2s, background .25s var(--ease), color .25s;
+  padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none;
+  color: var(--ink); opacity: .82; white-space: nowrap;
+  transition: opacity .2s, background .25s var(--ease), color .25s;
 }
 .nav-desktop a:hover { opacity: 1; background: var(--apple-gray); }
 .nav-desktop a[aria-current="page"] { opacity: 1; background: var(--apple-gray); color: var(--violet); }
-@media (min-width: 980px) { .nav-desktop { display: flex; } }
+@media (min-width: 1080px) { .nav-desktop { display: flex; } }
 
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .menu-toggle {
@@ -105,7 +106,7 @@ p { margin: 0 0 .9rem; }
 .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-@media (min-width: 980px) { .menu-toggle { display: none; } }
+@media (min-width: 1080px) { .menu-toggle { display: none; } }
 
 /* Rozwijane menu mobilne (Apple Sheet style + fioletowy CTA) */
 .menu-mobile {
@@ -132,7 +133,7 @@ p { margin: 0 0 .9rem; }
 }
 .menu-mobile a:last-child:hover { background: #49069E; }
 @keyframes dropIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
-@media (min-width: 980px) { .menu-mobile { display: none !important; } }
+@media (min-width: 1080px) { .menu-mobile { display: none !important; } }
 
 /* ---------- Przyciski ---------- */
 .btn {
@@ -163,7 +164,7 @@ p { margin: 0 0 .9rem; }
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.32);
 }
 .btn-outline.is-dark:hover { background: rgba(255, 255, 255, 0.15); box-shadow: inset 0 0 0 1.5px #FFFFFF; }
-.btn-sm { min-height: 40px; padding: 0 18px; font-size: .9rem; box-shadow: none; }
+.btn-sm { min-height: 40px; padding: 0 18px; font-size: .9rem; box-shadow: none; white-space: nowrap; }
 
 /* Pulsująca kropka LIVE (#C50490) */
 .live-dot, .live-dot-white {
