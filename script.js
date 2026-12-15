@@ -50,20 +50,20 @@ document.addEventListener('DOMContentLoaded', () => {
     reveals.forEach((el) => el.classList.add('in'));
   }
 
-  /* 4. Delikatne unoszenie makiety telefonu w Hero podczas scrolla */
+  /* 4. Delikatne unoszenie karty podglądu w Hero podczas scrolla */
   const heroStage = document.getElementById('hero-phone-stage');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (heroStage && !prefersReduced) {
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
       if (y < 700) {
-        const shift = Math.min(y * -0.05, 0);
+        const shift = Math.min(y * -0.04, 0);
         heroStage.style.transform = `translateY(${shift}px)`;
       }
     }, { passive: true });
   }
 
-  /* 5. Interaktywna Pętla WROAKTYW (6 kroków -> dynamiczny ekran telefonu) */
+  /* 5. Interaktywna Pętla WROAKTYW (6 kroków -> dynamiczna karta podglądu) */
   const stepButtons = document.querySelectorAll('[data-loop-step]');
   const screenDisplay = document.getElementById('loop-screen-display');
 
