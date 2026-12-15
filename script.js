@@ -1,5 +1,5 @@
 /* ==========================================================
-   WROAKTYW · script.js
+   WROAKTYW · script.js (Apple-grade Edition)
    Obsługa nawigacji mobilnej, interaktywnej Pętli WROAKTYW,
    animacji Apple Reveal oraz podstron (kalkulator, kluby, aktualności).
    ========================================================== */
@@ -7,6 +7,10 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
+  const LOGO_MARK = 'assets/01_WROAKTYW_Logo_znak.svg';
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   /* 1. Sticky Header shadow */
   const header = document.querySelector('.site-header');
   if (header) {
@@ -44,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add('in'));
@@ -63,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  /* 5. Interaktywna Pętla WROAKTYW (6 kroków -> dynamiczna karta podglądu) */
+  /* 5. Interaktywna Pętla WROAKTYW (index.html) */
   const stepButtons = document.querySelectorAll('[data-loop-step]');
   const screenDisplay = document.getElementById('loop-screen-display');
 
@@ -207,62 +211,173 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 6. Zachowana obsługa kalkulatora na podstronie jak-to-dziala.html */
-  const calcForm = document.getElementById('wron-calc');
-  if (calcForm) {
-    const minsInput = document.getElementById('calc-mins');
-    const minsOut = document.getElementById('calc-mins-val');
+  /* 6. Kalkulator WRON (jak-to-dziala.html) */
+  const calcBox = document.getElementById('kalkulator');
+  if (calcBox) {
+    const minsInput = document.getElementById('calc-min');
+    const minsOut = document.getElementById('calc-min-out');
     const daysSelect = document.getElementById('calc-days');
-    const outDay = document.getElementById('res-day');
+    const outSession = document.getElementById('res-session');
     const outWeek = document.getElementById('res-week');
-    const outBonus = document.getElementById('res-bonus');
+    const outMonth = document.getElementById('res-month');
 
     const recalc = () => {
-      const sport = calcForm.querySelector('input[name="sport"]:checked')?.value || 'run';
-      const mins = Number(minsInput?.value || 30);
+      const sport = calcBox.querySelector('input[name="disc"]:checked')?.value || 'run';
+      const mins = Number(minsInput?.value || 45);
       const days = Number(daysSelect?.value || 3);
       if (minsOut) minsOut.textContent = `${mins} min`;
 
-      let perDay = 0;
+      let perSession = 0;
       if (mins >= 15) {
         if (sport === 'run') {
-          perDay = Math.min(6, Math.floor(mins / 15));
-        } else if (sport === 'indoor') {
-          perDay = Math.min(4, Math.floor(mins / 30));
+          perSession = Math.min(6, Math.floor(mins / 15));
+        } else if (sport === 'gym') {
+          perSession = Math.min(4, Math.floor(mins / 30));
         } else {
-          perDay = Math.min(6, Math.floor(mins / 30));
+          perSession = Math.min(6, Math.floor(mins / 30));
         }
       }
       const bonus = days >= 5 ? 4 : days >= 3 ? 2 : 0;
-      const weekTotal = perDay * days + bonus;
+      const weekTotal = perSession * days + bonus;
+      const monthTotal = weekTotal * 4;
 
-      if (outDay) outDay.textContent = `${perDay} WRON`;
-      if (outBonus) outBonus.textContent = `+${bonus} WRON`;
+      if (outSession) outSession.textContent = `${perSession} WRON`;
       if (outWeek) outWeek.textContent = `${weekTotal} WRON`;
+      if (outMonth) outMonth.textContent = `${monthTotal} WRON`;
     };
 
-    calcForm.addEventListener('input', recalc);
-    calcForm.addEventListener('change', recalc);
+    calcBox.addEventListener('input', recalc);
+    calcBox.addEventListener('change', recalc);
     recalc();
   }
 
-  /* 7. Zachowana obsługa zakładek klubów i filtrów na podstronach */
-  const clubTabs = document.querySelectorAll('.club-tab');
-  const clubPanels = document.querySelectorAll('.club-panel');
-  if (clubTabs.length && clubPanels.length) {
-    clubTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('aria-controls');
-        clubTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-        clubPanels.forEach((p) => { p.hidden = true; });
-        tab.setAttribute('aria-selected', 'true');
-        const panel = document.getElementById(target);
-        if (panel) panel.hidden = false;
+  /* 7. Aktualności (aktualnosci.html + data-news.js) */
+  const newsGrid = document.getElementById('news-grid');
+  const articleDialog = document.getElementById('article-dialog');
+  if (newsGrid && window.NEWS) {
+    const NOTE = 'Treść poglądowa, nie opublikowany komunikat.';
+    const news = (window.NEWS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+
+    const openArticle = (n) => {
+      if (!n || !articleDialog) return;
+      const bodyEl = document.getElementById('article-body');
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="meta"><span>${esc(n.date)}</span><span>·</span><span>${esc(n.category)}</span></div>
+          <span class="badge">SZKIC</span>
+          <p class="notice" style="margin-top:10px">${NOTE}</p>
+          <h2 id="article-title" style="font-size:1.75rem;margin:12px 0">${esc(n.title)}</h2>
+          <div style="display:grid;gap:12px;color:var(--ink-2);line-height:1.55">
+            ${n.body.map((p) => `<p style="margin:0">${esc(p)}</p>`).join('')}
+          </div>`;
+      }
+      if (typeof articleDialog.showModal === 'function') {
+        articleDialog.showModal();
+      }
+    };
+
+    newsGrid.innerHTML = news.map((n, i) => `
+      <article class="news-card ${i === 0 ? 'is-featured' : ''}" role="button" tabindex="0" data-id="${esc(n.id)}">
+        <div>
+          <div class="meta"><span>${esc(n.date)}</span><span>·</span><span>${esc(n.category)}</span></div>
+          <span class="badge">SZKIC</span>
+          <h3>${esc(n.title)}</h3>
+          <p>${esc(n.excerpt)}</p>
+        </div>
+        <span class="news-read-more">Czytaj wpis →</span>
+      </article>`).join('');
+
+    newsGrid.querySelectorAll('.news-card').forEach((card) => {
+      const item = () => news.find((n) => n.id === card.dataset.id);
+      card.addEventListener('click', () => openArticle(item()));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openArticle(item());
+        }
       });
     });
+
+    document.querySelectorAll('[data-close]').forEach((b) => {
+      b.addEventListener('click', () => b.closest('dialog')?.close());
+    });
+
+    const copyBtn = document.getElementById('copy-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const url = location.href.split('#')[0];
+        try {
+          await navigator.clipboard.writeText(url);
+          window.showWroToast('Link do aktualności skopiowany.');
+        } catch (e) {
+          window.showWroToast('Skopiuj adres z paska przeglądarki.');
+        }
+      });
+    }
   }
 
-  /* 8. Helper Toast */
+  /* 8. Kluby WZPN (kluby.html + data-clubs.js) */
+  const clubTabsEl = document.getElementById('club-tabs');
+  const posFiltersEl = document.getElementById('pos-filters');
+  const playerGridEl = document.getElementById('player-grid');
+  if (clubTabsEl && posFiltersEl && playerGridEl && window.CLUBS) {
+    const clubs = window.CLUBS || [];
+    const POSITIONS = [
+      ['Wszyscy', 'Wszyscy'],
+      ['Bramkarz', 'Bramkarze'],
+      ['Obrońca', 'Obrońcy'],
+      ['Pomocnik', 'Pomocnicy'],
+      ['Napastnik', 'Napastnicy']
+    ];
+    let clubIdx = 0;
+    let pos = 'Wszyscy';
+
+    clubTabsEl.innerHTML = clubs.map((c, i) =>
+      `<button class="club-tab" role="tab" type="button" aria-selected="${i === 0}" data-i="${i}">${esc(c.name)}</button>`).join('');
+    posFiltersEl.innerHTML = POSITIONS.map(([v, label]) =>
+      `<button class="filter-btn" type="button" aria-pressed="${v === pos}" data-pos="${v}">${label}</button>`).join('');
+
+    const renderClub = () => {
+      const c = clubs[clubIdx];
+      if (!c) return;
+      clubTabsEl.querySelectorAll('.club-tab').forEach((b, i) => b.setAttribute('aria-selected', String(i === clubIdx)));
+      const nameEl = document.getElementById('club-name');
+      const metaEl = document.getElementById('club-meta');
+      const descEl = document.getElementById('club-desc');
+      if (nameEl) nameEl.textContent = `${c.name} (PRZYKŁAD)`;
+      if (metaEl) metaEl.textContent = `Klasa rozgrywkowa: ${c.league}`;
+      if (descEl) descEl.textContent = c.description;
+
+      posFiltersEl.querySelectorAll('.filter-btn').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.pos === pos)));
+
+      const list = c.players.filter((p) => pos === 'Wszyscy' || p.position === pos);
+      playerGridEl.innerHTML = list.length ? list.map((p) => `
+        <div class="player">
+          <img src="${esc(p.photo || LOGO_MARK)}" alt="" onerror="this.onerror=null;this.src='${LOGO_MARK}'">
+          <p style="font-weight:700;margin-bottom:2px">${esc(p.name)}</p>
+          <p class="pos">${esc(p.position)}</p>
+          <p class="pos">Rocznik ${esc(p.year)} · nr ${esc(p.number)}</p>
+        </div>`).join('')
+        : `<p class="muted small">Brak zawodników na tej pozycji w przykładowych danych.</p>`;
+    };
+
+    clubTabsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.club-tab');
+      if (!b) return;
+      clubIdx = Number(b.dataset.i);
+      renderClub();
+    });
+    posFiltersEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.filter-btn');
+      if (!b) return;
+      pos = b.dataset.pos;
+      renderClub();
+    });
+    renderClub();
+  }
+
+  /* 9. Helper Toast */
   window.showWroToast = (msg) => {
     const toast = document.getElementById('toast');
     if (!toast) return;

@@ -4,40 +4,119 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sklep · WROAKTYW</title>
+<meta name="description" content="Sklep WROAKTYW: koszulki biegowe, bluzy i gadżety marki WROAKTYW po zakończeniu pilotażu we Wronkach.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/01_WROAKTYW_Logo_znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = { theme: { extend: {
-    fontFamily: { sans: ['Carlito', 'Calibri', 'system-ui', 'sans-serif'] },
-    colors: { navy: '#170668', purple: '#5A09BD', gold: '#E19C0B', 'gold-dark': '#C98400',
-              blue: '#1C8DE6', magenta: '#C50490', paper: '#F5F5F7' }
-  } } };
-</script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body class="bg-paper font-sans text-navy antialiased">
-<header class="sticky top-0 z-50 border-b border-navy/[0.08] bg-white/80 backdrop-blur-xl">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
-    <a href="index.html" class="flex items-center" aria-label="WROAKTYW, strona główna">
-      <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="48" height="48">
-      <img class="logo-full" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW" width="240" height="40">
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WROAKTYW, strona główna">
+      <img class="logo-wide" src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW · Włącz aktywność" width="224" height="42">
+      <img class="logo-mark" src="assets/01_WROAKTYW_Logo_znak.svg" alt="WROAKTYW" width="42" height="42">
     </a>
-    <a href="index.html" class="btn-outline min-h-[44px] px-5 text-sm">Wróć na stronę główną</a>
+    <nav class="nav-desktop" aria-label="Główna nawigacja">
+      <a href="o-nas.html">O nas</a>
+      <a href="aktualnosci.html">Aktualności</a>
+      <a href="jak-to-dziala.html">Jak to działa</a>
+      <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+      <a href="mecze-live.html">Mecze LIVE</a>
+      <a href="kluby.html">Kluby</a>
+      <a href="partnerzy.html">Dla Partnerów</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="wspieram.html">Wspieram WROAKTYW</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
+  <nav id="menu-mobile" class="menu-mobile" aria-label="Menu mobilne">
+    <a href="o-nas.html">O nas</a>
+    <a href="aktualnosci.html">Aktualności</a>
+    <a href="jak-to-dziala.html">Jak to działa</a>
+    <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+    <a href="mecze-live.html">Mecze LIVE</a>
+    <a href="kluby.html">Kluby</a>
+    <a href="partnerzy.html">Dla Partnerów</a>
+    <a href="wspieram.html" class="menu-cta-violet">Wspieram WROAKTYW</a>
+  </nav>
 </header>
-<main class="mx-auto max-w-3xl px-5 py-14">
-<p class="eyebrow">Wkrótce</p>
-<h1 class="section-title">Sklep WROAKTYW</h1>
-<section class="card mt-8">
-  <p class="text-lg text-navy/80">Planujemy koszulki biegowe, bluzy i gadżety marki WROAKTYW. Sklep ruszy po zakończeniu pilotażu w Wronkach.</p>
-  <p class="mt-4 rounded-2xl bg-paper p-4 text-navy/70">Na tej stronie nie ma sprzedaży. Informacje o premierze podamy na stronie głównej i w mediach społecznościowych, gdy tylko je uruchomimy.</p>
-</section>
+<main id="main">
+  <section class="subpage-hero is-compact">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <a class="back-pill" href="index.html">← Strona główna</a>
+      <span class="apple-eyebrow">Wkrótce</span>
+      <h1>Sklep <span class="brand-gradient-text">WROAKTYW.</span></h1>
+      <p class="subpage-lead">Planujemy koszulki biegowe, bluzy i gadżety marki WROAKTYW. Sklep ruszy po zakończeniu pilotażu w Gminie Wronki.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="wrap">
+      <div class="doc-stack">
+        <article class="doc-card reveal">
+          <h2>Status uruchomienia</h2>
+          <p>Na tej stronie nie jest obecnie prowadzona sprzedaż. Informacje o premierze kolekcji podamy na stronie głównej, w Aktualnościach i w mediach społecznościowych, gdy tylko uruchomimy sklep.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="border-t border-navy/[0.08] bg-white">
-  <div class="mx-auto max-w-7xl px-5 py-10 text-sm text-navy/60">
-    Stowarzyszenie Wroaktyw · Gmina Wronki · <a class="font-bold text-purple underline" href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a>
-    · <a class="font-bold hover:text-purple" href="regulamin.html">Regulamin</a> · <a class="font-bold hover:text-purple" href="polityka-prywatnosci.html">Polityka prywatności</a> · <a class="font-bold hover:text-purple" href="sklep.html">Sklep</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <img src="assets/02_WROAKTYW_Logo_poziome.svg" alt="WROAKTYW · Włącz aktywność" width="210" height="38">
+        <p class="footer-muted">Lokalna platforma sportowa Gminy Wronki prowadzona przez Stowarzyszenie Wroaktyw (siedziba: Wronki).</p>
+      </div>
+      <div class="footer-modules-pills" aria-label="Status modułów systemu">
+        <span class="f-pill">Relacje LIVE <em>wkrótce</em></span>
+        <span class="f-pill">Panel Scouta <em>wkrótce</em></span>
+        <span class="f-pill">Strefa Kasjera <em>wkrótce</em></span>
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <nav class="footer-col" aria-label="Nawigacja w stopce">
+        <h2 class="footer-title">Platforma</h2>
+        <div class="footer-2col-links">
+          <a href="o-nas.html">O nas</a>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="jak-to-dziala.html">Jak to działa</a>
+          <a href="ligi-i-nagrody.html">Ligi i Nagrody</a>
+          <a href="mecze-live.html">Mecze LIVE</a>
+          <a href="kluby.html">Kluby</a>
+          <a href="partnerzy.html">Dla Partnerów</a>
+          <a href="wspieram.html">Wspieram WROAKTYW</a>
+        </div>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Kontakt i dokumenty</h2>
+        <div class="footer-2col-links">
+          <a href="mailto:kontakt@wroaktyw.pl">kontakt@wroaktyw.pl</a>
+          <a href="sklep.html">Sklep WROAKTYW</a>
+          <a href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a>
+          <a href="regulamin.html">Regulamin serwisu</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Stowarzyszenie Wroaktyw · Wronki</p>
+      <p>Projekt non-profit · Konto od 16. roku życia</p>
+    </div>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
