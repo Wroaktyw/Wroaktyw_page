@@ -139,10 +139,10 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sim-view">
         <div class="sim-header">
           <span class="sim-badge">KROK 4 · KATALOG KORZYŚCI</span>
-          <strong>Kawa i ciastko</strong>
+          <strong>Rabat -15% w lokalnej restauracji</strong>
         </div>
         <div class="sim-hero-box">
-          <span class="sim-big-emoji" aria-hidden="true">☕</span>
+          <span class="sim-big-emoji" aria-hidden="true">🎟️</span>
           <h4>Lokalny Partner · Wronki</h4>
           <p>Jednorazowy kupon z Katalogu korzyści u partnerów z Wronek.</p>
         </div>
