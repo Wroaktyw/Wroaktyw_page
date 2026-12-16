@@ -1,5 +1,5 @@
 /* ==========================================================
-   WROAKTYW · script.js (Apple-grade Edition v3.1)
+   WROAKTYW · script.js (Apple-grade Edition)
    Obsługa nawigacji mobilnej, interaktywnej Pętli WROAKTYW,
    animacji Apple Reveal oraz podstron (kalkulator, kluby, aktualności).
    ========================================================== */
@@ -25,27 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuBtn = document.querySelector('.menu-toggle');
   const menuMobile = document.getElementById('menu-mobile');
   if (menuBtn && menuMobile) {
-    const closeMenu = (returnFocus = false) => {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuMobile.classList.remove('is-open');
-      if (returnFocus) menuBtn.focus();
-    };
-
     menuBtn.addEventListener('click', () => {
       const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-expanded', String(!expanded));
       menuMobile.classList.toggle('is-open', !expanded);
     });
-
     document.addEventListener('click', (e) => {
       if (!menuMobile.contains(e.target) && !menuBtn.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuMobile.classList.contains('is-open')) {
-        closeMenu(true);
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuMobile.classList.remove('is-open');
       }
     });
   }
@@ -122,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="sim-row-card">
           <span>Stawka: marsz / rower / siłownia</span>
-          <strong>1 WRON / 30 min</strong>
+          <strong>1 WRONA / 30 min</strong>
         </div>
       </div>
     `,
@@ -134,15 +122,15 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="sim-hero-box">
           <span class="sim-big-emoji" aria-hidden="true">🏆</span>
-          <h4>Strefa awansu i nagród</h4>
-          <p>Wymiana WRON na nagrody obniża Saldo, ale nie obniża wyniku w Lidze.</p>
+          <h4>Strefa awansu i voucherów ligowych</h4>
+          <p>Wymiana WRON na vouchery obniża Saldo, ale nie obniża wyniku w Lidze.</p>
         </div>
         <div class="sim-row-card">
           <span>1. Michał K.</span>
           <strong>94 WRON</strong>
         </div>
         <div class="sim-row-card">
-          <span>2. Ty (Anna K.)</span>
+          <span>2. Ty (Agnieszka B.)</span>
           <strong>88 WRON</strong>
         </div>
       </div>
@@ -150,13 +138,13 @@ document.addEventListener('DOMContentLoaded', () => {
     `
       <div class="sim-view">
         <div class="sim-header">
-          <span class="sim-badge">KROK 4 · KATALOG NAGRÓD</span>
+          <span class="sim-badge">KROK 4 · KATALOG VOUCHERÓW</span>
           <strong>Kawa lub izotonik</strong>
         </div>
         <div class="sim-hero-box">
           <span class="sim-big-emoji" aria-hidden="true">☕</span>
           <h4>Lokalny Partner · Wronki</h4>
-          <p>Jednorazowy kupon dostępny w Katalogu Nagród.</p>
+          <p>Jednorazowy kupon dostępny w Katalogu u partnerów z Wronek.</p>
         </div>
         <div class="sim-row-card">
           <span>Koszt wymiany</span>
@@ -208,7 +196,18 @@ document.addEventListener('DOMContentLoaded', () => {
     `
   ];
 
-  if (stepButtons.length && screenDisplay) {
+  if (stepButtons.length) {
+    // Wstrzyknij widok szczegółowy bezpośrednio pod treścią każdego kroku (dla widoku mobilnego)
+    stepButtons.forEach((btn, i) => {
+      const infoBox = btn.querySelector('.step-info');
+      if (infoBox && !infoBox.querySelector('.step-inline-preview')) {
+        const inlineWrap = document.createElement('div');
+        inlineWrap.className = 'step-inline-preview';
+        inlineWrap.innerHTML = loopScreens[i] || '';
+        infoBox.appendChild(inlineWrap);
+      }
+    });
+
     const activateStep = (btn, moveFocus = false) => {
       const idx = Number(btn.getAttribute('data-loop-step')) || 0;
       stepButtons.forEach((b) => {
@@ -218,7 +217,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('is-active');
       btn.setAttribute('aria-selected', 'true');
       if (moveFocus) btn.focus();
-      screenDisplay.innerHTML = loopScreens[idx] || loopScreens[0];
+      if (screenDisplay) {
+        screenDisplay.innerHTML = loopScreens[idx] || loopScreens[0];
+      }
     };
 
     stepButtons.forEach((btn, i) => {
@@ -235,20 +236,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 6. Kalkulator WRON (jak-to-dziala.html) */
+  /* 6. Kalkulator WRON (index.html) */
   const calcBox = document.getElementById('kalkulator');
   if (calcBox) {
     const minsInput = document.getElementById('calc-min');
     const minsOut = document.getElementById('calc-min-out');
-    const daysSelect = document.getElementById('calc-days');
     const outSession = document.getElementById('res-session');
     const outWeek = document.getElementById('res-week');
     const outMonth = document.getElementById('res-month');
+    const outBonusNote = document.getElementById('res-bonus-note');
+
+    const formatWron = (n) => {
+      if (n === 1) return '1 WRONA';
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+        return `${n} WRONY`;
+      }
+      return `${n} WRON`;
+    };
 
     const recalc = () => {
       const sport = calcBox.querySelector('input[name="disc"]:checked')?.value || 'run';
+      const days = Number(calcBox.querySelector('input[name="days"]:checked')?.value || 3);
       const mins = Number(minsInput?.value || 45);
-      const days = Number(daysSelect?.value || 3);
+
+      if (minsInput) {
+        const minVal = Number(minsInput.min || 15);
+        const maxVal = Number(minsInput.max || 120);
+        const pct = ((mins - minVal) / (maxVal - minVal)) * 100;
+        minsInput.style.setProperty('--pct', `${pct}%`);
+      }
       if (minsOut) minsOut.textContent = `${mins} min`;
 
       let perSession = 0;
@@ -265,9 +283,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const weekTotal = perSession * days + bonus;
       const monthTotal = weekTotal * 4;
 
-      if (outSession) outSession.textContent = `${perSession} WRON`;
-      if (outWeek) outWeek.textContent = `${weekTotal} WRON`;
-      if (outMonth) outMonth.textContent = `${monthTotal} WRON`;
+      if (outSession) outSession.textContent = formatWron(perSession);
+      if (outWeek) outWeek.textContent = formatWron(weekTotal);
+      if (outMonth) outMonth.textContent = formatWron(monthTotal);
+      if (outBonusNote) {
+        outBonusNote.textContent = bonus > 0
+          ? `W tym +${bonus} WRON bonusu tygodniowego`
+          : 'Dodaj 3. dzień treningu, aby odblokować bonus +2 WRON';
+      }
     };
 
     calcBox.addEventListener('input', recalc);
@@ -361,13 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
     posFiltersEl.innerHTML = POSITIONS.map(([v, label]) =>
       `<button class="filter-btn" type="button" aria-pressed="${v === pos}" data-pos="${v}">${label}</button>`).join('');
 
-    const renderClub = (moveFocus = false) => {
+    const renderClub = () => {
       const c = clubs[clubIdx];
       if (!c) return;
-      const tabBtns = clubTabsEl.querySelectorAll('.club-tab');
-      tabBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === clubIdx)));
-      if (moveFocus && tabBtns[clubIdx]) tabBtns[clubIdx].focus();
-
+      clubTabsEl.querySelectorAll('.club-tab').forEach((b, i) => b.setAttribute('aria-selected', String(i === clubIdx)));
       const nameEl = document.getElementById('club-name');
       const metaEl = document.getElementById('club-meta');
       const descEl = document.getElementById('club-desc');
@@ -395,20 +415,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clubIdx = Number(b.dataset.i);
       renderClub();
     });
-
-    clubTabsEl.addEventListener('keydown', (e) => {
-      if (!clubs.length) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        clubIdx = (clubIdx + 1) % clubs.length;
-        renderClub(true);
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        clubIdx = (clubIdx - 1 + clubs.length) % clubs.length;
-        renderClub(true);
-      }
-    });
-
     posFiltersEl.addEventListener('click', (e) => {
       const b = e.target.closest('.filter-btn');
       if (!b) return;

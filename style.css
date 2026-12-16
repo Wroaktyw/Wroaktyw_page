@@ -1,5 +1,5 @@
 /* ==========================================================
-   WROAKTYW · style.css (Edycja Modern Minimalism / Apple-grade v3.1)
+   WROAKTYW · style.css (Edycja Modern Minimalism / Apple-grade v3)
    Typografia: Carlito (400 / 700, bez wag cienkich).
    Paleta: #170668, #E19C0B, #C98400, #5A09BD, #1C8DE6, #8A45EA,
            #E0148F oraz #C50490 (WYŁĄCZNIE znacznik LIVE).
@@ -88,13 +88,12 @@ p { margin: 0 0 .9rem; }
 
 .nav-desktop { display: none; gap: 4px; }
 .nav-desktop a {
-  padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none;
-  color: var(--ink); opacity: .82; white-space: nowrap;
-  transition: opacity .2s, background .25s var(--ease), color .25s;
+  padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none;
+  color: var(--ink); opacity: .82; transition: opacity .2s, background .25s var(--ease), color .25s;
 }
 .nav-desktop a:hover { opacity: 1; background: var(--apple-gray); }
 .nav-desktop a[aria-current="page"] { opacity: 1; background: var(--apple-gray); color: var(--violet); }
-@media (min-width: 1080px) { .nav-desktop { display: flex; } }
+@media (min-width: 980px) { .nav-desktop { display: flex; } }
 
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .menu-toggle {
@@ -106,7 +105,7 @@ p { margin: 0 0 .9rem; }
 .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-@media (min-width: 1080px) { .menu-toggle { display: none; } }
+@media (min-width: 980px) { .menu-toggle { display: none; } }
 
 /* Rozwijane menu mobilne (Apple Sheet style + fioletowy CTA) */
 .menu-mobile {
@@ -133,7 +132,7 @@ p { margin: 0 0 .9rem; }
 }
 .menu-mobile a:last-child:hover { background: #49069E; }
 @keyframes dropIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
-@media (min-width: 1080px) { .menu-mobile { display: none !important; } }
+@media (min-width: 980px) { .menu-mobile { display: none !important; } }
 
 /* ---------- Przyciski ---------- */
 .btn {
@@ -164,7 +163,7 @@ p { margin: 0 0 .9rem; }
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.32);
 }
 .btn-outline.is-dark:hover { background: rgba(255, 255, 255, 0.15); box-shadow: inset 0 0 0 1.5px #FFFFFF; }
-.btn-sm { min-height: 40px; padding: 0 18px; font-size: .9rem; box-shadow: none; white-space: nowrap; }
+.btn-sm { min-height: 40px; padding: 0 18px; font-size: .9rem; box-shadow: none; }
 
 /* Pulsująca kropka LIVE (#C50490) */
 .live-dot, .live-dot-white {
@@ -276,7 +275,7 @@ p { margin: 0 0 .9rem; }
 .app-card {
   background: var(--apple-gray); border-radius: 20px; padding: 14px 16px;
 }
-.app-live-card { border-left: 4px solid var(--live); }
+.app-live-card { border: 2px solid var(--live); background: #FFFFFF; }
 .app-live-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .app-muted { font-size: .78rem; color: var(--ink-2); font-weight: 700; }
 .app-score-row {
@@ -1078,4 +1077,400 @@ select {
   margin: 0;
   color: var(--ink-2);
   line-height: 1.55;
+}
+
+
+/* ---------- Rozwijane wyjaśnienie pod każdym krokiem na mobile + karty Bonus/Saldo ---------- */
+.step-inline-preview {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(23, 6, 104, 0.08);
+  animation: simFade .28s var(--ease);
+}
+@media (max-width: 919px) {
+  .showcase-device-wrap { display: none; }
+  .step-item.is-active .step-inline-preview { display: block; }
+  .step-inline-preview .sim-hero-box { padding: 16px 14px; border-radius: 18px; }
+  .step-inline-preview .sim-row-card { padding: 11px 14px; border-radius: 14px; margin-top: 8px; }
+}
+
+.loop-media-wrap {
+  max-width: 680px;
+  margin: 28px auto 0;
+}
+
+.loop-rules-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 36px;
+}
+@media (min-width: 800px) {
+  .loop-rules-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+.loop-rule-card {
+  background: var(--apple-gray);
+  border-radius: var(--r-xl);
+  padding: 26px 28px;
+  border: 1px solid rgba(23, 6, 104, 0.06);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.loop-rule-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.loop-rule-card h3 {
+  font-size: 1.32rem;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.loop-rule-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1.04rem;
+  line-height: 1.52;
+}
+
+
+/* ==========================================================
+   KALKULATOR WRON · APPLE MODERN MINIMALISM
+   ========================================================== */
+.apple-calc-section {
+  padding: 84px 0;
+  background: #FFFFFF;
+}
+@media (min-width: 960px) {
+  .apple-calc-section { padding: 112px 0; }
+}
+
+.apple-calc-shell {
+  background: var(--apple-gray);
+  border-radius: var(--r-2xl);
+  padding: 24px;
+  border: 1px solid rgba(23, 6, 104, 0.07);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 880px) {
+  .apple-calc-shell {
+    grid-template-columns: 1.18fr 0.82fr;
+    padding: 36px;
+    gap: 32px;
+    align-items: stretch;
+  }
+}
+
+.apple-calc-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.calc-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.calc-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calc-label {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.calc-live-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--violet);
+  font-weight: 700;
+  font-size: .95rem;
+  box-shadow: 0 2px 8px rgba(23, 6, 104, 0.06), inset 0 0 0 1px rgba(90, 9, 189, 0.16);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Karty wyboru dyscypliny w stylu Apple */
+.calc-disc-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+  .calc-disc-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.calc-disc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: #FFFFFF;
+  cursor: pointer;
+  border: 1.5px solid rgba(23, 6, 104, 0.08);
+  transition: transform .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease);
+}
+.calc-disc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(23, 6, 104, 0.06);
+}
+.calc-disc-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.calc-disc-card:has(input:checked) {
+  border-color: var(--violet);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F6F2FD 100%);
+  box-shadow: 0 8px 22px rgba(90, 9, 189, 0.12);
+}
+.calc-disc-card:has(input:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.calc-disc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.calc-disc-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.calc-disc-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(23, 6, 104, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .72rem;
+  font-weight: 700;
+  color: transparent;
+  transition: all .2s var(--ease);
+}
+.calc-disc-card:has(input:checked) .calc-disc-check {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #FFFFFF;
+}
+.calc-disc-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.calc-disc-sub {
+  font-size: .84rem;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+/* Suwak w stylu Apple */
+.apple-slider-box {
+  background: #FFFFFF;
+  border-radius: var(--r-lg);
+  padding: 18px 20px 14px;
+  border: 1px solid rgba(23, 6, 104, 0.07);
+}
+.apple-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--violet) 0%,
+    var(--violet) var(--pct, 28.57%),
+    var(--apple-gray-2) var(--pct, 28.57%),
+    var(--apple-gray-2) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  margin: 4px 0 10px;
+}
+.apple-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--violet);
+  box-shadow: 0 3px 10px rgba(23, 6, 104, 0.2);
+  cursor: grab;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.apple-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 5px 14px rgba(90, 9, 189, 0.28);
+}
+.apple-range::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.02);
+}
+.apple-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--violet);
+  box-shadow: 0 3px 10px rgba(23, 6, 104, 0.2);
+  cursor: grab;
+}
+.apple-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  opacity: .78;
+}
+
+/* Segmented Control (iOS / macOS style) dla dni w tygodniu */
+.apple-seg-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--r-lg);
+  background: var(--apple-gray-2);
+}
+.apple-seg-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 11px 8px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background .22s var(--ease), box-shadow .22s var(--ease), color .22s var(--ease);
+}
+.apple-seg-item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.apple-seg-item:has(input:checked) {
+  background: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(23, 6, 104, 0.08);
+}
+.apple-seg-item:has(input:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.seg-main {
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--ink);
+}
+.seg-bonus {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.apple-seg-item:has(input:checked) .seg-bonus.is-positive {
+  color: var(--violet);
+}
+
+/* Prawa karta podsumowania (Apple Navy Dashboard) */
+.apple-calc-output {
+  background: linear-gradient(155deg, #170668 0%, #240D85 60%, #32109B 100%);
+  color: #FFFFFF;
+  border-radius: var(--r-xl);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 18px 44px rgba(23, 6, 104, 0.18);
+}
+@media (min-width: 880px) {
+  .apple-calc-output { padding: 32px 28px; }
+}
+
+.calc-kpi-hero {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-lg);
+  padding: 22px 20px;
+  text-align: center;
+}
+.calc-kpi-label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 6px;
+}
+.calc-kpi-value {
+  display: block;
+  font-size: clamp(2.4rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.calc-kpi-sub {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(225, 156, 11, 0.16);
+  color: #FCE3A6;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.calc-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.calc-kpi-tile {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-md);
+  padding: 14px 14px;
+}
+.calc-kpi-tile span {
+  display: block;
+  font-size: .82rem;
+  color: rgba(255, 255, 255, 0.76);
+  margin-bottom: 4px;
+}
+.calc-kpi-tile strong {
+  display: block;
+  font-size: 1.28rem;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-output-note {
+  margin: 0;
+  font-size: .84rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.45;
 }
