@@ -757,7 +757,7 @@ select {
 .footer-bottom p { margin: 0; }
 
 /* ---------- Animacje wejścia (Apple Cubic-Bezier) ---------- */
-.reveal {
+html.js .reveal {
   opacity: 0;
   transform: translateY(22px) scale(0.985);
   transition: opacity .8s var(--ease), transform .8s var(--ease);
@@ -2181,4 +2181,131 @@ select {
 }
 .menu-mobile-group a[aria-current="page"]:hover {
   background: #FFFFFF !important;
+}
+
+
+/* ==========================================================
+   AUDYT MOBILNY ANDROID / iOS · POPRAWKI UX I KARTY VOUCHERA (v9)
+   ========================================================== */
+
+/* 1. Bezpieczne menu mobilne na każdym ekranie Android (przewijanie na niskich ekranach) */
+.menu-mobile {
+  z-index: 60;
+  max-height: calc(100vh - 86px);
+  max-height: calc(100dvh - 86px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 2. Dopasowanie 5 zakładek w makiecie telefonu do wąskich ekranów Android (360px) */
+.app-tabbar span {
+  font-size: clamp(0.62rem, 2.7vw, 0.74rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+
+/* 3. Czytelna informacja pod makietą ekranu aplikacji */
+.mockup-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(23, 6, 104, 0.045);
+  border: 1px solid rgba(23, 6, 104, 0.08);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+  max-width: max-content;
+}
+.mockup-caption-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: .7rem;
+  font-weight: 700;
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+/* 4. Nowy, elegancki kupon w Kroku 4 Pętli WROAKTYW (styl Apple) */
+.sim-coupon-card {
+  background: linear-gradient(160deg, #FFFFFF 0%, #FDF8EE 100%);
+  border: 1.5px dashed rgba(225, 156, 11, 0.55);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(23, 6, 104, 0.06);
+}
+.sim-coupon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sim-coupon-kicker {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sim-coupon-cost {
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: .76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sim-coupon-card h4 {
+  margin: 2px 0 0;
+  font-size: 1.06rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.sim-coupon-card p {
+  margin: 0;
+  font-size: .84rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.sim-coupon-foot {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(23, 6, 104, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .78rem;
+  color: var(--ink-2);
+}
+.sim-coupon-foot strong {
+  color: var(--violet);
+}
+
+/* 5. Fallback okna modalnego artykułów dla starszych przeglądarek Android */
+.dialog.is-open-fallback {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 120;
+  width: min(600px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
 }

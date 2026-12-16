@@ -21,25 +21,35 @@ document.addEventListener('DOMContentLoaded', () => {
     onScrollHeader();
   }
 
-  /* 2. Menu mobilne */
+  /* 2. Menu mobilne (Android & iOS friendly) */
   const menuBtn = document.querySelector('.menu-toggle');
   const menuMobile = document.getElementById('menu-mobile');
   if (menuBtn && menuMobile) {
-    menuBtn.addEventListener('click', () => {
+    const closeMenu = () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuMobile.classList.remove('is-open');
+    };
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-expanded', String(!expanded));
       menuMobile.classList.toggle('is-open', !expanded);
     });
     document.addEventListener('click', (e) => {
-      if (!menuMobile.contains(e.target) && !menuBtn.contains(e.target)) {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuMobile.classList.remove('is-open');
+      if (menuMobile.classList.contains('is-open') && !menuMobile.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuMobile.classList.contains('is-open')) {
+        closeMenu();
       }
     });
   }
 
-  /* 3. Animacje wejścia (Apple IntersectionObserver) */
+  /* 3. Animacje wejścia (Apple IntersectionObserver + fallback dla Android WebView) */
   const reveals = document.querySelectorAll('.reveal');
+  const showAllReveals = () => reveals.forEach((el) => el.classList.add('in'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -48,10 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -16px 0px' });
     reveals.forEach((el) => io.observe(el));
+    setTimeout(showAllReveals, 1200);
   } else {
-    reveals.forEach((el) => el.classList.add('in'));
+    showAllReveals();
   }
 
   /* 4. Delikatne unoszenie karty podglądu w Hero podczas scrolla */
@@ -141,29 +152,17 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="sim-badge">KROK 4 · KATALOG KORZYŚCI</span>
           <strong>Rabat -15% w lokalnej restauracji</strong>
         </div>
-        <div class="sim-hero-box">
-          <div class="sim-voucher-pass" aria-hidden="true">
-            <svg width="72" height="48" viewBox="0 0 72 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="wrkPassGrad" x1="0" y1="0" x2="72" y2="48" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#170668"/>
-                  <stop offset="58%" stop-color="#5A09BD"/>
-                  <stop offset="100%" stop-color="#E11383"/>
-                </linearGradient>
-              </defs>
-              <path d="M10 4H62C65.3137 4 68 6.68629 68 10V18.5C64.9624 18.5 62.5 20.9624 62.5 24C62.5 27.0376 64.9624 29.5 68 29.5V38C68 41.3137 65.3137 44 62 44H10C6.68629 44 4 41.3137 4 38V29.5C7.03757 29.5 9.5 27.0376 9.5 24C9.5 20.9624 7.03757 18.5 4 18.5V10C4 6.68629 6.68629 4 10 4Z" fill="url(#wrkPassGrad)"/>
-              <line x1="47" y1="9" x2="47" y2="39" stroke="rgba(255,255,255,0.34)" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>
-              <text x="26" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="Carlito, -apple-system, sans-serif" font-weight="700" font-size="14" letter-spacing="0.4">-15%</text>
-              <circle cx="56.5" cy="24" r="4.5" stroke="#FFFFFF" stroke-width="1.6" fill="none"/>
-              <path d="M54.6 24.1L56 25.5L58.7 22.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <div class="sim-coupon-card">
+          <div class="sim-coupon-top">
+            <span class="sim-coupon-kicker">OFERTA PARTNERA · WRONKI</span>
+            <span class="sim-coupon-cost">20 WRON</span>
           </div>
-          <h4>Lokalny Partner · Wronki</h4>
-          <p>Jednorazowy kupon z Katalogu korzyści u partnerów z Wronek.</p>
-        </div>
-        <div class="sim-row-card">
-          <span>Koszt wymiany</span>
-          <strong>20 WRON</strong>
+          <h4>Rabat -15% na zamówienie</h4>
+          <p>Jednorazowy kupon ważny 30 dni u lokalnego partnera.</p>
+          <div class="sim-coupon-foot">
+            <span>Realizacja przy kasie</span>
+            <strong>Kod QR</strong>
+          </div>
         </div>
         <div class="sim-row-card">
           <span>Pozostałe Saldo po wymianie</span>
@@ -345,7 +344,15 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>`;
       }
       if (typeof articleDialog.showModal === 'function') {
-        articleDialog.showModal();
+        try {
+          articleDialog.showModal();
+        } catch (e) {
+          articleDialog.setAttribute('open', '');
+          articleDialog.classList.add('is-open-fallback');
+        }
+      } else {
+        articleDialog.setAttribute('open', '');
+        articleDialog.classList.add('is-open-fallback');
       }
     };
 
@@ -372,7 +379,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('[data-close]').forEach((b) => {
-      b.addEventListener('click', () => b.closest('dialog')?.close());
+      b.addEventListener('click', () => {
+        const dlg = b.closest('dialog');
+        if (!dlg) return;
+        if (typeof dlg.close === 'function' && dlg.open) {
+          try { dlg.close(); } catch (e) {}
+        }
+        dlg.removeAttribute('open');
+        dlg.classList.remove('is-open-fallback');
+      });
     });
 
     const copyBtn = document.getElementById('copy-link');
