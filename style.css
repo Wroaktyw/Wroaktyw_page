@@ -1782,3 +1782,114 @@ select {
 .news-card .badge {
   margin-bottom: 6px;
 }
+
+
+/* ==========================================================
+   POPRAWKI WIZUALNE v3 · PRZYCISKI CTA, MECZ LIVE, MENU MOBILNE
+   ========================================================== */
+
+/* 1. Spójne przyciski w ciemnych sekcjach CTA (takie samo tło i obramowanie) */
+.final-cta-box .btn-outline.is-dark,
+.sponsor-spotlight .btn-outline.is-dark {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.34);
+}
+.final-cta-box .btn-outline.is-dark:hover,
+.sponsor-spotlight .btn-outline.is-dark:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1.5px #FFFFFF;
+}
+
+/* 2. Menu mobilne — dwa identyczne granatowe przyciski (#170668) pod listą */
+.menu-mobile-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu-mobile-cta-stack a.menu-cta-navy {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 999px;
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+  border: 0 !important;
+  box-shadow: 0 8px 20px rgba(23, 6, 104, 0.22);
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.menu-mobile-cta-stack a.menu-cta-navy:hover {
+  background: #240D85 !important;
+}
+
+/* 3. Perfekcyjne wyrównanie karty meczu LIVE na każdym ekranie (mobile i desktop) */
+.app-score-row,
+.sb-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 6px 0 10px !important;
+}
+.app-score-row .team-home,
+.sb-row .team-home {
+  text-align: left !important;
+  font-size: clamp(0.88rem, 3.5vw, 1rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.app-score-row .team-away,
+.sb-row .team-away {
+  text-align: right !important;
+  font-size: clamp(0.88rem, 3.5vw, 1rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.app-score-row .app-score,
+.sb-row strong {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 12px !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  flex-shrink: 0 !important;
+}
+.app-goal-list,
+.sb-goal-list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  padding-top: 8px !important;
+  margin-top: 2px !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+.app-goal-list span,
+.sb-goal-list span {
+  display: block !important;
+}
+.app-goal-sub {
+  margin: 8px 0 0 !important;
+  font-size: 0.78rem !important;
+  color: var(--ink-2) !important;
+}
+.sb-meta {
+  margin-top: 8px !important;
+  font-size: 0.78rem !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
