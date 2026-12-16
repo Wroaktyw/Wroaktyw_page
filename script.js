@@ -6,7 +6,7 @@
 
 document.documentElement.classList.add('js');
 
-document.addEventListener('DOMContentLoaded', () => {
+const initWroaktyw = () => {
   const LOGO_MARK = 'assets/01_WROAKTYW_Logo_znak.svg';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -474,4 +474,9 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(window._wroToastTimer);
     window._wroToastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
   };
-});
+};
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initWroaktyw);
+} else {
+  initWroaktyw();
+}
