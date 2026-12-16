@@ -465,6 +465,15 @@ const initWroaktyw = () => {
     renderClub();
   }
 
+
+  /* 10. Przyciski pobierania aplikacji (App Store / Google Play) */
+  document.querySelectorAll('[data-store-soon]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const store = btn.getAttribute('data-store-soon') || 'sklepie';
+      window.showWroToast(`Aplikacja WROAKTYW w ${store} zostanie udostępniona wraz ze startem pilotażu we Wronkach.`);
+    });
+  });
+
   /* 9. Helper Toast */
   window.showWroToast = (msg) => {
     const toast = document.getElementById('toast');

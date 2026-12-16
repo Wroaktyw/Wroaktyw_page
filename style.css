@@ -2310,3 +2310,94 @@ html.js .reveal {
   max-height: 86vh;
   overflow-y: auto;
 }
+
+
+/* ==========================================================
+   BRAK KWADRATOWEJ POŚWIATY PRZY KLIKANIU + IKONY SKLEPÓW (v12)
+   ========================================================== */
+
+/* 1. Usunięcie domyślnej kwadratowej poświaty dotyku w Safari/Chrome na smartfonach */
+button,
+a,
+[role="button"],
+[role="tab"],
+input,
+label,
+.step-item,
+.menu-toggle,
+.club-tab,
+.filter-btn {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.step-item:focus,
+.step-item:focus-visible,
+.step-item:active {
+  outline: none !important;
+}
+
+.step-item:active {
+  transform: scale(0.992);
+}
+
+/* 2. Dwa przyciski pobierania aplikacji (App Store & Google Play) pod makietą */
+.store-badges-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 390px;
+  margin: 12px auto 0;
+}
+
+.store-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #111322;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(23, 6, 104, 0.12);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform .22s var(--ease), background .22s var(--ease), box-shadow .22s var(--ease);
+}
+
+.store-badge-btn:hover {
+  background: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(23, 6, 104, 0.2);
+}
+
+.store-badge-btn:active {
+  transform: scale(0.98);
+}
+
+.store-badge-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.store-badge-text small {
+  font-size: .68rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.76);
+  letter-spacing: .01em;
+}
+
+.store-badge-text strong {
+  font-size: .96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
