@@ -1474,3 +1474,114 @@ select {
   color: rgba(255, 255, 255, 0.7);
   line-height: 1.45;
 }
+
+
+/* ==========================================================
+   POPRAWKI WIZUALNE · GRANAT #170668, MENU APPLE I ZWARTY RYTM
+   ========================================================== */
+.btn-primary {
+  background: var(--navy);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(23, 6, 104, 0.24);
+}
+.btn-primary:hover {
+  background: #240D85;
+  box-shadow: 0 14px 30px rgba(23, 6, 104, 0.32);
+}
+
+.menu-mobile {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(23, 6, 104, 0.18), 0 2px 10px rgba(23, 6, 104, 0.05);
+  border: 1px solid rgba(23, 6, 104, 0.08);
+  padding: 12px;
+  flex-direction: column;
+  gap: 12px;
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  backdrop-filter: saturate(200%) blur(28px);
+}
+.menu-mobile.is-open {
+  display: flex;
+  animation: dropIn .28s var(--ease);
+}
+.menu-mobile-group {
+  background: var(--apple-gray);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 6, 104, 0.05);
+}
+.menu-mobile-group a,
+.menu-mobile > a:not(.menu-cta-violet):not(.menu-cta-navy) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(23, 6, 104, 0.06);
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.menu-mobile-group a:last-child {
+  border-bottom: 0;
+}
+.menu-mobile-group a:hover {
+  background: #FFFFFF;
+}
+.menu-mobile-group a[aria-current="page"] {
+  color: var(--violet);
+  background: rgba(255, 255, 255, 0.8);
+}
+.menu-chevron {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ink-2);
+  opacity: .55;
+  font-weight: 400;
+}
+.menu-mobile a.menu-cta-navy,
+.menu-mobile a.menu-cta-violet {
+  margin-top: 0;
+  min-height: 52px;
+  border-bottom: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(23, 6, 104, 0.24);
+}
+.menu-mobile a.menu-cta-navy:hover,
+.menu-mobile a.menu-cta-violet:hover {
+  background: #240D85;
+}
+
+.apple-hero { padding: 36px 0 44px; }
+.showcase-section,
+.apple-bento-section,
+.apple-calc-section { padding: 44px 0; }
+.final-cta-section { padding: 16px 0 52px; }
+.section-head { margin: 0 auto 28px; }
+.loop-rules-grid { margin-top: 24px; }
+.content { padding: 44px 0; }
+
+@media (min-width: 960px) {
+  .apple-hero { padding: 56px 0 64px; }
+  .showcase-section,
+  .apple-bento-section,
+  .apple-calc-section { padding: 64px 0; }
+  .final-cta-section { padding: 24px 0 72px; }
+  .section-head { margin: 0 auto 36px; }
+  .content { padding: 60px 0; }
+}
