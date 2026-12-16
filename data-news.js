@@ -25,7 +25,7 @@ window.NEWS = [
     excerpt: "Minimalny czas treningu, stawki i dzienny limit punktów.",
     image: "",
     body: [
-      "Liczy się czysty ruch z GPS lub czujników zegarka: 1 WRON za każde pełne 15 minut biegu lub 30 minut marszu, roweru czy treningu siłowego.",
+      "Liczy się czysty ruch z GPS lub czujników zegarka: 1 WRONA za każde pełne 15 minut biegu lub 30 minut marszu, roweru czy treningu siłowego.",
       "Dzienny limit wynosi 6 WRON. Kroki i wpisy ręczne nie są liczone."
     ]
   },

@@ -124,7 +124,6 @@ p { margin: 0 0 .9rem; }
 .menu-mobile a:nth-last-child(2) { border-bottom: 0; }
 .menu-mobile a:hover { background: var(--apple-gray); }
 .menu-mobile a[aria-current="page"] { color: var(--violet); }
-.menu-mobile a:last-child,
 .menu-mobile a.menu-cta-violet {
   margin-top: 10px; min-height: 52px; border-bottom: 0; border-radius: 999px;
   background: var(--violet); color: #FFFFFF; justify-content: center;
@@ -1584,4 +1583,202 @@ select {
   .final-cta-section { padding: 24px 0 72px; }
   .section-head { margin: 0 auto 36px; }
   .content { padding: 60px 0; }
+}
+
+
+/* ==========================================================
+   POPRAWKI KOŃCOWE · MECZ LIVE, MENU MOBILNE, STYL APPLE PODSTRON
+   ========================================================== */
+
+/* 1. Przycisk biały zamiast żółtego w sekcjach CTA */
+.btn-white {
+  background: #FFFFFF;
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+.btn-white:hover {
+  background: #F5F5F7;
+  color: var(--navy);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+/* 2. Biały link w ciemnej karcie LIVE (zamiast żółtego) */
+.ab-link.is-light {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 10px 18px;
+  border-radius: 999px;
+  width: fit-content;
+  transition: background .25s var(--ease), transform .25s var(--ease);
+}
+.ab-link.is-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* 3. Układ meczu LIVE (Śródmieście Wronki vs Górka Wronki + strzelcy jeden pod drugim) */
+.app-score-row,
+.sb-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.app-score-row .team-home,
+.sb-row .team-home {
+  text-align: left;
+  line-height: 1.2;
+}
+.app-score-row .team-away,
+.sb-row .team-away {
+  text-align: right;
+  line-height: 1.2;
+}
+.app-goal-list,
+.sb-goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(23, 6, 104, 0.08);
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sb-goal-list {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+}
+.app-goal-sub {
+  margin: 6px 0 0;
+  font-size: .78rem;
+  color: var(--ink-2);
+}
+.sb-meta {
+  margin-top: 6px;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* 4. Menu mobilne — spójny wygląd wszystkich pozycji w grupie (w tym Dla Partnerów) */
+.menu-mobile-group a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 48px !important;
+  padding: 0 16px !important;
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(23, 6, 104, 0.06) !important;
+}
+.menu-mobile-group a:last-child {
+  border-bottom: 0 !important;
+}
+.menu-mobile-group a:hover {
+  background: #FFFFFF !important;
+}
+.menu-mobile-group a[aria-current="page"] {
+  color: var(--violet) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 5. Powrót do strony głównej na podstronach — zawsze osobna linia u góry */
+.back-pill {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(23, 6, 104, 0.05);
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+.back-pill:hover {
+  background: rgba(23, 6, 104, 0.09);
+  color: var(--ink);
+}
+
+/* 6. Styl Apple dla banerów informacyjnych, odznak i zakładek na każdej podstronie (zero żółtych pasków) */
+.notice,
+.bar-note {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(23, 6, 104, 0.035);
+  border: 1px solid rgba(23, 6, 104, 0.08);
+  border-left: 1px solid rgba(23, 6, 104, 0.08);
+  box-shadow: none;
+  color: var(--ink-2);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.content.alt .notice,
+.content.alt .bar-note {
+  background: #FFFFFF;
+}
+.bar-note .bar-main {
+  font-size: 1.06rem;
+  color: var(--ink);
+}
+
+.badge,
+.badge-sand {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(23, 6, 104, 0.06);
+  color: var(--ink-2);
+  border: 1px solid rgba(23, 6, 104, 0.08);
+  font-weight: 700;
+  font-size: .72rem;
+  padding: 4px 11px;
+  border-radius: 999px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.club-tab {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid rgba(23, 6, 104, 0.08);
+  box-shadow: 0 2px 8px rgba(23, 6, 104, 0.04);
+  transition: background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+.club-tab:hover {
+  background: var(--apple-gray);
+}
+.club-tab[aria-selected="true"] {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+  box-shadow: 0 8px 20px rgba(23, 6, 104, 0.2);
+}
+
+/* Dopracowany układ kart Aktualności w stylu Apple Newsroom */
+.news-grid {
+  gap: 20px;
+}
+.news-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 26px 28px;
+  border: 1px solid rgba(23, 6, 104, 0.07);
+  box-shadow: 0 4px 18px rgba(23, 6, 104, 0.04);
+}
+.news-card .meta {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.news-card .badge {
+  margin-bottom: 6px;
 }

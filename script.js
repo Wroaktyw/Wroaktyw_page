@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sim-view">
         <div class="sim-header">
           <span class="sim-badge">KROK 2 · PRZELICZNIK WRON</span>
-          <strong>+3 WRON</strong>
+          <strong>+3 WRONY</strong>
         </div>
         <div class="sim-hero-box is-navy">
           <span class="sim-big-num">48 WRON</span>
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sim-view">
         <div class="sim-header">
           <span class="sim-badge">KROK 4 · KATALOG VOUCHERÓW</span>
-          <strong>Kawa lub izotonik</strong>
+          <strong>Kawa i ciastko</strong>
         </div>
         <div class="sim-hero-box">
           <span class="sim-big-emoji" aria-hidden="true">☕</span>
@@ -180,13 +180,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <strong>Seria 5 dni</strong>
         </div>
         <div class="sim-hero-box is-navy">
-          <span class="sim-big-num">+4 WRON</span>
+          <span class="sim-big-num">+4 WRONY</span>
           <h4>Bonus za 5 dni aktywnych</h4>
           <p>Dodatkowe WRONY za 3 i 5 dni treningowych w tygodniu oraz Złote Punkty na trasie.</p>
         </div>
         <div class="sim-row-card">
           <span>Bonus za 3 dni aktywne</span>
-          <strong>+2 WRON</strong>
+          <strong>+2 WRONY</strong>
         </div>
         <div class="sim-row-card">
           <span>Złoty Punkt (promień 20 m)</span>
@@ -288,8 +288,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (outMonth) outMonth.textContent = formatWron(monthTotal);
       if (outBonusNote) {
         outBonusNote.textContent = bonus > 0
-          ? `W tym +${bonus} WRON bonusu tygodniowego`
-          : 'Dodaj 3. dzień treningu, aby odblokować bonus +2 WRON';
+          ? `W tym +${formatWron(bonus)} bonusu tygodniowego`
+          : 'Dodaj 3. dzień treningu, aby odblokować bonus +2 WRONY';
       }
     };
 
