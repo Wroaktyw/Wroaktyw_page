@@ -2146,3 +2146,33 @@ select {
   font-size: .72rem !important;
   letter-spacing: .07em !important;
 }
+
+
+/* ==========================================================
+   POPRAWKI IKON VOUCHERA I KODU QR W PĘTLI WROAKTYW
+   ========================================================== */
+.sim-voucher-pass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto 10px;
+  filter: drop-shadow(0 8px 18px rgba(23, 6, 104, 0.18));
+}
+.sim-qr-card {
+  width: 118px;
+  height: 118px;
+  margin: 2px auto 10px;
+  padding: 11px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 6, 104, 0.08);
+  box-shadow: 0 10px 24px rgba(23, 6, 104, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sim-qr-card svg {
+  display: block;
+  width: 96px;
+  height: 96px;
+}

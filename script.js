@@ -142,7 +142,22 @@ document.addEventListener('DOMContentLoaded', () => {
           <strong>Rabat -15% w lokalnej restauracji</strong>
         </div>
         <div class="sim-hero-box">
-          <span class="sim-big-emoji" aria-hidden="true">🎟️</span>
+          <div class="sim-voucher-pass" aria-hidden="true">
+            <svg width="72" height="48" viewBox="0 0 72 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="wrkPassGrad" x1="0" y1="0" x2="72" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#170668"/>
+                  <stop offset="58%" stop-color="#5A09BD"/>
+                  <stop offset="100%" stop-color="#E11383"/>
+                </linearGradient>
+              </defs>
+              <path d="M10 4H62C65.3137 4 68 6.68629 68 10V18.5C64.9624 18.5 62.5 20.9624 62.5 24C62.5 27.0376 64.9624 29.5 68 29.5V38C68 41.3137 65.3137 44 62 44H10C6.68629 44 4 41.3137 4 38V29.5C7.03757 29.5 9.5 27.0376 9.5 24C9.5 20.9624 7.03757 18.5 4 18.5V10C4 6.68629 6.68629 4 10 4Z" fill="url(#wrkPassGrad)"/>
+              <line x1="47" y1="9" x2="47" y2="39" stroke="rgba(255,255,255,0.34)" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>
+              <text x="26" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="Carlito, -apple-system, sans-serif" font-weight="700" font-size="14" letter-spacing="0.4">-15%</text>
+              <circle cx="56.5" cy="24" r="4.5" stroke="#FFFFFF" stroke-width="1.6" fill="none"/>
+              <path d="M54.6 24.1L56 25.5L58.7 22.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
           <h4>Lokalny Partner · Wronki</h4>
           <p>Jednorazowy kupon z Katalogu korzyści u partnerów z Wronek.</p>
         </div>
@@ -163,7 +178,18 @@ document.addEventListener('DOMContentLoaded', () => {
           <strong>Kod QR</strong>
         </div>
         <div class="sim-hero-box">
-          <div class="sim-qr-box" aria-hidden="true"></div>
+          <div class="sim-qr-card" aria-hidden="true">
+            <svg width="96" height="96" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <!-- Top-left finder -->
+              <path fill="#170668" d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2z"/>
+              <!-- Top-right finder -->
+              <path fill="#170668" d="M18 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2z"/>
+              <!-- Bottom-left finder -->
+              <path fill="#170668" d="M0 18h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z"/>
+              <!-- Timing & Data modules -->
+              <path fill="#170668" d="M8 0h2v1H8V0zm3 0h1v2h-1V0zm2 0h2v1h-2V0zm3 0h1v3h-1V0zM9 2h1v2H9V2zm2 1h3v1h-3V3zm4 1h2v1h-2V4zM8 5h2v2H8V5zm3 1h1v1h-1V6zm2 0h2v2h-2V6zm3 0h1v1h-1V6zM0 8h1v2H0V8zm2 0h2v1H2V8zm3 0h1v3H5V8zm2 1h2v1H7V9zm3 0h1v2h-1V9zm2-1h2v1h-2V8zm3 1h3v1h-3V9zm4-1h2v2h-2V8zm3 0h3v1h-3V8zM1 11h3v1H1v-1zm5 0h1v2H6v-2zm2 0h2v2H8v-2zm3 1h2v1h-2v-1zm3-1h1v3h-1v-3zm2 1h2v1h-2v-1zm3-1h2v2h-2v-2zm3 1h2v1h-2v-1zM0 13h2v2H0v-2zm3 1h2v1H3v-1zm4 0h1v2H7v-2zm2 0h3v1H9v-1zm4 1h2v1h-2v-1zm3-1h1v2h-1v-2zm2 1h3v1h-3v-1zm4-1h3v2h-3v-2zM1 16h2v1H1v-1zm3 0h2v1H4v-1zm4 0h1v1H8v-1zm2 0h2v2h-2v-2zm3 0h2v1h-2v-1zm4 0h4v1h-4v-1zm5 0h3v1h-3v-1zM8 18h1v3H8v-3zm2 1h2v1h-2v-1zm3-1h2v2h-2v-2zm3 0h5v5h-5v-5zm1 1v3h3v-3h-3zm1 1h1v1h-1v-1zm4-2h3v1h-3v-1zm0 2h2v2h-2v-2zM8 22h2v1H8v-1zm3-1h1v4h-1v-4zm2 1h2v3h-2v-3zm3 2h2v1h-2v-1zm3 0h3v1h-3v-1zm4-1h2v2h-2v-2z"/>
+            </svg>
+          </div>
           <h4>Kod: WRK-842</h4>
           <p>Pokaż przy kasie — partner zatwierdza kod jednym skanem.</p>
         </div>
