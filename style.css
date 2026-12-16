@@ -402,13 +402,7 @@ p { margin: 0 0 .9rem; }
   font-size: .92rem; box-shadow: 0 2px 8px rgba(23, 6, 104, 0.04);
 }
 .sim-row-card strong { color: var(--ink); }
-.sim-qr-box {
-  width: 112px; height: 112px; margin: 4px auto 8px; border-radius: 16px;
-  background:
-    repeating-linear-gradient(90deg, #170668 0 6px, transparent 6px 12px),
-    repeating-linear-gradient(0deg, #170668 0 6px, transparent 6px 12px);
-  border: 8px solid #FFFFFF; box-shadow: 0 4px 14px rgba(23, 6, 104, 0.12);
-}
+
 
 /* ---------- SEKCJA 3: BENTO GRID KLASY PREMIUM ---------- */
 .apple-bento-section {
@@ -2175,4 +2169,16 @@ select {
   display: block;
   width: 96px;
   height: 96px;
+}
+
+
+/* ==========================================================
+   POPRAWKI MENU MOBILNEGO I IKON W PĘTLI (v8)
+   ========================================================== */
+.menu-mobile-group a[aria-current="page"] {
+  color: var(--ink) !important;
+  background: transparent !important;
+}
+.menu-mobile-group a[aria-current="page"]:hover {
+  background: #FFFFFF !important;
 }
