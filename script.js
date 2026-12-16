@@ -475,8 +475,8 @@ const initWroaktyw = () => {
     window._wroToastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
   };
 };
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initWroaktyw);
-} else {
+if (document.readyState === 'complete') {
   initWroaktyw();
+} else {
+  document.addEventListener('DOMContentLoaded', initWroaktyw);
 }
