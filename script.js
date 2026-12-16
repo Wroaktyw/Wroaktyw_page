@@ -138,13 +138,13 @@ document.addEventListener('DOMContentLoaded', () => {
     `
       <div class="sim-view">
         <div class="sim-header">
-          <span class="sim-badge">KROK 4 · KATALOG VOUCHERÓW</span>
+          <span class="sim-badge">KROK 4 · KATALOG KORZYŚCI</span>
           <strong>Kawa i ciastko</strong>
         </div>
         <div class="sim-hero-box">
           <span class="sim-big-emoji" aria-hidden="true">☕</span>
           <h4>Lokalny Partner · Wronki</h4>
-          <p>Jednorazowy kupon dostępny w Katalogu u partnerów z Wronek.</p>
+          <p>Jednorazowy kupon z Katalogu korzyści u partnerów z Wronek.</p>
         </div>
         <div class="sim-row-card">
           <span>Koszt wymiany</span>
