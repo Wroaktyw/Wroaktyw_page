@@ -2381,47 +2381,45 @@ label,
   white-space: nowrap;
 }
 
-
 /* ==========================================================
-   DESKTOP COMPACT & APPLE-STYLE REFINEMENTS (v22)
+   DESKTOP SPLIT LAYOUT & COMPACT REFINEMENTS (v23)
    Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
    Wygląd mobilny pozostaje bez zmian.
    ========================================================== */
 @media (min-width: 980px) {
   :root {
-    --header-h: 58px;
+    --header-h: 66px;
   }
 
-  /* Kompaktowa, szlachetna typografia i rytm na komputerze */
   body {
     font-size: 0.96rem;
     line-height: 1.48;
   }
   .wrap {
-    max-width: 1060px;
-    padding: 0 24px;
+    max-width: 1180px;
+    padding: 0 28px;
   }
   h1 {
-    font-size: clamp(2.05rem, 3.3vw, 2.75rem);
+    font-size: clamp(2.15rem, 3.1vw, 2.85rem);
     line-height: 1.08;
     letter-spacing: -0.025em;
   }
   h2 {
-    font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
     line-height: 1.12;
   }
   h3 {
     font-size: 1.08rem;
   }
 
-  /* Nagłówek: jedna czysta linia, równe odstępy, bez nachodzenia na krawędź */
+  /* Pasek górny: wyższy oddech optyczny + mniejsze logo */
   .site-header {
     height: var(--header-h);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     border-bottom: 1px solid rgba(23, 6, 104, 0.08);
   }
   .header-inner {
-    max-width: 1240px;
+    max-width: 1260px;
     padding: 0 28px;
     gap: 16px;
     justify-content: space-between;
@@ -2429,11 +2427,14 @@ label,
   .brand {
     flex-shrink: 0;
     padding: 0;
-    margin-right: 4px;
+    display: inline-flex;
+    align-items: center;
   }
   .logo-wide {
-    width: 162px;
+    width: 146px;
+    max-height: 36px;
     height: auto;
+    object-fit: contain;
   }
 
   .nav-desktop {
@@ -2447,13 +2448,13 @@ label,
   }
   .nav-desktop a {
     white-space: nowrap;
-    padding: 6px 9px;
-    font-size: 0.84rem;
+    padding: 7px 10px;
+    font-size: 0.85rem;
     font-weight: 700;
     line-height: 1.15;
     border-radius: 999px;
     color: var(--ink);
-    opacity: 0.78;
+    opacity: 0.8;
     transition: opacity .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
   }
   .nav-desktop a:hover {
@@ -2463,20 +2464,19 @@ label,
   .nav-desktop a[aria-current="page"] {
     opacity: 1;
     color: var(--violet);
-    background: rgba(90, 9, 189, 0.07);
+    background: rgba(90, 9, 189, 0.08);
   }
 
-  /* Smukły przycisk „Wspieram WROAKTYW” w stylu Apple */
   .header-actions {
     flex-shrink: 0;
     gap: 8px;
   }
   .header-actions .btn,
   .header-actions .btn-sm {
-    min-height: 32px;
-    height: 32px;
-    padding: 0 14px;
-    font-size: 0.8rem;
+    min-height: 34px;
+    height: 34px;
+    padding: 0 16px;
+    font-size: 0.82rem;
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
@@ -2485,7 +2485,7 @@ label,
     color: #FFFFFF;
     box-shadow: none;
     border: 1px solid rgba(23, 6, 104, 0.08);
-    transition: background .2s var(--ease), opacity .2s var(--ease), transform .15s var(--ease);
+    transition: background .2s var(--ease), transform .15s var(--ease);
   }
   .header-actions .btn:hover,
   .header-actions .btn-sm:hover {
@@ -2494,22 +2494,72 @@ label,
     transform: translateY(-1px);
   }
 
-  /* Bardziej zwarte sekcje, karty i przyciski na każdej podstronie */
-  .apple-hero,
-  .hero {
-    padding: 46px 0 40px !important;
+  /* HERO: dwukolumnowy układ (tekst po lewej, makieta telefonu po prawej) */
+  .apple-hero {
+    padding: 36px 0 40px !important;
   }
+  .apple-hero-inner {
+    display: grid !important;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 44px;
+    text-align: left !important;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .apple-display {
+    max-width: none !important;
+    margin: 0 0 14px !important;
+    font-size: clamp(2.15rem, 3.05vw, 2.85rem) !important;
+  }
+  .apple-lead {
+    margin: 0 0 20px !important;
+    max-width: 52ch !important;
+    font-size: 0.98rem !important;
+    text-align: left !important;
+  }
+  .apple-cta-group {
+    justify-content: flex-start !important;
+    margin-bottom: 12px !important;
+  }
+  .apple-meta {
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  .hero-stage {
+    margin-top: 0 !important;
+    width: 100%;
+    max-width: 450px;
+    justify-self: end;
+  }
+  .ui-showcase-card {
+    margin-top: 0 !important;
+    padding: 18px !important;
+  }
+  .mockup-caption {
+    margin-top: 10px !important;
+    justify-content: center;
+  }
+  .store-badges-row {
+    margin-top: 12px !important;
+    justify-content: center;
+  }
+
+  /* Zwarte sekcje, karty i przyciski na pozostałych podstronach */
   .subpage-hero {
-    padding: 40px 0 28px !important;
+    padding: 36px 0 26px !important;
   }
   .section,
   .subpage-section,
   .apple-section {
-    padding: 44px 0 !important;
+    padding: 40px 0 !important;
   }
   .section-head,
   .apple-section-head {
-    margin-bottom: 24px !important;
+    margin-bottom: 22px !important;
   }
   .btn {
     min-height: 44px;
@@ -2533,26 +2583,49 @@ label,
   .grid-3,
   .voucher-catalog-grid,
   .bento-grid {
-    gap: 16px !important;
+    gap: 18px !important;
   }
-  .apple-hero-sub,
-  .subpage-hero p,
-  .hero-lead {
-    font-size: 1rem !important;
-    max-width: 620px;
-  }
+
+  /* Stopka na komputerze: zwarta, równa, bez nadmiernych pustych pasów */
   .site-footer {
-    padding: 36px 0 24px !important;
+    padding: 34px 0 24px !important;
+  }
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+  }
+  .footer-brand-block img {
+    width: 165px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+  .footer-columns {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 48px;
+    padding: 22px 0;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    font-size: 0.84rem;
+  }
+  .footer-bottom p {
+    margin: 0;
   }
 }
 
 @media (min-width: 980px) and (max-width: 1140px) {
   .header-inner {
-    padding: 0 16px;
+    padding: 0 18px;
     gap: 10px;
   }
   .logo-wide {
-    width: 144px;
+    width: 132px;
+    max-height: 32px;
   }
   .nav-desktop a {
     padding: 6px 7px;
@@ -2560,7 +2633,10 @@ label,
   }
   .header-actions .btn,
   .header-actions .btn-sm {
-    padding: 0 11px;
-    font-size: 0.77rem;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+  .apple-hero-inner {
+    gap: 28px;
   }
 }
