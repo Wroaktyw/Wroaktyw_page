@@ -2382,17 +2382,17 @@ label,
 }
 
 /* ==========================================================
-   DESKTOP SPLIT LAYOUT & COMPACT REFINEMENTS (v23)
+   DESKTOP APPLE-STYLE REFINEMENTS & AUDIT FIXES (v24)
    Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
-   Wygląd mobilny pozostaje bez zmian.
+   Wygląd mobilny (< 980 px) pozostaje bez zmian.
    ========================================================== */
 @media (min-width: 980px) {
   :root {
-    --header-h: 66px;
+    --header-h: 64px;
   }
 
   body {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.48;
   }
   .wrap {
@@ -2400,28 +2400,30 @@ label,
     padding: 0 28px;
   }
   h1 {
-    font-size: clamp(2.15rem, 3.1vw, 2.85rem);
-    line-height: 1.08;
+    font-size: clamp(2.05rem, 3vw, 2.75rem);
+    line-height: 1.07;
     letter-spacing: -0.025em;
   }
-  h2 {
-    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  h2, .apple-h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem) !important;
     line-height: 1.12;
   }
   h3 {
-    font-size: 1.08rem;
+    font-size: 1.04rem;
   }
 
-  /* Pasek górny: wyższy oddech optyczny + mniejsze logo */
+  /* ---- 1. Pasek górny w stylu Apple ---- */
   .site-header {
     height: var(--header-h);
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.86);
     border-bottom: 1px solid rgba(23, 6, 104, 0.08);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
   }
   .header-inner {
-    max-width: 1260px;
+    max-width: 1240px;
     padding: 0 28px;
-    gap: 16px;
+    gap: 18px;
     justify-content: space-between;
   }
   .brand {
@@ -2431,8 +2433,8 @@ label,
     align-items: center;
   }
   .logo-wide {
-    width: 146px;
-    max-height: 36px;
+    width: 192px;
+    max-height: 40px;
     height: auto;
     object-fit: contain;
   }
@@ -2446,63 +2448,69 @@ label,
     flex-wrap: nowrap;
     gap: 2px;
   }
+  /* Brak fioletowego koloru na hover / active — czysty granat jak na telefonie */
   .nav-desktop a {
     white-space: nowrap;
-    padding: 7px 10px;
-    font-size: 0.85rem;
+    padding: 6px 10px;
+    font-size: 0.84rem;
     font-weight: 700;
     line-height: 1.15;
     border-radius: 999px;
-    color: var(--ink);
-    opacity: 0.8;
-    transition: opacity .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+    color: var(--ink) !important;
+    opacity: 0.72;
+    background: transparent;
+    transition: opacity .18s var(--ease), background .18s var(--ease);
   }
   .nav-desktop a:hover {
     opacity: 1;
+    color: var(--ink) !important;
     background: rgba(23, 6, 104, 0.05);
   }
   .nav-desktop a[aria-current="page"] {
     opacity: 1;
-    color: var(--violet);
-    background: rgba(90, 9, 189, 0.08);
+    color: var(--ink) !important;
+    background: var(--apple-gray);
   }
 
+  /* Subtelny przycisk „Wspieram WROAKTYW” w stylu Apple */
   .header-actions {
     flex-shrink: 0;
     gap: 8px;
   }
   .header-actions .btn,
   .header-actions .btn-sm {
-    min-height: 34px;
-    height: 34px;
-    padding: 0 16px;
-    font-size: 0.82rem;
+    min-height: 30px;
+    height: 30px;
+    padding: 0 13px;
+    font-size: 0.78rem;
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
     border-radius: 999px;
-    background: var(--ink);
-    color: #FFFFFF;
+    background: transparent;
+    color: var(--ink);
     box-shadow: none;
-    border: 1px solid rgba(23, 6, 104, 0.08);
-    transition: background .2s var(--ease), transform .15s var(--ease);
+    border: 1px solid rgba(23, 6, 104, 0.22);
+    transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
   }
   .header-actions .btn:hover,
   .header-actions .btn-sm:hover {
-    background: var(--violet);
-    box-shadow: 0 2px 10px rgba(90, 9, 189, 0.22);
-    transform: translateY(-1px);
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+    box-shadow: none;
+    transform: none;
   }
 
-  /* HERO: dwukolumnowy układ (tekst po lewej, makieta telefonu po prawej) */
+  /* ---- 2. Hero: 2 kolumny, mieści się od razu w pierwszym ekranie ---- */
   .apple-hero {
-    padding: 36px 0 40px !important;
+    padding: 32px 0 36px !important;
   }
   .apple-hero-inner {
     display: grid !important;
     grid-template-columns: 1.08fr 0.92fr;
     align-items: center;
-    gap: 44px;
+    gap: 40px;
     text-align: left !important;
   }
   .hero-copy {
@@ -2510,56 +2518,157 @@ label,
     flex-direction: column;
     align-items: flex-start;
   }
+  .apple-eyebrow {
+    margin-bottom: 10px !important;
+    font-size: 0.76rem !important;
+  }
   .apple-display {
     max-width: none !important;
-    margin: 0 0 14px !important;
-    font-size: clamp(2.15rem, 3.05vw, 2.85rem) !important;
+    margin: 0 0 12px !important;
+    font-size: clamp(2.05rem, 3vw, 2.75rem) !important;
   }
   .apple-lead {
-    margin: 0 0 20px !important;
-    max-width: 52ch !important;
-    font-size: 0.98rem !important;
+    margin: 0 0 18px !important;
+    max-width: 50ch !important;
+    font-size: 0.96rem !important;
     text-align: left !important;
   }
   .apple-cta-group {
     justify-content: flex-start !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 10px !important;
+    gap: 10px !important;
   }
   .apple-meta {
     margin: 0 !important;
     text-align: left !important;
+    font-size: 0.84rem !important;
   }
   .hero-stage {
     margin-top: 0 !important;
     width: 100%;
-    max-width: 450px;
+    max-width: 410px;
     justify-self: end;
   }
   .ui-showcase-card {
     margin-top: 0 !important;
-    padding: 18px !important;
+    padding: 15px !important;
   }
   .mockup-caption {
+    margin-top: 8px !important;
+    justify-content: center;
+    font-size: 0.78rem !important;
+  }
+  .store-badges-row {
     margin-top: 10px !important;
     justify-content: center;
   }
-  .store-badges-row {
-    margin-top: 12px !important;
-    justify-content: center;
+
+  /* ---- 3. Pętla WROAKTYW: nagłówek + zdjęcie biegacza obok siebie ---- */
+  .showcase-section {
+    padding: 44px 0 !important;
+  }
+  .showcase-section .section-head {
+    max-width: none !important;
+    margin: 0 0 26px !important;
+    text-align: left !important;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-areas:
+      "eyebrow media"
+      "title   media"
+      "sub     media";
+    column-gap: 36px;
+    align-items: center;
+  }
+  .showcase-section .section-head .apple-eyebrow { grid-area: eyebrow; align-self: end; }
+  .showcase-section .section-head .apple-h2      { grid-area: title; margin-bottom: 10px !important; }
+  .showcase-section .section-head .apple-sub     { grid-area: sub; align-self: start; font-size: 0.98rem !important; }
+  .showcase-section .section-head .loop-media-wrap {
+    grid-area: media;
+    max-width: 400px !important;
+    width: 100%;
+    margin: 0 !important;
+    justify-self: end;
+  }
+  .loop-media-wrap img {
+    max-height: 220px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 18px;
   }
 
-  /* Zwarte sekcje, karty i przyciski na pozostałych podstronach */
+  .showcase-grid {
+    gap: 32px !important;
+    align-items: start !important;
+  }
+  .step-list {
+    gap: 6px !important;
+  }
+  .step-item {
+    padding: 12px 15px !important;
+    gap: 12px !important;
+    border-radius: 18px !important;
+  }
+  .step-item h3 {
+    font-size: 0.98rem !important;
+    margin-bottom: 2px !important;
+  }
+  .step-item p {
+    font-size: 0.88rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+  }
+  .loop-rules-grid {
+    margin-top: 22px !important;
+    gap: 16px !important;
+  }
+  .loop-rule-card {
+    padding: 18px 20px !important;
+  }
+  .loop-rule-card p {
+    font-size: 0.9rem !important;
+    margin: 0 !important;
+  }
+
+  /* ---- 4. Audyt pozostałych sekcji: zwarte odstępy na każdej zakładce ---- */
+  .section-head,
+  .apple-section-head {
+    margin-bottom: 24px !important;
+  }
+  .apple-sub {
+    font-size: 0.98rem !important;
+  }
+  .apple-bento-section {
+    padding: 46px 0 !important;
+  }
+  .apple-bento {
+    gap: 16px !important;
+  }
+  .apple-calc-section {
+    padding: 46px 0 !important;
+  }
+  .apple-calc-shell {
+    padding: 26px !important;
+    gap: 24px !important;
+  }
+  .final-cta-section {
+    padding: 36px 0 48px !important;
+  }
+  .final-cta-box {
+    padding: 38px 36px !important;
+  }
+  .final-cta-box img {
+    width: 60px !important;
+    height: 60px !important;
+    margin-bottom: 12px !important;
+  }
   .subpage-hero {
-    padding: 36px 0 26px !important;
+    padding: 36px 0 24px !important;
   }
   .section,
   .subpage-section,
   .apple-section {
-    padding: 40px 0 !important;
-  }
-  .section-head,
-  .apple-section-head {
-    margin-bottom: 22px !important;
+    padding: 42px 0 !important;
   }
   .btn {
     min-height: 44px;
@@ -2575,20 +2684,19 @@ label,
   .info,
   .doc-card,
   .bento-card,
-  .voucher-showcase-card,
-  .final-cta-box {
+  .voucher-showcase-card {
     padding: 20px 22px !important;
   }
   .grid-2,
   .grid-3,
   .voucher-catalog-grid,
   .bento-grid {
-    gap: 18px !important;
+    gap: 16px !important;
   }
 
-  /* Stopka na komputerze: zwarta, równa, bez nadmiernych pustych pasów */
+  /* ---- 5. Stopka: przywrócone pełne logo (210 px), równy układ ---- */
   .site-footer {
-    padding: 34px 0 24px !important;
+    padding: 36px 0 24px !important;
   }
   .footer-top {
     flex-direction: row;
@@ -2597,9 +2705,9 @@ label,
     padding-bottom: 20px;
   }
   .footer-brand-block img {
-    width: 165px;
-    height: auto;
-    margin-bottom: 8px;
+    width: 210px !important;
+    height: auto !important;
+    margin-bottom: 10px;
   }
   .footer-columns {
     grid-template-columns: 1.35fr 1fr;
@@ -2618,23 +2726,23 @@ label,
   }
 }
 
-@media (min-width: 980px) and (max-width: 1140px) {
+@media (min-width: 980px) and (max-width: 1160px) {
   .header-inner {
-    padding: 0 18px;
+    padding: 0 16px;
     gap: 10px;
   }
   .logo-wide {
-    width: 132px;
-    max-height: 32px;
+    width: 162px;
+    max-height: 36px;
   }
   .nav-desktop a {
     padding: 6px 7px;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
   }
   .header-actions .btn,
   .header-actions .btn-sm {
-    padding: 0 12px;
-    font-size: 0.78rem;
+    padding: 0 10px;
+    font-size: 0.75rem;
   }
   .apple-hero-inner {
     gap: 28px;
