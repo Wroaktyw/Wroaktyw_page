@@ -2340,12 +2340,12 @@ label,
   transform: scale(0.992);
 }
 
-/* 2. Dwa przyciski pobierania aplikacji (App Store & Google Play) pod makietą */
+/* 2. Dwa przyciski pobierania aplikacji (białe pigułki Apple Glass) pod makietą */
 .store-badges-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  max-width: 390px;
+  max-width: 396px;
   margin: 12px auto 0;
 }
 
@@ -2353,23 +2353,24 @@ label,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 16px;
-  background: #111322;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 20px rgba(23, 6, 104, 0.12);
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  border: 1px solid rgba(23, 6, 104, 0.1);
+  box-shadow: 0 6px 18px rgba(23, 6, 104, 0.06);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  transition: transform .22s var(--ease), background .22s var(--ease), box-shadow .22s var(--ease);
+  transition: transform .22s var(--ease), background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
 }
 
 .store-badge-btn:hover {
-  background: var(--navy);
+  background: #FFFFFF;
+  border-color: rgba(90, 9, 189, 0.24);
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(23, 6, 104, 0.2);
+  box-shadow: 0 10px 24px rgba(23, 6, 104, 0.1);
 }
 
 .store-badge-btn:active {
@@ -2379,6 +2380,7 @@ label,
 .store-badge-icon {
   flex-shrink: 0;
   display: block;
+  color: var(--ink);
 }
 
 .store-badge-text {
@@ -2391,13 +2393,13 @@ label,
 .store-badge-text small {
   font-size: .68rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--ink-2);
   letter-spacing: .01em;
 }
 
 .store-badge-text strong {
-  font-size: .96rem;
+  font-size: .95rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--ink);
   white-space: nowrap;
 }
