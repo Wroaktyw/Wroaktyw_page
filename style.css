@@ -2380,3 +2380,187 @@ label,
   color: var(--ink);
   white-space: nowrap;
 }
+
+
+/* ==========================================================
+   DESKTOP COMPACT & APPLE-STYLE REFINEMENTS (v22)
+   Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
+   Wygląd mobilny pozostaje bez zmian.
+   ========================================================== */
+@media (min-width: 980px) {
+  :root {
+    --header-h: 58px;
+  }
+
+  /* Kompaktowa, szlachetna typografia i rytm na komputerze */
+  body {
+    font-size: 0.96rem;
+    line-height: 1.48;
+  }
+  .wrap {
+    max-width: 1060px;
+    padding: 0 24px;
+  }
+  h1 {
+    font-size: clamp(2.05rem, 3.3vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+    line-height: 1.12;
+  }
+  h3 {
+    font-size: 1.08rem;
+  }
+
+  /* Nagłówek: jedna czysta linia, równe odstępy, bez nachodzenia na krawędź */
+  .site-header {
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(23, 6, 104, 0.08);
+  }
+  .header-inner {
+    max-width: 1240px;
+    padding: 0 28px;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  .brand {
+    flex-shrink: 0;
+    padding: 0;
+    margin-right: 4px;
+  }
+  .logo-wide {
+    width: 162px;
+    height: auto;
+  }
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  .nav-desktop a {
+    white-space: nowrap;
+    padding: 6px 9px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.15;
+    border-radius: 999px;
+    color: var(--ink);
+    opacity: 0.78;
+    transition: opacity .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+  }
+  .nav-desktop a:hover {
+    opacity: 1;
+    background: rgba(23, 6, 104, 0.05);
+  }
+  .nav-desktop a[aria-current="page"] {
+    opacity: 1;
+    color: var(--violet);
+    background: rgba(90, 9, 189, 0.07);
+  }
+
+  /* Smukły przycisk „Wspieram WROAKTYW” w stylu Apple */
+  .header-actions {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  .header-actions .btn,
+  .header-actions .btn-sm {
+    min-height: 32px;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+    box-shadow: none;
+    border: 1px solid rgba(23, 6, 104, 0.08);
+    transition: background .2s var(--ease), opacity .2s var(--ease), transform .15s var(--ease);
+  }
+  .header-actions .btn:hover,
+  .header-actions .btn-sm:hover {
+    background: var(--violet);
+    box-shadow: 0 2px 10px rgba(90, 9, 189, 0.22);
+    transform: translateY(-1px);
+  }
+
+  /* Bardziej zwarte sekcje, karty i przyciski na każdej podstronie */
+  .apple-hero,
+  .hero {
+    padding: 46px 0 40px !important;
+  }
+  .subpage-hero {
+    padding: 40px 0 28px !important;
+  }
+  .section,
+  .subpage-section,
+  .apple-section {
+    padding: 44px 0 !important;
+  }
+  .section-head,
+  .apple-section-head {
+    margin-bottom: 24px !important;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 0 22px;
+    font-size: 0.94rem;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 0.86rem;
+  }
+  .card,
+  .info,
+  .doc-card,
+  .bento-card,
+  .voucher-showcase-card,
+  .final-cta-box {
+    padding: 20px 22px !important;
+  }
+  .grid-2,
+  .grid-3,
+  .voucher-catalog-grid,
+  .bento-grid {
+    gap: 16px !important;
+  }
+  .apple-hero-sub,
+  .subpage-hero p,
+  .hero-lead {
+    font-size: 1rem !important;
+    max-width: 620px;
+  }
+  .site-footer {
+    padding: 36px 0 24px !important;
+  }
+}
+
+@media (min-width: 980px) and (max-width: 1140px) {
+  .header-inner {
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .logo-wide {
+    width: 144px;
+  }
+  .nav-desktop a {
+    padding: 6px 7px;
+    font-size: 0.8rem;
+  }
+  .header-actions .btn,
+  .header-actions .btn-sm {
+    padding: 0 11px;
+    font-size: 0.77rem;
+  }
+}
