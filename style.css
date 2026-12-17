@@ -107,12 +107,17 @@ p { margin: 0 0 .9rem; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 @media (min-width: 980px) { .menu-toggle { display: none; } }
 
-/* Rozwijane menu mobilne (Apple Sheet style + fioletowy CTA) */
+/* Rozwijane menu mobilne (Apple Sheet style, przewijalne na małych ekranach Android/iOS) */
 .menu-mobile {
-  display: none; position: absolute; top: calc(100% + 10px); left: 14px; right: 14px;
-  background: rgba(255, 255, 255, 0.98); border-radius: 28px; box-shadow: 0 20px 54px rgba(23, 6, 104, 0.16);
-  border: 1px solid rgba(23, 6, 104, 0.08); padding: 12px 14px 16px; flex-direction: column;
-  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  display: none; position: absolute; top: calc(100% + 8px); left: 14px; right: 14px;
+  z-index: 60; max-height: calc(100vh - 86px); max-height: calc(100dvh - 86px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: rgba(255, 255, 255, 0.96); border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(23, 6, 104, 0.16);
+  border: 1px solid rgba(23, 6, 104, 0.08); padding: 12px;
+  flex-direction: column; gap: 12px;
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  backdrop-filter: saturate(200%) blur(28px);
 }
 .menu-mobile.is-open { display: flex; animation: dropIn .28s var(--ease); }
 .menu-mobile a {
@@ -313,7 +318,7 @@ p { margin: 0 0 .9rem; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   background: linear-gradient(135deg, #170668, #2B1396); color: #FFFFFF;
 }
-.app-event-tag { display: block; font-size: .68rem; letter-spacing: .1em; color: var(--gold); font-weight: 700; }
+.app-event-tag { display: block; font-size: 0.74rem; letter-spacing: .1em; color: var(--gold); font-weight: 700; }
 .app-event-card strong { font-size: .9rem; color: #FFFFFF; }
 .app-mini-btn {
   background: var(--violet); color: #FFFFFF; font-size: .78rem; font-weight: 700;
@@ -1488,22 +1493,6 @@ html.js .reveal {
   box-shadow: 0 14px 30px rgba(23, 6, 104, 0.32);
 }
 
-.menu-mobile {
-  display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 14px;
-  right: 14px;
-  background: rgba(255, 255, 255, 0.94);
-  border-radius: 28px;
-  box-shadow: 0 24px 60px rgba(23, 6, 104, 0.18), 0 2px 10px rgba(23, 6, 104, 0.05);
-  border: 1px solid rgba(23, 6, 104, 0.08);
-  padding: 12px;
-  flex-direction: column;
-  gap: 12px;
-  -webkit-backdrop-filter: saturate(200%) blur(28px);
-  backdrop-filter: saturate(200%) blur(28px);
-}
 .menu-mobile.is-open {
   display: flex;
   animation: dropIn .28s var(--ease);
@@ -1536,8 +1525,8 @@ html.js .reveal {
   background: #FFFFFF;
 }
 .menu-mobile-group a[aria-current="page"] {
-  color: var(--violet);
-  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  background: transparent;
 }
 .menu-chevron {
   font-size: 1.25rem;
@@ -1683,8 +1672,8 @@ html.js .reveal {
   background: #FFFFFF !important;
 }
 .menu-mobile-group a[aria-current="page"] {
-  color: var(--violet) !important;
-  background: rgba(255, 255, 255, 0.85) !important;
+  color: var(--ink);
+  background: transparent;
 }
 
 /* 5. Powrót do strony głównej na podstronach — zawsze osobna linia u góry */
@@ -2178,30 +2167,13 @@ html.js .reveal {
 }
 
 
-/* ==========================================================
-   POPRAWKI MENU MOBILNEGO I IKON W PĘTLI (v8)
-   ========================================================== */
-.menu-mobile-group a[aria-current="page"] {
-  color: var(--ink) !important;
-  background: transparent !important;
-}
-.menu-mobile-group a[aria-current="page"]:hover {
-  background: #FFFFFF !important;
-}
 
 
 /* ==========================================================
    AUDYT MOBILNY ANDROID / iOS · POPRAWKI UX I KARTY VOUCHERA (v9)
    ========================================================== */
 
-/* 1. Bezpieczne menu mobilne na każdym ekranie Android (przewijanie na niskich ekranach) */
-.menu-mobile {
-  z-index: 60;
-  max-height: calc(100vh - 86px);
-  max-height: calc(100dvh - 86px);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
+
 
 /* 2. Dopasowanie 5 zakładek w makiecie telefonu do wąskich ekranów Android (360px) */
 .app-tabbar span {
@@ -2262,7 +2234,7 @@ html.js .reveal {
   gap: 8px;
 }
 .sim-coupon-kicker {
-  font-size: .68rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -2396,7 +2368,7 @@ label,
 }
 
 .store-badge-text small {
-  font-size: .68rem;
+  font-size: 0.74rem;
   font-weight: 400;
   color: var(--ink-2);
   letter-spacing: .01em;

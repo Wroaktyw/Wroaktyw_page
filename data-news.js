@@ -50,7 +50,7 @@ window.NEWS = [
     image: "",
     body: [
       "Kupon ma jednorazowy kod QR i 6-znakowy kod, ważny 30 dni.",
-      "Partner realizuje go na stronie kasy, po wpisaniu 4-cyfrowego PIN-u punktu."
+      "Sprzedawca skanuje kod QR, otwiera mu się nasz panel w przeglądarce, klika Zrealizowane, potwierdza czy na pewno i klika Tak."
     ]
   }
 ];

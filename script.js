@@ -190,7 +190,7 @@ const initWroaktyw = () => {
             </svg>
           </div>
           <h4>Kod: WRK-842</h4>
-          <p>Pokaż przy kasie — partner zatwierdza kod jednym skanem.</p>
+          <p>Sprzedawca skanuje kod QR, w panelu klika „Zrealizowane” i potwierdza „Tak”.</p>
         </div>
         <div class="sim-row-card">
           <span>Status kuponu</span>
