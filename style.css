@@ -3068,9 +3068,11 @@ label,
 }
 
 /* ==========================================================
-   AUDYT & POPRAWKI (v35):
-   1. Wyśrodkowanie przycisków w dolnym banerze CTA (.final-cta-box) na komputerze
-   2. Wyrównanie karty wyniku kalkulatora WRON (brak pustej przestrzeni u dołu)
+   AUDYT WIZUALNY WERSJI KOMPUTEROWEJ & POPRAWKI (v36)
+   1. Dolny baner CTA (.final-cta-box) — idealne wyśrodkowanie przycisków na wszystkich 9 stronach
+   2. Kalkulator WRON (.apple-calc-output) — pełna symetria wysokości z lewą kolumną i wyśrodkowanie treści
+   3. Hero desktop — ograniczenie globalnego .apple-cta-group tylko do sekcji Hero
+   4. Siatka bento (.ab-grid) — równe wyrównanie kart w rzędzie bez schodków
    ========================================================== */
 .final-cta-box .apple-cta-group {
   display: flex !important;
@@ -3083,12 +3085,30 @@ label,
 }
 
 .apple-calc-output {
-  align-self: start;
-  justify-content: flex-start !important;
-  gap: 20px !important;
+  align-self: stretch !important;
+  justify-content: center !important;
+  gap: 24px !important;
 }
+
 .calc-output-note {
-  margin-top: 4px !important;
+  margin-top: 8px !important;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 960px) {
+  .ab-card {
+    height: 100%;
+  }
+  .ab-card .ab-link {
+    margin-top: auto;
+  }
+  .voucher-showcase-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .voucher-showcase-card .voucher-card-desc {
+    margin-top: auto;
+  }
 }
