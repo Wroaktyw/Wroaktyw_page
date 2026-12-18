@@ -3066,3 +3066,29 @@ label,
     white-space: normal;
   }
 }
+
+/* ==========================================================
+   AUDYT & POPRAWKI (v35):
+   1. Wyśrodkowanie przycisków w dolnym banerze CTA (.final-cta-box) na komputerze
+   2. Wyrównanie karty wyniku kalkulatora WRON (brak pustej przestrzeni u dołu)
+   ========================================================== */
+.final-cta-box .apple-cta-group {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+
+.apple-calc-output {
+  align-self: start;
+  justify-content: flex-start !important;
+  gap: 20px !important;
+}
+.calc-output-note {
+  margin-top: 4px !important;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
