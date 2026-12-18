@@ -2830,7 +2830,7 @@ label,
 }
 
 /* ==========================================================
-   HERO DESKTOP GUIDE CARD — APPLE STYLE (v29)
+   HERO DESKTOP EDITORIAL CARD — APPLE STYLE (v30)
    Widoczne wyłącznie na komputerach (>= 980 px).
    Wygląd mobilny (< 980 px) pozostaje bez zmian.
    ========================================================== */
@@ -2845,73 +2845,63 @@ label,
     gap: 14px;
     width: 100%;
     max-width: 540px;
-    margin-top: 26px;
-    padding: 18px 20px;
-    background: rgba(255, 255, 255, 0.82);
+    margin-top: 28px;
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.78);
     border: 1px solid rgba(23, 6, 104, 0.08);
     border-radius: 22px;
-    box-shadow: 0 8px 28px rgba(23, 6, 104, 0.045);
+    box-shadow: 0 8px 28px rgba(23, 6, 104, 0.04);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
     backdrop-filter: saturate(180%) blur(18px);
   }
   .hero-guide-head {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
   .hero-guide-eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-2);
-    opacity: 0.85;
+    color: var(--gold-text);
   }
   .hero-guide-lead {
     margin: 0 !important;
-    font-size: 0.9rem !important;
-    line-height: 1.45 !important;
+    font-size: 0.91rem !important;
+    line-height: 1.5 !important;
     color: var(--ink);
   }
-  .hero-guide-rows {
+  .hero-guide-lead strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .hero-guide-body {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 12px;
+    gap: 12px;
+    padding-top: 13px;
     border-top: 1px solid rgba(23, 6, 104, 0.08);
   }
-  .hero-guide-row {
+  .hero-guide-item {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
   }
   .hero-guide-label {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .hero-guide-item p {
+    margin: 0 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.48 !important;
     color: var(--ink-2);
   }
-  .hero-guide-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .hero-guide-links a {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 0.8rem;
+  .hero-guide-item strong {
     font-weight: 700;
-    text-decoration: none;
     color: var(--ink);
-    background: var(--apple-gray);
-    border: 1px solid rgba(23, 6, 104, 0.06);
-    transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .15s var(--ease);
-  }
-  .hero-guide-links a:hover {
-    background: var(--ink);
-    color: #FFFFFF;
-    border-color: var(--ink);
-    transform: translateY(-1px);
   }
 }
