@@ -2933,7 +2933,7 @@ label,
 
 
 /* ==========================================================
-   HERO DESKTOP TOP STRIP & LEFT STORE BADGES (v32)
+   HERO DESKTOP TOP STRIP & LEFT STORE BADGES (v33)
    Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
    Wygląd mobilny (< 980 px) pozostaje bez zmian.
    ========================================================== */
@@ -2945,20 +2945,14 @@ label,
   .apple-hero {
     padding: 24px 0 42px !important;
   }
-
-  /* Pasek „O tej stronie” na samej górze Hero */
   .hero-guide-strip-wrap {
     margin-top: 0 !important;
     margin-bottom: 34px !important;
   }
-
-  /* Wyrównanie lewej i prawej kolumny pod paskiem */
   .apple-hero-inner {
     align-items: center !important;
     gap: 52px !important;
   }
-
-  /* Ukryj ikony sklepów pod makietą Tablicy, pokaż pod przyciskami po lewej */
   .hero-stage .store-badges-row {
     display: none !important;
   }
