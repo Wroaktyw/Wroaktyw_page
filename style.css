@@ -2930,3 +2930,48 @@ label,
     color: var(--ink);
   }
 }
+
+
+/* ==========================================================
+   HERO DESKTOP TOP STRIP & LEFT STORE BADGES (v32)
+   Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
+   Wygląd mobilny (< 980 px) pozostaje bez zmian.
+   ========================================================== */
+.store-badges-desktop {
+  display: none !important;
+}
+
+@media (min-width: 980px) {
+  .apple-hero {
+    padding: 24px 0 42px !important;
+  }
+
+  /* Pasek „O tej stronie” na samej górze Hero */
+  .hero-guide-strip-wrap {
+    margin-top: 0 !important;
+    margin-bottom: 34px !important;
+  }
+
+  /* Wyrównanie lewej i prawej kolumny pod paskiem */
+  .apple-hero-inner {
+    align-items: center !important;
+    gap: 52px !important;
+  }
+
+  /* Ukryj ikony sklepów pod makietą Tablicy, pokaż pod przyciskami po lewej */
+  .hero-stage .store-badges-row {
+    display: none !important;
+  }
+  .hero-copy .store-badges-desktop {
+    display: flex !important;
+    justify-content: flex-start !important;
+    margin-top: 4px !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-copy .apple-cta-group {
+    margin-bottom: 10px !important;
+  }
+  .hero-stage .mockup-caption {
+    margin-top: 10px !important;
+  }
+}
