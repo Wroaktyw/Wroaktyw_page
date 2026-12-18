@@ -2931,9 +2931,8 @@ label,
   }
 }
 
-
 /* ==========================================================
-   HERO DESKTOP TOP STRIP & LEFT STORE BADGES (v33)
+   DESKTOP FINAL AUDIT & ALIGNMENT FIXES (v34)
    Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
    Wygląd mobilny (< 980 px) pozostaje bez zmian.
    ========================================================== */
@@ -2942,30 +2941,128 @@ label,
 }
 
 @media (min-width: 980px) {
+  /* Zapobiega poziomemu rozpychaniu strony na laptopach (np. skalowanie 125% w Windows) */
+  html, body {
+    overflow-x: hidden;
+  }
+
   .apple-hero {
     padding: 24px 0 42px !important;
+    overflow: hidden;
   }
+
+  /* 3-kolumnowy pasek „O tej stronie” na samej górze — zachowany */
   .hero-guide-strip-wrap {
     margin-top: 0 !important;
-    margin-bottom: 34px !important;
+    margin-bottom: 32px !important;
   }
+  .hero-guide-strip {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Symetryczna siatka Hero z minmax(0, ...) żeby prawa Tablica nigdy nie wychodziła poza ekran */
   .apple-hero-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
     align-items: center !important;
-    gap: 52px !important;
+    gap: 44px !important;
+    text-align: left !important;
+    width: 100%;
+    box-sizing: border-box;
   }
+  .hero-copy {
+    min-width: 0;
+    width: 100%;
+    align-items: flex-start !important;
+    padding-top: 0 !important;
+  }
+  .apple-cta-group {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+    width: 100%;
+  }
+
+  /* Wyrównanie ikon App Store i Google Play IDEALNIE do lewej krawędzi przycisków powyżej */
   .hero-stage .store-badges-row {
     display: none !important;
   }
   .hero-copy .store-badges-desktop {
     display: flex !important;
+    flex-wrap: wrap;
     justify-content: flex-start !important;
-    margin-top: 4px !important;
-    margin-bottom: 14px !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    max-width: none !important;
+    width: auto !important;
+    margin: 2px 0 14px 0 !important;
+    padding: 0 !important;
   }
-  .hero-copy .apple-cta-group {
-    margin-bottom: 10px !important;
+  .hero-copy .store-badges-desktop .store-badge-btn {
+    flex: 0 0 auto;
+    min-width: 168px;
+    justify-content: center;
+  }
+  .hero-copy .apple-meta {
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Prawa kolumna: makieta Tablicy zawsze w całości w obrębie ekranu */
+  .hero-stage {
+    min-width: 0;
+    width: 100% !important;
+    max-width: 392px !important;
+    justify-self: end !important;
+    box-sizing: border-box;
+  }
+  .ui-showcase-card {
+    width: 100% !important;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 15px 15px 12px !important;
+    border-radius: 24px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(23, 6, 104, 0.08) !important;
+    box-shadow: 0 18px 44px rgba(23, 6, 104, 0.08) !important;
+  }
+  .ui-showcase-card .app-score-row {
+    font-size: 0.78rem !important;
+    gap: 6px !important;
+    white-space: nowrap;
+  }
+  .ui-showcase-card .app-score {
+    flex-shrink: 0;
+    padding: 3px 8px !important;
+  }
+  .ui-showcase-card .app-tabbar {
+    gap: 4px !important;
+    font-size: 0.7rem !important;
   }
   .hero-stage .mockup-caption {
     margin-top: 10px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* Węższe laptopy / skalowanie 125% (980–1160 px): dodatkowy margines bezpieczeństwa */
+@media (min-width: 980px) and (max-width: 1160px) {
+  .apple-hero-inner {
+    gap: 28px !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+  }
+  .hero-stage {
+    max-width: 348px !important;
+  }
+  .hero-copy .store-badges-desktop .store-badge-btn {
+    min-width: 152px;
+  }
+  .ui-showcase-card .app-score-row {
+    white-space: normal;
   }
 }
