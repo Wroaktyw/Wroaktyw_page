@@ -2382,13 +2382,13 @@ label,
 }
 
 /* ==========================================================
-   DESKTOP PROFESSIONAL REFINEMENTS (v25)
+   DESKTOP PROFESSIONAL REFINEMENTS (v26)
    Dotyczy WYŁĄCZNIE ekranów komputerowych (>= 980 px).
    Wygląd mobilny (< 980 px) pozostaje bez zmian.
    ========================================================== */
 @media (min-width: 980px) {
   :root {
-    --header-h: 72px;
+    --header-h: 82px;
   }
 
   body {
@@ -2400,19 +2400,21 @@ label,
     padding: 0 32px;
   }
 
-  /* ---- 1. Pasek górny w stylu Apple z pełnowymiarowym logo ---- */
+  /* ---- 1. Pasek górny: wyższy o 10 px, logo nie dotyka paska adresu ---- */
   .site-header {
     height: var(--header-h);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     border-bottom: 1px solid rgba(23, 6, 104, 0.08);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
   }
   .header-inner {
     max-width: 1320px;
-    padding: 0 28px;
+    height: 100%;
+    padding: 6px 28px;
     gap: 20px;
     justify-content: space-between;
+    align-items: center;
   }
   .brand {
     flex-shrink: 0;
@@ -2422,9 +2424,10 @@ label,
   }
   .logo-wide {
     display: block;
-    width: 224px;
+    width: 210px;
     height: auto;
-    max-height: none;
+    max-height: 54px;
+    object-fit: contain;
   }
 
   .nav-desktop {
@@ -2488,32 +2491,32 @@ label,
     transform: none;
   }
 
-  /* ---- 2. Typografia treści (bez nadpisywania nagłówków stopki!) ---- */
+  /* ---- 2. Typografia: symetryczna z podstroną Aktualności ---- */
   .apple-display {
-    font-size: clamp(2.15rem, 3.1vw, 2.95rem) !important;
+    font-size: clamp(2.35rem, 3.3vw, 3.05rem) !important;
     line-height: 1.07;
     letter-spacing: -0.028em;
     max-width: none !important;
-    margin: 0 0 14px !important;
+    margin: 0 0 16px !important;
   }
   .apple-h2 {
-    font-size: clamp(1.6rem, 2.3vw, 2.15rem) !important;
-    line-height: 1.1;
-    letter-spacing: -0.024em;
+    font-size: clamp(1.95rem, 2.8vw, 2.65rem) !important;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
   }
   h3 {
     font-size: 1.06rem;
   }
 
-  /* ---- 3. Hero: czysty, symetryczny układ 2 kolumn ---- */
+  /* ---- 3. Hero: mniejsza, bardziej zgrabna Tablica po prawej + równy podpis ---- */
   .apple-hero {
-    padding: 48px 0 52px !important;
+    padding: 40px 0 46px !important;
   }
   .apple-hero-inner {
     display: grid !important;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
-    gap: 56px;
+    gap: 48px;
     text-align: left !important;
   }
   .hero-copy {
@@ -2523,12 +2526,12 @@ label,
   }
   .apple-eyebrow {
     margin-bottom: 10px !important;
-    font-size: 0.76rem !important;
+    font-size: 0.78rem !important;
   }
   .apple-lead {
     margin: 0 0 22px !important;
     max-width: 48ch !important;
-    font-size: 1rem !important;
+    font-size: 1.02rem !important;
     line-height: 1.55 !important;
     text-align: left !important;
   }
@@ -2545,35 +2548,59 @@ label,
   .hero-stage {
     margin-top: 0 !important;
     width: 100%;
-    max-width: 410px;
+    max-width: 365px;
     justify-self: end;
   }
   .ui-showcase-card {
     margin-top: 0 !important;
-    padding: 16px !important;
-    border-radius: 26px !important;
-    box-shadow: 0 18px 48px rgba(23, 6, 104, 0.09) !important;
+    padding: 13px !important;
+    border-radius: 24px !important;
+    box-shadow: 0 16px 40px rgba(23, 6, 104, 0.08) !important;
+    font-size: 0.88rem !important;
+  }
+  .ui-showcase-card .app-topbar {
+    margin-bottom: 8px !important;
+  }
+  .ui-showcase-card .app-card {
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    border-radius: 16px !important;
+  }
+  .ui-showcase-card .app-score {
+    font-size: 0.95rem !important;
+  }
+  .ui-showcase-card .app-tabbar {
+    padding-top: 8px !important;
+    font-size: 0.72rem !important;
   }
   .mockup-caption {
     margin-top: 10px !important;
-    justify-content: center;
-    font-size: 0.78rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    text-align: center !important;
+    font-size: 0.76rem !important;
+    line-height: 1.3 !important;
+  }
+  .mockup-caption-dot {
+    flex-shrink: 0;
   }
   .store-badges-row {
-    margin-top: 12px !important;
+    margin-top: 10px !important;
     justify-content: center;
   }
 
-  /* ---- 4. Sekcja „Sześć kroków”: estetyczne 2 kolumny (tekst + zdjęcie 16:10) ---- */
+  /* ---- 4. Sekcja „Sześć kroków”: większy nagłówek, proporcjonalny biegacz ---- */
   .showcase-section {
-    padding: 56px 0 !important;
+    padding: 52px 0 !important;
   }
   .showcase-section .section-head {
     max-width: none !important;
     margin: 0 0 36px !important;
     text-align: left !important;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
     grid-template-rows: 1fr auto auto auto 1fr;
     grid-template-areas:
       ".       media"
@@ -2587,34 +2614,38 @@ label,
   }
   .showcase-section .section-head .apple-eyebrow {
     grid-area: eyebrow;
-    margin-bottom: 8px !important;
+    margin-bottom: 10px !important;
   }
   .showcase-section .section-head .apple-h2 {
     grid-area: title;
-    margin: 0 0 12px !important;
+    margin: 0 0 14px !important;
+    font-size: clamp(2.1rem, 3vw, 2.75rem) !important;
+    line-height: 1.07 !important;
   }
   .showcase-section .section-head .apple-sub {
     grid-area: sub;
-    font-size: 1rem !important;
+    font-size: 1.04rem !important;
+    line-height: 1.5 !important;
     max-width: 44ch;
     margin: 0 !important;
   }
   .showcase-section .section-head .loop-media-wrap {
     grid-area: media;
-    max-width: none !important;
+    max-width: 460px !important;
     width: 100%;
     margin: 0 !important;
+    justify-self: end;
     padding: 0 !important;
     border-radius: 22px !important;
     overflow: hidden;
-    box-shadow: 0 14px 38px rgba(23, 6, 104, 0.08);
+    box-shadow: 0 12px 34px rgba(23, 6, 104, 0.08);
     background: var(--apple-gray);
   }
   .showcase-section .section-head .loop-media-wrap img {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
-    max-height: 300px;
+    max-height: 270px;
     object-fit: cover;
     display: block;
     border-radius: 22px;
@@ -2663,7 +2694,7 @@ label,
   }
   .apple-bento-section,
   .apple-calc-section {
-    padding: 56px 0 !important;
+    padding: 54px 0 !important;
   }
   .apple-bento {
     gap: 18px !important;
@@ -2673,7 +2704,7 @@ label,
     gap: 28px !important;
   }
   .final-cta-section {
-    padding: 40px 0 56px !important;
+    padding: 40px 0 54px !important;
   }
   .final-cta-box {
     padding: 42px 36px !important;
@@ -2762,11 +2793,12 @@ label,
 
 @media (min-width: 980px) and (max-width: 1180px) {
   .header-inner {
-    padding: 0 18px;
+    padding: 6px 18px;
     gap: 12px;
   }
   .logo-wide {
-    width: 192px;
+    width: 184px;
+    max-height: 46px;
   }
   .nav-desktop a {
     padding: 6px 8px;
@@ -2778,6 +2810,9 @@ label,
     font-size: 0.76rem;
   }
   .apple-hero-inner {
-    gap: 36px;
+    gap: 32px;
+  }
+  .hero-stage {
+    max-width: 340px;
   }
 }
