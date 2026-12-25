@@ -92,7 +92,7 @@ const initWroaktyw = () => {
         <div class="sim-hero-box">
           <span class="sim-big-emoji" aria-hidden="true">⌚</span>
           <h4>Apple Zdrowie / Health Connect</h4>
-          <p>Automatyczny odczyt treningu z GPS lub czujników zegarka.</p>
+          <p>Automatyczny odczyt treningu z GPS lub czujników zegarka (63 sporty w 10 kategoriach).</p>
         </div>
         <div class="sim-row-card">
           <span>Minimalny czas wysiłku</span>
@@ -108,20 +108,20 @@ const initWroaktyw = () => {
       <div class="sim-view">
         <div class="sim-header">
           <span class="sim-badge">KROK 2 · PRZELICZNIK WRON</span>
-          <strong>+3 WRONY</strong>
+          <strong>+1,5 WRONY</strong>
         </div>
         <div class="sim-hero-box is-navy">
-          <span class="sim-big-num">48 WRON</span>
+          <span class="sim-big-num">24 WRONY</span>
           <h4>Twoje aktualne Saldo</h4>
-          <p>45 min biegu = 3 pełne bloki po 15 min.</p>
+          <p>45 min biegu = 3 pełne bloki po 15 min (3 × 0,5 WRONY).</p>
         </div>
         <div class="sim-row-card">
           <span>Dzienny limit z ruchu</span>
-          <strong>3 / 6 WRON</strong>
+          <strong>1,5 / 3 WRONY</strong>
         </div>
         <div class="sim-row-card">
           <span>Stawka: marsz / rower / siłownia</span>
-          <strong>1 WRONA / 30 min</strong>
+          <strong>0,5 WRONY / 30 min</strong>
         </div>
       </div>
     `,
@@ -138,11 +138,11 @@ const initWroaktyw = () => {
         </div>
         <div class="sim-row-card">
           <span>1. Michał K.</span>
-          <strong>94 WRON</strong>
+          <strong>47 WRON</strong>
         </div>
         <div class="sim-row-card">
           <span>2. Ty (Agnieszka B.)</span>
-          <strong>88 WRON</strong>
+          <strong>44 WRONY</strong>
         </div>
       </div>
     `,
@@ -155,7 +155,7 @@ const initWroaktyw = () => {
         <div class="sim-coupon-card">
           <div class="sim-coupon-top">
             <span class="sim-coupon-kicker">OFERTA PARTNERA · WRONKI</span>
-            <span class="sim-coupon-cost">20 WRON</span>
+            <span class="sim-coupon-cost">10 WRON</span>
           </div>
           <h4>Rabat -15% na zamówienie</h4>
           <p>Jednorazowy kupon ważny 30 dni u lokalnego partnera.</p>
@@ -166,7 +166,7 @@ const initWroaktyw = () => {
         </div>
         <div class="sim-row-card">
           <span>Pozostałe Saldo po wymianie</span>
-          <strong>28 WRON</strong>
+          <strong>14 WRON</strong>
         </div>
       </div>
     `,
@@ -205,17 +205,17 @@ const initWroaktyw = () => {
           <strong>Seria 5 dni</strong>
         </div>
         <div class="sim-hero-box is-navy">
-          <span class="sim-big-num">+4 WRONY</span>
+          <span class="sim-big-num">+2 WRONY</span>
           <h4>Bonus za 5 dni aktywnych</h4>
           <p>Dodatkowe WRONY za 3 i 5 dni treningowych w tygodniu oraz Złote Punkty na trasie.</p>
         </div>
         <div class="sim-row-card">
           <span>Bonus za 3 dni aktywne</span>
-          <strong>+2 WRONY</strong>
+          <strong>+1 WRONA</strong>
         </div>
         <div class="sim-row-card">
           <span>Złoty Punkt (promień 20 m)</span>
-          <strong>Aktywny na trasie</strong>
+          <strong>+1 WRONA na trasie</strong>
         </div>
       </div>
     `
@@ -271,8 +271,13 @@ const initWroaktyw = () => {
     const outMonth = document.getElementById('res-month');
     const outBonusNote = document.getElementById('res-bonus-note');
 
-    const formatWron = (n) => {
-      if (n === 1) return '1 WRONA';
+    const formatWron = (halves) => {
+      if (halves === 2) return '1 WRONA';
+      if (halves % 2 !== 0) {
+        const val = (halves / 2).toFixed(1).replace('.', ',');
+        return `${val} WRONY`;
+      }
+      const n = halves / 2;
       const mod10 = n % 10;
       const mod100 = n % 100;
       if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
@@ -283,7 +288,9 @@ const initWroaktyw = () => {
 
     const recalc = () => {
       const sport = calcBox.querySelector('input[name="disc"]:checked')?.value || 'run';
-      const days = Number(calcBox.querySelector('input[name="days"]:checked')?.value || 3);
+      const daysRadio = calcBox.querySelector('input[name="days"]:checked');
+      const daysSelect = document.getElementById('calc-days');
+      const days = Number(daysRadio ? daysRadio.value : (daysSelect ? daysSelect.value : 3));
       const mins = Number(minsInput?.value || 45);
 
       if (minsInput) {
@@ -294,27 +301,28 @@ const initWroaktyw = () => {
       }
       if (minsOut) minsOut.textContent = `${mins} min`;
 
-      let perSession = 0;
+      // Liczymy w półwronach (liczby całkowite, bez błędów zaokrągleń)
+      let perSessionHalves = 0;
       if (mins >= 15) {
         if (sport === 'run') {
-          perSession = Math.min(6, Math.floor(mins / 15));
+          perSessionHalves = Math.min(6, Math.floor(mins / 15)); // 0,5 / 15 min, maks. 3 WRONY
         } else if (sport === 'gym') {
-          perSession = Math.min(4, Math.floor(mins / 30));
+          perSessionHalves = Math.min(4, Math.floor(mins / 30)); // 0,5 / 30 min, maks. 2 WRONY
         } else {
-          perSession = Math.min(6, Math.floor(mins / 30));
+          perSessionHalves = Math.min(6, Math.floor(mins / 30)); // 0,5 / 30 min, maks. 3 WRONY
         }
       }
-      const bonus = days >= 5 ? 4 : days >= 3 ? 2 : 0;
-      const weekTotal = perSession * days + bonus;
-      const monthTotal = weekTotal * 4;
+      const bonusHalves = days >= 5 ? 4 : days >= 3 ? 2 : 0; // +2 lub +1 WRONA
+      const weekHalves = perSessionHalves * days + bonusHalves;
+      const monthHalves = weekHalves * 4;
 
-      if (outSession) outSession.textContent = formatWron(perSession);
-      if (outWeek) outWeek.textContent = formatWron(weekTotal);
-      if (outMonth) outMonth.textContent = formatWron(monthTotal);
+      if (outSession) outSession.textContent = formatWron(perSessionHalves);
+      if (outWeek) outWeek.textContent = formatWron(weekHalves);
+      if (outMonth) outMonth.textContent = formatWron(monthHalves);
       if (outBonusNote) {
-        outBonusNote.textContent = bonus > 0
-          ? `W tym +${formatWron(bonus)} bonusu tygodniowego`
-          : 'Dodaj 3. dzień treningu, aby odblokować bonus +2 WRONY';
+        outBonusNote.textContent = bonusHalves > 0
+          ? `W tym +${formatWron(bonusHalves)} bonusu tygodniowego`
+          : 'Dodaj 3. dzień treningu, aby odblokować bonus +1 WRONA';
       }
     };
 

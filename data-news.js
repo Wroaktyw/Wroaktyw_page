@@ -25,8 +25,8 @@ window.NEWS = [
     excerpt: "Minimalny czas treningu, stawki i dzienny limit punktów.",
     image: "",
     body: [
-      "Liczy się czysty ruch z GPS lub czujników zegarka: 1 WRONA za każde pełne 15 minut biegu lub 30 minut marszu, roweru czy treningu siłowego.",
-      "Dzienny limit wynosi 6 WRON. Kroki i wpisy ręczne nie są liczone."
+      "Liczy się czysty ruch z GPS lub czujników zegarka w 63 dyscyplinach (10 kategorii w układzie Garmin): 0,5 WRONY za każde pełne 15 minut biegu albo 30 minut marszu, roweru, pływania czy treningu siłowego.",
+      "Dzienny limit z ruchu wynosi 3 WRONY (dla sportów bez GPS: 2 WRONY, dla jogi i stretchingu: 1 WRONA). Z Okienka 2× możesz zdobyć dodatkowo do +3 WRON do Salda (sufit dzienny: 6 WRON). Kroki i wpisy ręczne nie są liczone."
     ]
   },
   {
@@ -37,8 +37,8 @@ window.NEWS = [
     excerpt: "Jak działają awanse i spadki w Lidze Brązowej, Srebrnej i Złotej.",
     image: "",
     body: [
-      "Każdy nowy użytkownik zaczyna w Lidze Brązowej. Wyniki tygodnia są podliczane w niedzielę o 23:59.",
-      "Wymiana WRON na voucher nie obniża pozycji w lidze."
+      "Każdy nowy użytkownik zaczyna w Lidze Brązowej. Wyniki tygodnia (ruch oraz bonus regularności: +1 WRONA za 3 dni, +2 WRONY za 5 dni) są podliczane w niedzielę o 23:59.",
+      "Minimalne progi tygodniowe: awans z Brązowej do Srebrnej od 2 WRON, utrzymanie w Srebrnej od 1 WRONY i awans do Złotej od 3 WRON, utrzymanie w Złotej od 2 WRON. Wymiana WRON na voucher obniża wyłącznie Saldo — nie obniża pozycji w lidze."
     ]
   },
   {

@@ -82,7 +82,7 @@
         <article class="info reveal">
           <span class="step-num-pill is-gold">02</span>
           <h3>Przeliczamy wysiłek na WRONY</h3>
-          <p>1 WRON za każde pełne 15 minut biegu albo 1 WRON za każde pełne 30 minut marszu, roweru i treningu siłowego.</p>
+          <p>0,5 WRONY za każde pełne 15 minut biegu albo 0,5 WRONY za każde pełne 30 minut marszu, roweru i treningu siłowego.</p>
         </article>
         <article class="info reveal">
           <span class="step-num-pill is-violet">03</span>
@@ -127,17 +127,17 @@
       <div class="grid-3">
         <article class="info reveal">
           <h3>Bieg</h3>
-          <p>1 WRON za każde pełne 15 minut ruchu z GPS lub czujnika zegarka. Odcinki szybsze niż 25 km/h się nie liczą.</p>
+          <p>0,5 WRONY za każde pełne 15 minut ruchu z GPS lub czujnika zegarka. Odcinki szybsze niż 25 km/h się nie liczą.</p>
         </article>
         <article class="info reveal">
           <h3>Marsz, rower, trening siłowy</h3>
-          <p>1 WRON za każde pełne 30 minut. Marsz powyżej 8 km/h proponuje zmianę na bieg, a odcinek się nie liczy.</p>
+          <p>0,5 WRONY za każde pełne 30 minut. Marsz powyżej 8 km/h proponuje zmianę na bieg, a odcinek się nie liczy.</p>
         </article>
         <article class="info reveal">
           <h3>Limity dzienne</h3>
           <ul>
-            <li>Ruch ogółem: maks. 6 WRON dziennie</li>
-            <li>Siłownia, basen i inne bez GPS: maks. 4 WRON dziennie</li>
+            <li>Ruch ogółem: maks. 3 WRONY dziennie</li>
+            <li>Siłownia, basen i inne bez GPS: maks. 2 WRONY dziennie</li>
             <li>Kroki i wpisy ręczne są odrzucane</li>
           </ul>
         </article>
@@ -145,11 +145,11 @@
       <div class="grid-2" style="margin-top:24px">
         <article class="info reveal">
           <h3>Bonus regularności</h3>
-          <p>Liczony tygodniowo, od poniedziałku do niedzieli. 3 dni aktywne dają +2 WRON, 5 dni aktywnych daje +4 WRON. Bonus zwiększa wyłącznie Saldo.</p>
+          <p>Liczony tygodniowo, od poniedziałku do niedzieli. 3 dni aktywne dają +1 WRONA, 5 dni aktywnych daje +2 WRONY. Bonus zwiększa Saldo oraz wynik w Lidze.</p>
         </article>
         <article class="info reveal">
           <h3>Saldo WRON</h3>
-          <p>Saldo nie zeruje się na koniec miesiąca. Przy przerwie bez treningu z Salda schodzi 2 WRON za każdy pełny tydzień bez aktywności.</p>
+          <p>Saldo nie zeruje się na koniec miesiąca. Przy przerwie bez treningu z Salda schodzi 1 WRONA za każdy pełny tydzień bez aktywności.</p>
         </article>
       </div>
     </div>
@@ -166,9 +166,9 @@
         <fieldset class="field">
           <legend>Dyscyplina</legend>
           <div class="radio-row">
-            <label class="chip"><input type="radio" name="disc" value="run" checked> Bieg (15 min = 1 WRON)</label>
-            <label class="chip"><input type="radio" name="disc" value="walk"> Marsz, rower (30 min = 1 WRON)</label>
-            <label class="chip"><input type="radio" name="disc" value="gym"> Siłownia, basen, inne bez GPS (30 min = 1 WRON, maks. 4 dziennie)</label>
+            <label class="chip"><input type="radio" name="disc" value="run" checked> Bieg (15 min = 0,5 WRONY)</label>
+            <label class="chip"><input type="radio" name="disc" value="walk"> Marsz, rower (30 min = 0,5 WRONY)</label>
+            <label class="chip"><input type="radio" name="disc" value="gym"> Siłownia, basen, inne bez GPS (30 min = 0,5 WRONY, maks. 2 dziennie)</label>
           </div>
         </fieldset>
         <div class="field">
@@ -179,14 +179,14 @@
           <label for="calc-days">Dni aktywne w tygodniu</label>
           <select id="calc-days">
             <option value="2">1–2 dni (bez bonusu tygodniowego)</option>
-            <option value="3" selected>3–4 dni (+2 WRON bonusu tygodniowego)</option>
-            <option value="5">5+ dni (+4 WRON bonusu tygodniowego)</option>
+            <option value="3" selected>3–4 dni (+1 WRONA bonusu tygodniowego)</option>
+            <option value="5">5+ dni (+2 WRONY bonusu tygodniowego)</option>
           </select>
         </div>
         <div class="calc-result" aria-live="polite">
-          <div class="result-row"><span>Za jeden trening</span><strong id="res-session">3 WRON</strong></div>
-          <div class="result-row"><span>W tygodniu (z bonusem)</span><strong id="res-week">11 WRON</strong></div>
-          <div class="result-row is-main"><span>W miesiącu (4 tygodnie)</span><strong id="res-month">44 WRON</strong></div>
+          <div class="result-row"><span>Za jeden trening</span><strong id="res-session">1,5 WRONY</strong></div>
+          <div class="result-row"><span>W tygodniu (z bonusem)</span><strong id="res-week">5,5 WRONY</strong></div>
+          <div class="result-row is-main"><span>W miesiącu (4 tygodnie)</span><strong id="res-month">22 WRONY</strong></div>
         </div>
         <p class="muted small note">Kroki i wpisy ręczne nie są liczone. Wynik ma charakter symulacyjny i nie zapisuje się w Saldzie.</p>
       </div>
